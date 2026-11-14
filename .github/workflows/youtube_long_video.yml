@@ -71,6 +71,9 @@ jobs:
           fi
           echo "All required secret names are present. Values were not printed."
 
+      - name: Check Python syntax
+        run: python -m py_compile youtube_long_video.py
+
       - name: Build and upload long-form video
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
