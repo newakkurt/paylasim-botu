@@ -1,30 +1,43 @@
 name: YouTube Daily Shorts
+
 on:
   schedule:
-    - cron: "0 15 * * *" # Istanbul 18:00
+    - cron: "0 15 * * *" # 18:00 Europe/Istanbul (UTC+3)
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "OAuth/kanal kontrolü yap; video yükleme"
+        description: "Only validate OAuth/channel and prepare the video; do not publish"
         type: boolean
         default: true
+        required: false
+
 permissions:
   contents: read
+
 concurrency:
   group: youtube-daily-shorts
   cancel-in-progress: false
+
 jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install dependencies
-        run: python -m pip install --upgrade pip requests google-api-python-client google-auth google-auth-httplib2
-      - name: Check YouTube credentials
+          cache: "pip"
+
+      - name: Install YouTube publishing dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install requests google-api-python-client google-auth google-auth-httplib2
+
+      - name: Validate required secrets
         id: credentials
         shell: bash
         env:
@@ -33,19 +46,41 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: |
-          if [[ -n "$YOUTUBE_CLIENT_ID" && -n "$YOUTUBE_CLIENT_SECRET" && -n "$YOUTUBE_REFRESH_TOKEN" && -n "$PEXELS_API_KEY" ]]; then
-            echo "configured=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::warning::YouTube OAuth and/or Pexels secrets are missing; upload was skipped."
-            echo "configured=false" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          missing=()
+          for name in YOUTUBE_CLIENT_ID YOUTUBE_CLIENT_SECRET YOUTUBE_REFRESH_TOKEN PEXELS_API_KEY; do
+            if [[ -z "${!name:-}" ]]; then
+              missing+=("$name")
+            fi
+          done
+
+          if (( ${#missing[@]} > 0 )); then
+            printf '::error::YouTube publishing is blocked. Missing GitHub Actions secrets: %s\n' "${missing[*]}"
+            {
+              echo "## YouTube publishing blocked"
+              echo "The following repository secrets must be configured:"
+              for name in "${missing[@]}"; do echo "- `$name`"; done
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           fi
+
+          echo "All required secret names are present. Values were not printed."
+
       - name: Upload YouTube Short
-        if: steps.credentials.outputs.configured == 'true'
-        run: python youtube_bot.py
+        shell: bash
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           YOUTUBE_PRIVACY_STATUS: "public"
-          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          set -euo pipefail
+          python youtube_bot.py
+
+      - name: Confirm publishing result
+        if: success()
+        run: |
+          echo "YouTube job completed. Check the upload step log for YOUTUBE_PUBLISHED and the Shorts URL."
