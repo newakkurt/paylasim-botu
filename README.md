@@ -7,7 +7,8 @@ Bu depo; doğa içerikleri üretimi, Buffer üzerinden X paylaşımı, İstanbul
 - **Render:** Telegram komut kontrol panelini çalıştırır. ENABLE_DAILY_SCHEDULER=0 olmalıdır.
 - **Buffer:** Ana doğa gönderilerini X kanalına; hava durumu gönderilerini bağlı X ve Instagram kanallarına yollar.
 - **LinkedIn:** nature_facts.txt içindeki doğa bilgilerini profesyonel metin olarak günlük üye veya yetkili şirket sayfası adına yayımlar.
-- **YouTube:** Pexels'ten dikey, 3 dakikadan kısa klip seçer ve YouTube Data API v3 ile Shorts olarak yükler.
+- **YouTube Shorts:** Pexels'ten dikey klip seçer ve YouTube Data API v3 ile günlük Shorts olarak yükler.
+- **YouTube uzun video:** Pexels'ten benzersiz yatay klipleri FFmpeg ile 720p/16:9 derleme hâline getirir; haftalık en az 5 dakikalık video yayımlar.
 - **Telegram:** Komutlar, çalışma bildirimleri, günlük etkileşim önerileri ve Pexels video gönderileri.
 
 ## Otomatik yayın saatleri (Europe/Istanbul)
@@ -19,6 +20,7 @@ Bu depo; doğa içerikleri üretimi, Buffer üzerinden X paylaşımı, İstanbul
 | 11:00, 14:00 | Doğa bilgisi + medya | Buffer: X |
 | 16:00, 21:00 | Pexels doğa videosu | Telegram |
 | 18:00 | Dikey doğa videosu | YouTube Shorts |
+| Pazar 19:00 | 5 dakikalık yatay doğa derlemesi | YouTube uzun video |
 
 ## YouTube kurulumu
 Google Cloud Console'da proje oluşturun, YouTube Data API v3'ü etkinleştirin ve OAuth consent screen'i yapılandırın. OAuth Client ID (Desktop app) oluşturun. Sadece https://www.googleapis.com/auth/youtube.upload kapsamı ile offline refresh token üretin.
@@ -37,13 +39,14 @@ GitHub Actions secrets:
 Şirket sayfası için ayrıca w_organization_social ve uygun sayfa rolü gerekir. LinkedIn token'ları süreli olduğundan süre dolduğunda yenilenmelidir.
 
 ## Güvenli test
-Yeni workflow'ların Run workflow seçeneği varsayılan olarak dry_run=true çalışır: OAuth/kanal kimliği ve içerik/video hazırlığı kontrol edilir, gerçek yayın yapılmaz. Gerçek gönderim için secret'lar tanımlandıktan sonra manuel çalıştırmada dry_run=false seçin. Zamanlanmış günlük çalıştırmalar gerçek yayın modundadır.
+Yeni workflow'ların Run workflow seçeneği varsayılan olarak dry_run=true çalışır: OAuth/kanal kimliği ve içerik/video hazırlığı kontrol edilir, gerçek yayın yapılmaz. Gerçek gönderim için secret'lar tanımlandıktan sonra manuel çalıştırmada dry_run=false seçin. Zamanlanmış Shorts ve haftalık uzun video çalıştırmaları gerçek yayın modundadır.
 
 ## Platform kapsamı
 - **X:** Ana doğa gönderileri Buffer üzerinden zamanlanır.
 - **Instagram:** Hava durumu botu bağlı Instagram kanalına Buffer üzerinden gönderi oluşturmayı dener; yayın durumu ayrıca doğrulanmalıdır.
 - **LinkedIn:** linkedin_bot.py Posts API /rest/posts üzerinden organik gönderi yayımlar.
-- **YouTube:** youtube_bot.py OAuth refresh token ile kanalı doğrular ve dikey klibi videos.insert ile yükler.
+- **YouTube Shorts:** youtube_bot.py OAuth refresh token ile kanalı doğrular ve dikey klibi videos.insert ile yükler.
+- **YouTube uzun video:** youtube_long_video.py benzersiz yatay Pexels kliplerini FFmpeg ile birleştirir; varsayılan hedef 300 saniyedir. Manuel çalıştırmada 181-900 saniye arası süre seçilebilir.
 - **Telegram:** Kontrol paneli, bildirimler, etkileşim önerileri ve video gönderileri.
 
 ## Diğer GitHub Actions secrets
