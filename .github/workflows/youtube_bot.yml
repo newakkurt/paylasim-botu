@@ -1,6 +1,10 @@
 name: YouTube Daily Shorts
 
 on:
+  push:
+    paths:
+      - "youtube_bot.py"
+      - ".github/workflows/youtube_bot.yml"
   schedule:
     - cron: "0 15 * * *" # 18:00 Europe/Istanbul (UTC+3)
   workflow_dispatch:
