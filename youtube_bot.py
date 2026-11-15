@@ -5,6 +5,8 @@ import random
 import tempfile
 from pathlib import Path
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 PEXELS_API_KEY = (os.getenv("PEXELS_API_KEY") or "").strip()
 YOUTUBE_CLIENT_ID = (os.getenv("YOUTUBE_CLIENT_ID") or "").strip()
@@ -14,10 +16,17 @@ YOUTUBE_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
 SEARCH_TERMS = ["forest", "ocean waves", "waterfall", "wildlife", "mountains", "rainforest", "flowers"]
 MAX_DOWNLOAD_BYTES = 100 * 1024 * 1024
 
+HTTP = requests.Session()
+HTTP.mount("https://", HTTPAdapter(max_retries=Retry(
+    total=4, connect=4, read=4, status=4, backoff_factor=1,
+    status_forcelist=(429, 500, 502, 503, 504),
+    allowed_methods=frozenset(("GET",)),
+)))
+
 def fetch_portrait_video(query: str) -> dict:
     if not PEXELS_API_KEY:
         raise RuntimeError("PEXELS_API_KEY GitHub Actions secret eksik.")
-    response = requests.get("https://api.pexels.com/videos/search",
+    response = HTTP.get("https://api.pexels.com/videos/search",
         headers={"Authorization": PEXELS_API_KEY},
         params={"query": query, "per_page": 30, "orientation": "portrait"}, timeout=25)
     response.raise_for_status()
@@ -38,7 +47,7 @@ def fetch_portrait_video(query: str) -> dict:
     return random.choice(candidates)
 
 def download_video(url: str) -> str:
-    response = requests.get(url, stream=True, timeout=45)
+    response = HTTP.get(url, stream=True, timeout=(15, 90))
     response.raise_for_status()
     temp = tempfile.NamedTemporaryFile(prefix="nature_short_", suffix=".mp4", delete=False)
     total = 0
@@ -104,10 +113,22 @@ def upload_short(video_path: str, query: str, pexels_id: int | str, dry_run: boo
         "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False},
     }, media_body=MediaFileUpload(video_path, mimetype="video/mp4",
         resumable=True, chunksize=8 * 1024 * 1024))
-    result = request.execute()
+    response = None
+    while response is None:
+        progress, response = request.next_chunk(num_retries=5)
+        if progress:
+            print(f"YouTube yükleme: %{int(progress.progress() * 100)}")
+    result = response
     video_id = result.get("id")
     if not video_id:
         raise RuntimeError("YouTube API yanıtında video ID bulunamadı; yükleme doğrulanamadı.")
+    check = service.videos().list(part="status,processingDetails", id=video_id).execute()
+    uploaded = check.get("items", [])
+    if not uploaded:
+        raise RuntimeError(f"YouTube yükleme sonrası video doğrulanamadı: {video_id}")
+    upload_status = uploaded[0].get("status", {}).get("uploadStatus", "unknown")
+    processing = uploaded[0].get("processingDetails", {}).get("processingStatus", "unknown")
+    print(f"YouTube doğrulandı: uploadStatus={upload_status}, processing={processing}")
     print(f"YOUTUBE_PUBLISHED id={video_id} url=https://www.youtube.com/shorts/{video_id}")
     return video_id
 
