@@ -210,7 +210,7 @@ def upload_video(path: Path, pexels_ids: list[int], dry_run: bool) -> str | None
         print(f"DRY RUN: {TARGET_SECONDS} saniyelik yatay video hazırlandı; yayınlanmadı.")
         return None
 
-    result = service.videos().insert(
+    upload_request = service.videos().insert(
         part="snippet,status",
         body={
             "snippet": {
@@ -228,10 +228,23 @@ def upload_video(path: Path, pexels_ids: list[int], dry_run: bool) -> str | None
         media_body=MediaFileUpload(
             str(path), mimetype="video/mp4", resumable=True, chunksize=8 * 1024 * 1024
         ),
-    ).execute()
+    )
+    response = None
+    while response is None:
+        progress, response = upload_request.next_chunk(num_retries=5)
+        if progress:
+            print(f"YouTube uzun video yükleme: %{int(progress.progress() * 100)}")
+    result = response
     video_id = result.get("id")
     if not video_id:
         raise RuntimeError("YouTube API video ID döndürmedi; yayın doğrulanamadı.")
+    check = service.videos().list(part="status,processingDetails", id=video_id).execute()
+    uploaded = check.get("items", [])
+    if not uploaded:
+        raise RuntimeError(f"YouTube yükleme sonrası uzun video doğrulanamadı: {video_id}")
+    upload_status = uploaded[0].get("status", {}).get("uploadStatus", "unknown")
+    processing = uploaded[0].get("processingDetails", {}).get("processingStatus", "unknown")
+    print(f"YouTube uzun video doğrulandı: uploadStatus={upload_status}, processing={processing}")
     print(f"YOUTUBE_LONG_PUBLISHED id={video_id} url=https://www.youtube.com/watch?v={video_id}")
     return video_id
 
