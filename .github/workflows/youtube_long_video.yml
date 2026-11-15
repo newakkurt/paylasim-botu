@@ -65,7 +65,7 @@ jobs:
             {
               echo "## Long-form YouTube publishing blocked"
               echo "Configure these repository secrets:"
-              for name in "${missing[@]}"; do echo "- `$name`"; done
+              for name in "${missing[@]}"; do printf -- '- `%s`\n' "$name"; done
             } >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
