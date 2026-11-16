@@ -11,6 +11,22 @@ Bu depo; doğa içerikleri üretimi, Buffer üzerinden X paylaşımı, İstanbul
 - **YouTube uzun video:** Pexels'ten benzersiz yatay klipleri FFmpeg ile 720p/16:9 derleme hâline getirir; haftalık en az 5 dakikalık video yayımlar.
 - **Telegram:** Komutlar, çalışma bildirimleri, günlük etkileşim önerileri ve Pexels video gönderileri.
 
+## X takip geri dönüşü denetimi (salt okunur)
+`x_followback_audit.py`, X'te takip ettiğin hesapları ve takipçilerini resmi X API üzerinden karşılaştırır; seni takip etmeyen hesapları CSV raporuna yazar. Hiçbir hesabı takip etmez veya takipten çıkarmaz; tarayıcı/site otomasyonu kullanmaz.
+
+Gerekli ortam değişkenleri (mevcut X API kullanıcı bağlamı kimlik bilgileri):
+- `X_API_KEY`
+- `X_API_SECRET`
+- `X_ACCESS_TOKEN`
+- `X_ACCESS_SECRET`
+
+Yerel çalıştırma:
+```bash
+python -m pip install -r requirements.txt
+python x_followback_audit.py
+```
+Rapor `x_not_following_back_YYYYMMDD_HHMMSSZ.csv` adıyla oluşturulur. X API erişim düzeyi bu uç noktalara izin vermiyorsa komut hata verir ve eksik veriden rapor üretmez. Rapor yalnızca inceleme içindir; hesap işlemini kullanıcı X uygulamasında kendisi yapar.
+
 ## Otomatik yayın saatleri (Europe/Istanbul)
 | Saat | İş | Hedef |
 |---|---|---|
