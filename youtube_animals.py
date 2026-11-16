@@ -37,12 +37,14 @@ STORIES = [
 ]
 
 def require_env() -> None:
-    missing = [key for key, value in (
-        ("PEXELS_API_KEY", PEXELS_API_KEY),
-        ("YOUTUBE_CLIENT_ID", YOUTUBE_CLIENT_ID),
-        ("YOUTUBE_CLIENT_SECRET", YOUTUBE_CLIENT_SECRET),
-        ("YOUTUBE_REFRESH_TOKEN", YOUTUBE_REFRESH_TOKEN),
-    ) if not value]
+    required = [("PEXELS_API_KEY", PEXELS_API_KEY)]
+    if not DRY_RUN:
+        required.extend([
+            ("YOUTUBE_CLIENT_ID", YOUTUBE_CLIENT_ID),
+            ("YOUTUBE_CLIENT_SECRET", YOUTUBE_CLIENT_SECRET),
+            ("YOUTUBE_REFRESH_TOKEN", YOUTUBE_REFRESH_TOKEN),
+        ])
+    missing = [key for key, value in required if not value]
     if missing:
         raise RuntimeError("Missing GitHub Actions secrets: " + ", ".join(missing))
     if PRIVACY not in {"private", "unlisted", "public"}:
