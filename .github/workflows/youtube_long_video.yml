@@ -1,91 +1,21 @@
-name: YouTube Weekly Long Video
+name: Legacy YouTube Nature Long Video (Manual Only)
 
 on:
-  schedule:
-    - cron: "0 16 * * 0" # Sunday 19:00 Europe/Istanbul (UTC+3)
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Prepare and validate the long video without publishing"
+        description: "Prepare only; do not publish"
         type: boolean
         default: true
-        required: false
-      duration_seconds:
-        description: "Target video duration in seconds (181-900)"
-        type: number
-        default: 300
         required: false
 
 permissions:
   contents: read
 
-concurrency:
-  group: youtube-weekly-long-video
-  cancel-in-progress: false
-
 jobs:
-  publish:
+  notice:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-          cache: "pip"
-
-      - name: Install FFmpeg
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
-
-      - name: Install YouTube publishing dependencies
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install requests google-api-python-client google-auth google-auth-httplib2
-
-      - name: Validate required secrets
-        env:
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          missing=()
-          for name in YOUTUBE_CLIENT_ID YOUTUBE_CLIENT_SECRET YOUTUBE_REFRESH_TOKEN PEXELS_API_KEY; do
-            if [[ -z "${!name:-}" ]]; then missing+=("$name"); fi
-          done
-          if (( ${#missing[@]} > 0 )); then
-            printf '::error::Missing GitHub Actions secrets: %s\n' "${missing[*]}"
-            {
-              echo "## Long-form YouTube publishing blocked"
-              echo "Configure these repository secrets:"
-              for name in "${missing[@]}"; do printf -- '- `%s`\n' "$name"; done
-            } >> "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
-          echo "All required secret names are present. Values were not printed."
-
-      - name: Check Python syntax
-        run: python -m py_compile youtube_long_video.py
-
-      - name: Build and upload long-form video
-        env:
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          YOUTUBE_PRIVACY_STATUS: "public"
-          LONG_VIDEO_SECONDS: ${{ inputs.duration_seconds || '300' }}
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
-          PYTHONUNBUFFERED: "1"
-        run: python youtube_long_video.py
-
-      - name: Confirm long-form result
-        if: success()
-        run: echo "Long-form job completed. Check the build/upload log for YOUTUBE_LONG_PUBLISHED and the watch URL."
+      - run: |
+          echo "::notice::Legacy nature compilation is paused while the channel transitions to original funny-animal stories."
+          echo "No video was built or published."
