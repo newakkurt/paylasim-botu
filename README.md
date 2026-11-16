@@ -48,7 +48,7 @@ GitHub Actions secrets:
 - YOUTUBE_CLIENT_SECRET
 - YOUTUBE_REFRESH_TOKEN
 - PEXELS_API_KEY (mevcutsa tekrar eklemeyin)
-Refresh token'ı sohbete veya repoya yazmayın. Zamanlanmış yüklemeler varsayılan olarak public olur.
+Refresh token'ı sohbete veya repoya yazmayın. Yeni hayvan Shorts iş akışında görünürlük private varsayılandır; eski doğa yayınları otomatik çalışmaz.
 
 ## LinkedIn kurulumu
 LinkedIn Developer Portal'da uygulama oluşturun ve Share on LinkedIn ürününü etkinleştirerek w_member_social iznini alın. OAuth access token üretin.
