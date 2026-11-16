@@ -44,23 +44,36 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install requests google-api-python-client google-auth google-auth-httplib2 gTTS Pillow
       - name: Validate required secrets
+        id: credentials
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
+        shell: bash
         run: |
           set -euo pipefail
           missing=()
-          for name in PEXELS_API_KEY YOUTUBE_CLIENT_ID YOUTUBE_CLIENT_SECRET YOUTUBE_REFRESH_TOKEN; do
-            if [[ -z "${!name:-}" ]]; then missing+=("$name"); fi
-          done
-          if (( ${#missing[@]} > 0 )); then
-            echo "::error::Missing repository secrets: ${missing[*]}"
-            exit 1
+          [[ -n "${PEXELS_API_KEY:-}" ]] || missing+=("PEXELS_API_KEY")
+          if [[ "${DRY_RUN:-}" != "1" ]]; then
+            for name in YOUTUBE_CLIENT_ID YOUTUBE_CLIENT_SECRET YOUTUBE_REFRESH_TOKEN; do
+              if [[ -z "${!name:-}" ]]; then missing+=("$name"); fi
+            done
           fi
-          echo "Required secret names are present; values are never printed."
+          if (( ${#missing[@]} > 0 )); then
+            echo "::warning::Animal video job skipped; missing secrets: ${missing[*]}"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "## Funny Animals workflow skipped"
+              echo "Missing secret names: ${missing[*]}. No upload was attempted."
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "Required secret names are present; values are never printed."
+          fi
       - name: Render and publish animal Short
+        if: steps.credentials.outputs.ready == 'true'
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
