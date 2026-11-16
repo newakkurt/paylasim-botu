@@ -7,8 +7,8 @@ Bu depo; doğa içerikleri üretimi, Buffer üzerinden X paylaşımı, İstanbul
 - **Render:** Telegram komut kontrol panelini çalıştırır. ENABLE_DAILY_SCHEDULER=0 olmalıdır.
 - **Buffer:** Ana doğa gönderilerini X kanalına; hava durumu gönderilerini bağlı X ve Instagram kanallarına yollar.
 - **LinkedIn:** nature_facts.txt içindeki doğa bilgilerini profesyonel metin olarak günlük üye veya yetkili şirket sayfası adına yayımlar.
-- **YouTube Shorts:** Pexels'ten dikey klip seçer ve YouTube Data API v3 ile günlük Shorts olarak yükler.
-- **YouTube uzun video:** Pexels'ten benzersiz yatay klipleri FFmpeg ile 720p/16:9 derleme hâline getirir; haftalık en az 5 dakikalık video yayımlar.
+- **YouTube Funny Animals Shorts:** Pexels'ten dikey hayvan görüntüsü seçer; özgün İngilizce mini hikâye, gTTS anlatım ve ekran yazılarıyla Shorts üretir. Günde iki planlı deneme vardır.
+- **Eski doğa Shorts / derleme:** Otomatik yayınları durduruldu; kanalın yeni konseptine karışmaması için yalnızca arşiv olarak tutulur.
 - **Telegram:** Komutlar, çalışma bildirimleri, günlük etkileşim önerileri ve Pexels video gönderileri.
 
 ## X takip geri dönüşü denetimi (salt okunur)
@@ -35,8 +35,11 @@ Rapor `x_not_following_back_YYYYMMDD_HHMMSSZ.csv` adıyla oluşturulur. X API er
 | 10:00 | Günlük doğa bilgisi | LinkedIn |
 | 11:00, 14:00 | Doğa bilgisi + medya | Buffer: X |
 | 16:00, 21:00 | Pexels doğa videosu | Telegram |
-| 18:00 | Dikey doğa videosu | YouTube Shorts |
-| Pazar 19:00 | 5 dakikalık yatay doğa derlemesi | YouTube uzun video |
+| 13:00, 20:00 | Özgün İngilizce hayvan komedisi | YouTube Shorts (yeni iş akışı) |
+| — | Uzun video | Yeni özgün hikâye formatı hazırlanırken yayın duraklatıldı |
+
+## YouTube Funny Animals kurulumu
+Aktif iş akışı `.github/workflows/youtube_animals.yml` ve `youtube_animals.py` dosyalarıdır. Her video özgün kısa senaryo, İngilizce gTTS anlatımı ve ekranda hook/punchline metinleriyle hazırlanır. Pexels klibi yalnızca görsel kaynak olarak kullanılır ve video açıklamasında kaynak/video ID belirtilir. Zamanlama Europe/Istanbul saat diliminde 13:00 ve 20:00'dır. Manuel `workflow_dispatch` ilk çalıştırmada `dry_run=true` ve `private` görünürlük kullanır. Otomatik zamanlanmış yayınlar da güvenlik için `private` varsayılanındadır; kanal sahibi videoyu kontrol ettikten sonra YouTube Studio'dan herkese açabilir.
 
 ## YouTube kurulumu
 Google Cloud Console'da proje oluşturun, YouTube Data API v3'ü etkinleştirin ve OAuth consent screen'i yapılandırın. OAuth Client ID (Desktop app) oluşturun. Sadece https://www.googleapis.com/auth/youtube.upload kapsamı ile offline refresh token üretin.
@@ -55,14 +58,14 @@ GitHub Actions secrets:
 Şirket sayfası için ayrıca w_organization_social ve uygun sayfa rolü gerekir. LinkedIn token'ları süreli olduğundan süre dolduğunda yenilenmelidir.
 
 ## Güvenli test
-Yeni workflow'ların Run workflow seçeneği varsayılan olarak dry_run=true çalışır: OAuth/kanal kimliği ve içerik/video hazırlığı kontrol edilir, gerçek yayın yapılmaz. Gerçek gönderim için secret'lar tanımlandıktan sonra manuel çalıştırmada dry_run=false seçin. Zamanlanmış Shorts ve haftalık uzun video çalıştırmaları gerçek yayın modundadır.
+Yeni hayvan workflow'unun manuel Run workflow seçeneği varsayılan olarak dry_run=true ve private çalışır. Zamanlanmış işler de private görünürlükle yükler; ilk aşamada otomatik herkese açık yayın yapılmaz. Kanal ve video kalitesi doğrulandıktan sonra görünürlük bilinçli olarak değiştirilebilir.
 
 ## Platform kapsamı
 - **X:** Ana doğa gönderileri Buffer üzerinden zamanlanır.
 - **Instagram:** Hava durumu botu bağlı Instagram kanalına Buffer üzerinden gönderi oluşturmayı dener; yayın durumu ayrıca doğrulanmalıdır.
 - **LinkedIn:** linkedin_bot.py Posts API /rest/posts üzerinden organik gönderi yayımlar.
-- **YouTube Shorts:** youtube_bot.py OAuth refresh token ile kanalı doğrular ve dikey klibi videos.insert ile yükler.
-- **YouTube uzun video:** youtube_long_video.py benzersiz yatay Pexels kliplerini FFmpeg ile birleştirir; varsayılan hedef 300 saniyedir. Manuel çalıştırmada 181-900 saniye arası süre seçilebilir.
+- **YouTube Shorts:** youtube_animals.py OAuth refresh token ile kanalı doğrular; Pexels hayvan klibini özgün İngilizce anlatım ve ekran metniyle birleştirir. Eski youtube_bot.py iş akışı devre dışıdır.
+- **YouTube uzun video:** Eski doğa derlemesi zamanlaması durduruldu. İzleyiciye özgün hikâye ve anlatım sunan hayvan formatı hazırlandıktan sonra yeniden açılacaktır.
 - **Telegram:** Kontrol paneli, bildirimler, etkileşim önerileri ve video gönderileri.
 
 ## Diğer GitHub Actions secrets
