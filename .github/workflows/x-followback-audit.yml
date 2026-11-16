@@ -1,0 +1,40 @@
+name: X Follow-back Audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly audit; this workflow only reads follower/following lists.
+    - cron: "0 7 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install audit dependency
+        run: python -m pip install --disable-pip-version-check tweepy
+      - name: Generate non-followers report
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          REPORT_DIR: reports
+        run: python x_followback_audit.py
+      - name: Upload CSV report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: x-followback-audit-${{ github.run_number }}
+          path: reports/*.csv
+          if-no-files-found: warn
+          retention-days: 14
