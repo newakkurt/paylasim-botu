@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import random
+import shutil
 import subprocess
 import tempfile
 import textwrap
@@ -155,7 +156,11 @@ def main() -> None:
         print(f"Prepared original narrated animal Short: {title}")
         print(f"Story={story['animal']} PexelsVideoID={clip_info['id']} Duration={duration}s Size={output.stat().st_size}")
         if DRY_RUN:
-            print("DRY_RUN enabled: video rendered; no upload attempted.")
+            preview_dir = Path("preview")
+            preview_dir.mkdir(exist_ok=True)
+            preview_path = preview_dir / f"animal_short_{story['animal']}.mp4"
+            shutil.copy2(output, preview_path)
+            print(f"DRY_RUN enabled: video rendered to {preview_path}; no upload attempted.")
             return
         service = youtube_service()
         channels = service.channels().list(part="id,snippet", mine=True).execute().get("items", [])
