@@ -83,3 +83,11 @@ jobs:
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
           PYTHONUNBUFFERED: "1"
         run: python youtube_animals.py
+      - name: Upload preview artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: funny-animals-short-preview
+          path: preview/*.mp4
+          if-no-files-found: ignore
+          retention-days: 3
