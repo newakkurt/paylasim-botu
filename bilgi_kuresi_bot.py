@@ -183,6 +183,7 @@ SOURCE_REFERENCES = {
 
 STATE_FILE = Path(".state/content_history.json")
 HISTORY_DAYS = 7
+SELECTED_POST: dict = {}
 
 def validate_catalog() -> None:
     """Fail before publishing if any post is missing a translation or source."""
@@ -207,7 +208,7 @@ def content_fingerprint(heading: str, body_tr: str) -> str:
     normalized = " ".join((heading + " " + body_tr).lower().split())
     return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
 
-def choose_post(slot: str, now: datetime, *, record: bool = False) -> str:
+def choose_post(slot: str, now: datetime) -> str:
     """Choose a bilingual post while avoiding repeats inside the cooldown window."""
     validate_catalog()
     posts = POSTS.get(slot)
@@ -225,12 +226,12 @@ def choose_post(slot: str, now: datetime, *, record: bool = False) -> str:
     recent = [entry for entry in history if entry.get("timestamp", 0) >= cutoff and entry.get("slot") == slot]
     used = {entry.get("fingerprint") for entry in recent}
     base = now.timetuple().tm_yday % len(posts)
-    index = next((candidate for offset in range(len(posts))
-                  if (candidate := (base + offset) % len(posts))
-                  and content_fingerprint(*posts[candidate]) not in used), None)
-    if index is None:
-        index = next((candidate for offset in range(len(posts))
-                      if content_fingerprint(*posts[(candidate := (base + offset) % len(posts))]) not in used), base)
+    index = base
+    for offset in range(len(posts)):
+        candidate = (base + offset) % len(posts)
+        if content_fingerprint(*posts[candidate]) not in used:
+            index = candidate
+            break
     heading, body_tr = posts[index]
     body_en = translations[index]
     source_label, source_url = sources[index]
@@ -242,13 +243,25 @@ def choose_post(slot: str, now: datetime, *, record: bool = False) -> str:
     )
     if len(message) > 3900:
         raise ValueError(f"Telegram message too long ({len(message)} characters)")
-    if record:
-        history = [entry for entry in history if entry.get("timestamp", 0) >= cutoff]
-        history.append({"slot": slot, "fingerprint": content_fingerprint(heading, body_tr),
-                        "timestamp": now.timestamp(), "index": index})
-        STATE_FILE.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    SELECTED_POST.clear()
+    SELECTED_POST.update({"slot": slot, "fingerprint": content_fingerprint(heading, body_tr),
+                          "index": index})
     print(f"Selected content slot={slot}, item={index + 1}/{len(posts)}, cooldown={HISTORY_DAYS}d")
     return message
+
+def record_published_post(now: datetime) -> None:
+    """Persist history only after Telegram confirms the text message was sent."""
+    if not SELECTED_POST:
+        return
+    try:
+        history = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        history = []
+    cutoff = now.timestamp() - HISTORY_DAYS * 86400
+    history = [entry for entry in history if entry.get("timestamp", 0) >= cutoff]
+    history.append({**SELECTED_POST, "timestamp": now.timestamp()})
+    STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    STATE_FILE.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 def find_video_url(query: str) -> str | None:
     """Find a short landscape MP4 on Pexels; return None when unavailable."""
@@ -343,7 +356,7 @@ def send_message(token: str, chat_id: str, message: str) -> dict:
 def main() -> int:
     now = datetime.now(TZ)
     slot = get_slot()
-    message = choose_post(slot, now, record=publish_live)
+    message = choose_post(slot, now)
     is_schedule = os.getenv("GITHUB_EVENT_NAME") == "schedule"
     publish_live = is_schedule or os.getenv("PUBLISH_LIVE", "").lower() == "true"
     if not publish_live:
@@ -367,6 +380,7 @@ def main() -> int:
 
     text_result = send_message(token, chat_id, message)
     message_id = text_result.get("result", {}).get("message_id")
+    record_published_post(now)
     print(f"Published bilingual text slot={slot}, message_id={message_id}, chat={chat_id}")
     return 0
 
