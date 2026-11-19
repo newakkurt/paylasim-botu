@@ -94,6 +94,15 @@ python -m compileall -q .
 python -m unittest discover -s tests -v
 
 
+## Bilgi Küresi X (Twitter) yayın akışı
+- Yayın kodu: `bilgi_kuresi_x.py`
+- Zamanlama: `.github/workflows/bilgi-kuresi-x.yml`
+- Saatler (Europe/Istanbul): 10:00, 15:00 ve 20:00.
+- Her paylaşım Türkçe ve İngilizce iki gönderilik X dizisi olarak hazırlanır; uygun olduğunda Pexels'ten kısa video eklenir.
+- Buffer üzerinden bağlı X kanalına gönderilir. `BUFFER_CHANNEL_ID` tanımlıysa doğrudan o kanal kullanılır; boşsa hesapta tek bir X kanalı bulunması gerekir.
+- Gerekli GitHub Secrets: `BUFFER_API_KEY`, `PEXELS_API_KEY` (video isteğe bağlı), `BUFFER_CHANNEL_ID` (birden fazla X kanalı varsa gerekli).
+- Manuel workflow çalıştırması varsayılan olarak dry-run'dır; gerçek gönderim için `publish_live=true` seçilir. Zamanlanmış çalıştırmalar otomatik yayın yapar.
+
 ## Bilgi Küresi Telegram kanalı
 Bilgi Küresi yayın akışı, mevcut Telegram kontrol botundan ve sosyal medya yayınlarından bağımsızdır.
 - Kanal: https://t.me/BilgiKuresi
