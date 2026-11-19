@@ -1,0 +1,40 @@
+name: Bilgi Kuresi X Publisher
+
+on:
+  schedule:
+    # Europe/Istanbul: 10:00, 15:00, 20:00 (UTC is 3 hours behind)
+    - cron: "0 7 * * *"
+    - cron: "0 12 * * *"
+    - cron: "0 17 * * *"
+  workflow_dispatch:
+    inputs:
+      publish_live:
+        description: "Gerçek X hesabına gönder (kapalıysa yalnızca önizleme)"
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bilgi-kuresi-x-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Preview or publish bilingual X thread
+        run: python bilgi_kuresi_x.py
+        env:
+          GITHUB_EVENT_NAME: \${{ github.event_name }}
+          PUBLISH_LIVE: \${{ inputs.publish_live }}
+          BUFFER_API_KEY: \${{ secrets.BUFFER_API_KEY }}
+          BUFFER_CHANNEL_ID: \${{ secrets.BUFFER_CHANNEL_ID }}
+          PEXELS_API_KEY: \${{ secrets.PEXELS_API_KEY }}
