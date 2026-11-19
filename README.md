@@ -92,3 +92,15 @@ Yeni hayvan workflow'unun manuel Run workflow seçeneği varsayılan olarak dry_
 python -m pip install -r requirements.txt
 python -m compileall -q .
 python -m unittest discover -s tests -v
+
+
+## Bilgi Küresi Telegram kanalı
+Bilgi Küresi yayın akışı, mevcut Telegram kontrol botundan ve sosyal medya yayınlarından bağımsızdır.
+- Kanal: https://t.me/BilgiKuresi
+- Yayın kodu: `bilgi_kuresi_bot.py`
+- Zamanlama: GitHub Actions `.github/workflows/bilgi-kuresi.yml`
+- Saatler (Europe/Istanbul): 09:00 genel kültür/bilim/tarih/evren, 12:00 network, 15:00 yapay zekâ, 18:00 karakter/disiplin, 21:00 iman/ahlak.
+- İçerikler yedi günlük döngüyle değişir; dinî paylaşımlarda sure/ayet referansı, teknik ve bilimsel paylaşımlarda kaynak bağlantısı kullanılır.
+- Gerekli GitHub Secret: `BILGI_KURESI_BOT_TOKEN`. İsteğe bağlı Repository Variable: `BILGI_KURESI_CHAT_ID` (varsayılan `@BilgiKuresi`).
+- Manuel workflow çalıştırması varsayılan olarak dry-run'dır. Gerçek gönderim için `publish_live=true` açıkça seçilmelidir. Zamanlanmış çalıştırmalar otomatik gönderim yapar.
+- Yeni bot token'ı mevcut `TELEGRAM_BOT_TOKEN` değerinin üzerine yazılmaz; iki Telegram akışı ayrı kalır.
