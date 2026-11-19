@@ -146,10 +146,10 @@ def choose_post(slot: str, now: datetime) -> str:
     body_tr = re.sub(r"(?m)^\n*(?:Temel )?Kaynak: .+$", "", body_tr).rstrip()
     bibliography = ""
     if source_lines:
-        bibliography = "\\n\\n📚 KAYNAKÇA\\n" + "\\n".join(source_lines)
+        bibliography = "\n\n📚 KAYNAKÇA\n" + "\n".join(source_lines)
     return (
-        f"{heading}\\n\\n🇹🇷 TR\\n{body_tr}"
-        f"\\n\\n🇬🇧 EN\\n{body_en}"
+        f"{heading}\n\n🇹🇷 TR\n{body_tr}"
+        f"\n\n🇬🇧 EN\n{body_en}"
         f"{bibliography}"
     )
 
