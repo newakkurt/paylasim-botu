@@ -49,7 +49,7 @@ POSTS = [
         "category": "CHARACTER",
         "tr": "Güçlü duruş, yüksek ses değil; sözünün arkasında durmak, sakin kalmak ve hata yaptığında sorumluluk almaktır. 🧭",
         "en": "Strength is not a loud voice. It is keeping your word, staying calm, and taking responsibility when you make a mistake. 🧭",
-        "source": "",
+        "source": "https://www.apa.org/topics/behavioral-health/healthy-habits",
         "query": "mountain sunrise silhouette",
     },
     {
@@ -77,14 +77,14 @@ POSTS = [
         "category": "AI",
         "tr": "RAG akışı: soruyu al, ilgili belgeyi bul, sonra yanıt üret. Böylece cevap güncel ve kurum içi kaynaklara dayandırılabilir. 🔎",
         "en": "RAG workflow: receive a question, retrieve relevant documents, then generate an answer grounded in those sources. 🔎",
-        "source": "",
+        "source": "https://cloud.google.com/use-cases/retrieval-augmented-generation",
         "query": "computer code digital data",
     },
     {
         "category": "CHARACTER",
         "tr": "Disiplin, her gün büyük işler yapmak değil; küçük ama doğru adımları aksatmadan tekrarlamaktır. Bugün 20 dakika öğrenmeye ayır. ⏳",
         "en": "Discipline is not doing something huge every day. It is repeating small, meaningful actions consistently. Spend 20 minutes learning today. ⏳",
-        "source": "",
+        "source": "https://www.apa.org/topics/behavioral-health/healthy-habits",
         "query": "person reading book desk",
     },
     {
@@ -188,10 +188,9 @@ def main() -> int:
     now = datetime.now(TZ)
     index = now.timetuple().tm_yday % len(POSTS)
     item = POSTS[index]
-    source_tr = f"\nKaynak / Source: {item['source']}" if item["source"] else ""
-    source_en = f"\nSource: {item['source']}" if item["source"] else ""
-    tr = f"🌍 BİLGİ KÜRESİ | {item['category']}\n\n{item['tr']}{source_tr}\n\n🇹🇷 Türkçe"
-    en = f"🌐 KNOWLEDGE SPHERE | {item['category']}\n\n{item['en']}{source_en}\n\n🇬🇧 English"
+    source_footer = f"\n\n📚 KAYNAKÇA\n{item['source']}" if item["source"] else ""
+    tr = f"🌍 BİLGİ KÜRESİ | {item['category']}\n\n🇹🇷 TR\n{item['tr']}"
+    en = f"🌐 KNOWLEDGE SPHERE | {item['category']}\n\n🇬🇧 EN\n{item['en']}{source_footer}"
     event = os.getenv("GITHUB_EVENT_NAME", "")
     live = event == "schedule" or os.getenv("PUBLISH_LIVE", "").lower() == "true"
     if not live:
