@@ -223,7 +223,7 @@ def choose_post(slot: str, now: datetime) -> str:
     except (FileNotFoundError, json.JSONDecodeError):
         history = []
         STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
-        STATE_FILE.write_text("[]\\n", encoding="utf-8")
+        STATE_FILE.write_text("[]\n", encoding="utf-8")
     cutoff = now.timestamp() - HISTORY_DAYS * 86400
     recent = [entry for entry in history if entry.get("timestamp", 0) >= cutoff and entry.get("slot") == slot]
     used = {entry.get("fingerprint") for entry in recent}
