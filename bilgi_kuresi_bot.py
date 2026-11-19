@@ -139,10 +139,18 @@ def choose_post(slot: str, now: datetime) -> str:
     index = now.timetuple().tm_yday % len(posts)
     heading, body_tr = posts[index]
     body_en = translations[index]
-    date_label = now.strftime("%d.%m.%Y")
+    # Keep source references out of the Turkish paragraph and collect them
+    # into a single bibliography footer after both language sections.
+    import re
+    source_lines = re.findall(r"(?m)^(?:Temel )?Kaynak: .+$", body_tr)
+    body_tr = re.sub(r"(?m)^\n*(?:Temel )?Kaynak: .+$", "", body_tr).rstrip()
+    bibliography = ""
+    if source_lines:
+        bibliography = "\\n\\n📚 KAYNAKÇA\\n" + "\\n".join(source_lines)
     return (
-        f"{heading}\n\n🇹🇷 TR\n{body_tr}"
-        f"\n\n🇬🇧 EN\n{body_en}"
+        f"{heading}\\n\\n🇹🇷 TR\\n{body_tr}"
+        f"\\n\\n🇬🇧 EN\\n{body_en}"
+        f"{bibliography}"
     )
 
 def find_video_url(query: str) -> str | None:
