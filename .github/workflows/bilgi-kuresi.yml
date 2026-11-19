@@ -1,6 +1,10 @@
 name: Bilgi Kuresi Telegram Publisher
 
 on:
+  push:
+    paths:
+      - 'bilgi_kuresi_bot.py'
+      - '.github/workflows/bilgi-kuresi.yml'
   schedule:
     # Europe/Istanbul: 09:00, 12:00, 15:00, 18:00, 21:00 (UTC is 3 hours behind)
     - cron: "0 6 * * *"
@@ -57,7 +61,7 @@ jobs:
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           GITHUB_EVENT_PATH: ${{ github.event_path }}
-          BILGI_KURESI_SLOT: ${{ inputs.slot }}
+          BILGI_KURESI_SLOT: ${{ inputs.slot || 'genel_kultur' }}
           PUBLISH_LIVE: ${{ inputs.publish_live }}
           BILGI_KURESI_BOT_TOKEN: ${{ secrets.BILGI_KURESI_BOT_TOKEN }}
           BILGI_KURESI_CHAT_ID: ${{ vars.BILGI_KURESI_CHAT_ID || '@BilgiKuresi' }}
