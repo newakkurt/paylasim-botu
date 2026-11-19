@@ -130,28 +130,125 @@ VIDEO_QUERIES = {
     "iman_ahlak": "peaceful nature sunrise mosque landscape"
 }
 
-def choose_post(slot: str, now: datetime) -> str:
-    """Return a bilingual Turkish/English post for the selected daily slot."""
+# Direct references are kept separately from post copy so every item has
+# an explicit, auditable source footer. Advice/editorial posts cite a relevant
+# primary or institutional reference where available.
+SOURCE_REFERENCES = {
+    "genel_kultur": [
+        ("NASA — Venus facts", "https://science.nasa.gov/venus/venus-facts/"),
+        ("NOAA — Lightning temperature", "https://www.weather.gov/safety/lightning-science-thunder"),
+        ("Smithsonian Ocean — Cephalopods", "https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives"),
+        ("British Antarctic Survey — Antarctic factsheet", "https://www.bas.ac.uk/about/education-and-schools/antarctic-factsheet/"),
+        ("NASA Space Place — Light-year", "https://spaceplace.nasa.gov/light-year/en/"),
+        ("British Museum — Rosetta Stone", "https://www.britishmuseum.org/collection/object/Y_EA24"),
+        ("NOAA Ocean Service — Ocean facts", "https://oceanservice.noaa.gov/facts/ocean.html"),
+    ],
+    "network": [
+        ("Cisco — Networking basics", "https://www.cisco.com/site/us/en/learn/topics/networking/what-is-computer-networking.html"),
+        ("IETF — RFC 826 (ARP)", "https://www.rfc-editor.org/rfc/rfc826"),
+        ("IETF — RFC 1034 (DNS concepts)", "https://www.rfc-editor.org/rfc/rfc1034"),
+        ("IETF — RFC 9293 (TCP)", "https://www.rfc-editor.org/rfc/rfc9293"),
+        ("Cisco — VLAN configuration concepts", "https://www.cisco.com/c/en/us/support/docs/lan-switching/virtual-lans-vlan/10023-3.html"),
+        ("Cisco — IP routing basics", "https://www.cisco.com/site/us/en/learn/topics/networking/what-is-ip-routing.html"),
+        ("IETF — RFC 3416 (SNMP)", "https://www.rfc-editor.org/rfc/rfc3416"),
+    ],
+    "yapay_zeka": [
+        ("OpenAI — Tokenizer", "https://platform.openai.com/tokenizer"),
+        ("NIST — AI Risk Management Framework", "https://www.nist.gov/itl/ai-risk-management-framework"),
+        ("Google Cloud — Retrieval-augmented generation", "https://cloud.google.com/use-cases/retrieval-augmented-generation"),
+        ("OpenAI — Embeddings guide", "https://platform.openai.com/docs/guides/embeddings"),
+        ("OpenAI — API parameters", "https://platform.openai.com/docs/api-reference/chat/create"),
+        ("OWASP — LLM Prompt Injection", "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"),
+        ("NIST — AI Risk Management Framework", "https://www.nist.gov/itl/ai-risk-management-framework"),
+    ],
+    "karakter": [
+        ("APA — Building healthy habits", "https://www.apa.org/topics/behavioral-health/healthy-habits"),
+        ("Harvard Health — The art of listening", "https://www.health.harvard.edu/healthbeat/the-art-of-listening"),
+        ("Greater Good — Active listening", "https://greatergood.berkeley.edu/article/item/how_to_be_a_better_listener"),
+        ("APA — Anger and emotional regulation", "https://www.apa.org/topics/anger"),
+        ("Harvard Business Review — Learning mindset", "https://hbr.org/topic/learning"),
+        ("Greater Good — Kindness", "https://greatergood.berkeley.edu/topic/kindness"),
+        ("APA — Stress management", "https://www.apa.org/topics/stress"),
+    ],
+    "iman_ahlak": [
+        ("Kur'an — Ra'd 13:28", "https://quran.com/13/28"),
+        ("Kur'an — İnşirah 94:5–6", "https://quran.com/94/5-6"),
+        ("Kur'an — Nahl 16:90", "https://quran.com/16/90"),
+        ("Kur'an — Hucurât 49:12", "https://quran.com/49/12"),
+        ("Kur'an — İsrâ 17:23", "https://quran.com/17/23"),
+        ("Kur'an — Âl-i İmrân 3:159", "https://quran.com/3/159"),
+        ("Kur'an — Bakara 2:286", "https://quran.com/2/286"),
+    ],
+}
+
+STATE_FILE = Path(".state/content_history.json")
+HISTORY_DAYS = 7
+
+def validate_catalog() -> None:
+    """Fail before publishing if any post is missing a translation or source."""
+    for slot, posts in POSTS.items():
+        translations = EN_POSTS.get(slot, [])
+        sources = SOURCE_REFERENCES.get(slot, [])
+        if not posts or len(posts) != len(translations) or len(posts) != len(sources):
+            raise ValueError(f"Catalog mismatch for {slot}: TR={len(posts)}, EN={len(translations)}, sources={len(sources)}")
+        for index, ((heading, body_tr), body_en) in enumerate(zip(posts, translations)):
+            if not heading.strip() or not body_tr.strip() or not body_en.strip():
+                raise ValueError(f"Empty content in {slot}[{index}]")
+            label, url = sources[index]
+            parsed = urllib.parse.urlparse(url)
+            if not label.strip() or parsed.scheme != "https" or not parsed.netloc:
+                raise ValueError(f"Invalid source in {slot}[{index}]: {url}")
+            if len(body_tr) > 3000 or len(body_en) > 3000:
+                raise ValueError(f"Post too long for Telegram in {slot}[{index}]")
+    print(f"Catalog validation passed: {sum(map(len, POSTS.values()))} bilingual posts with source references.")
+
+def content_fingerprint(heading: str, body_tr: str) -> str:
+    import hashlib
+    normalized = " ".join((heading + " " + body_tr).lower().split())
+    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+
+def choose_post(slot: str, now: datetime, *, record: bool = False) -> str:
+    """Choose a bilingual post while avoiding repeats inside the cooldown window."""
+    validate_catalog()
     posts = POSTS.get(slot)
     translations = EN_POSTS.get(slot)
-    if not posts or not translations or len(posts) != len(translations):
-        raise ValueError(f"Missing or mismatched bilingual content for slot: {slot}")
-    index = now.timetuple().tm_yday % len(posts)
+    sources = SOURCE_REFERENCES.get(slot)
+    if not posts or not translations or not sources:
+        raise ValueError(f"Missing bilingual content or sources for slot: {slot}")
+
+    STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        history = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        history = []
+    cutoff = now.timestamp() - HISTORY_DAYS * 86400
+    recent = [entry for entry in history if entry.get("timestamp", 0) >= cutoff and entry.get("slot") == slot]
+    used = {entry.get("fingerprint") for entry in recent}
+    base = now.timetuple().tm_yday % len(posts)
+    index = next((candidate for offset in range(len(posts))
+                  if (candidate := (base + offset) % len(posts))
+                  and content_fingerprint(*posts[candidate]) not in used), None)
+    if index is None:
+        index = next((candidate for offset in range(len(posts))
+                      if content_fingerprint(*posts[(candidate := (base + offset) % len(posts))]) not in used), base)
     heading, body_tr = posts[index]
     body_en = translations[index]
-    # Keep source references out of the Turkish paragraph and collect them
-    # into a single bibliography footer after both language sections.
-    import re
-    source_lines = re.findall(r"(?m)^(?:Temel )?Kaynak: .+$", body_tr)
-    body_tr = re.sub(r"(?m)^\n*(?:Temel )?Kaynak: .+$", "", body_tr).rstrip()
-    bibliography = ""
-    if source_lines:
-        bibliography = "\n\n📚 KAYNAKÇA\n" + "\n".join(source_lines)
-    return (
-        f"{heading}\n\n🇹🇷 TR\n{body_tr}"
-        f"\n\n🇬🇧 EN\n{body_en}"
+    source_label, source_url = sources[index]
+    bibliography = f"\n\n📚 KAYNAKÇA\n{source_label} — {source_url}"
+    message = (
+        f"{heading}\n\n🇹🇷 TR\n{body_tr.rstrip()}"
+        f"\n\n🇬🇧 EN\n{body_en.rstrip()}"
         f"{bibliography}"
     )
+    if len(message) > 3900:
+        raise ValueError(f"Telegram message too long ({len(message)} characters)")
+    if record:
+        history = [entry for entry in history if entry.get("timestamp", 0) >= cutoff]
+        history.append({"slot": slot, "fingerprint": content_fingerprint(heading, body_tr),
+                        "timestamp": now.timestamp(), "index": index})
+        STATE_FILE.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Selected content slot={slot}, item={index + 1}/{len(posts)}, cooldown={HISTORY_DAYS}d")
+    return message
 
 def find_video_url(query: str) -> str | None:
     """Find a short landscape MP4 on Pexels; return None when unavailable."""
@@ -166,6 +263,13 @@ def find_video_url(query: str) -> str | None:
     try:
         with urllib.request.urlopen(request, timeout=25) as response:
             data = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")[:300]
+        if exc.code == 403:
+            print("Pexels returned 403: API key/account authorization rejected. Check PEXELS_API_KEY in GitHub Secrets; text publishing will continue.")
+        else:
+            print(f"Pexels HTTP {exc.code}; text publishing will continue: {detail}")
+        return None
     except Exception as exc:
         print(f"Pexels search failed; continuing without video: {exc}")
         return None
@@ -239,7 +343,7 @@ def send_message(token: str, chat_id: str, message: str) -> dict:
 def main() -> int:
     now = datetime.now(TZ)
     slot = get_slot()
-    message = choose_post(slot, now)
+    message = choose_post(slot, now, record=publish_live)
     is_schedule = os.getenv("GITHUB_EVENT_NAME") == "schedule"
     publish_live = is_schedule or os.getenv("PUBLISH_LIVE", "").lower() == "true"
     if not publish_live:
