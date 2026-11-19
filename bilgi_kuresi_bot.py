@@ -235,7 +235,7 @@ def choose_post(slot: str, now: datetime) -> str:
     heading, body_tr = posts[index]
     body_en = translations[index]
     import re
-    body_tr = re.sub(r"(?m)^[ \\t]*(?:Temel )?Kaynak: .+$", "", body_tr).rstrip()
+    body_tr = re.sub(r"(?m)^ *(?:Temel )?Kaynak: .+$", "", body_tr).rstrip()
     source_label, source_url = sources[index]
     bibliography = f"\n\n📚 KAYNAKÇA\n{source_label} — {source_url}"
     message = (
