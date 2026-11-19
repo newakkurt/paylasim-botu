@@ -52,3 +52,4 @@ jobs:
           PUBLISH_LIVE: ${{ inputs.publish_live }}
           BILGI_KURESI_BOT_TOKEN: ${{ secrets.BILGI_KURESI_BOT_TOKEN }}
           BILGI_KURESI_CHAT_ID: ${{ vars.BILGI_KURESI_CHAT_ID || '@BilgiKuresi' }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
