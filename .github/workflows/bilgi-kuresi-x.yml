@@ -1,6 +1,10 @@
 name: Bilgi Kuresi X Publisher
 
 on:
+  push:
+    paths:
+      - 'bilgi_kuresi_x.py'
+      - '.github/workflows/bilgi-kuresi-x.yml'
   schedule:
     # Europe/Istanbul: 10:00, 15:00, 20:00 (UTC is 3 hours behind)
     - cron: "0 7 * * *"
