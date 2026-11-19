@@ -28,7 +28,7 @@ SCHEDULE_TO_SLOT = {
 POSTS = {
     "genel_kultur": [
         ("🌍 BİLGİ KÜRESİ | EVREN", "Venüs'te bir gün, Venüs'ün Güneş etrafındaki bir yılından daha uzundur. Kendi ekseni etrafındaki dönüşü yaklaşık 243 Dünya günü, Güneş çevresindeki turu yaklaşık 225 Dünya günüdür.\n\nEvren, alıştığımız zaman ölçülerini bile şaşırtabiliyor.\n\nKaynak: NASA — https://science.nasa.gov/venus/"),
-        ("⚡ BİLGİ KÜRESİ | BİLİM", "Yıldırımın içindeki havanın sıcaklığı yaklaşık 30.000 kelvine ulaşabilir. Bu, Güneş'in görünür yüzey sıcaklığının yaklaşık 5.500 kelvin olmasından çok daha yüksektir.\n\nDoğadaki enerji, bazen en güçlü laboratuvarları bile geride bırakır.\n\nKaynak: NOAA — https://www.noaa.gov/"),
+        ("⚡ BİLGİ KÜRESİ | BİLİM", "Yıldırım kanalının çevresindeki hava yaklaşık 30.000 °C'ye kadar ısınabilir. Bu, Güneş'in görünür yüzey sıcaklığının yaklaşık 5.500 °C'lik sıcaklığından çok daha yüksektir.\n\nDoğadaki enerji, bazen en güçlü laboratuvarları bile geride bırakır.\n\nKaynak: NOAA — https://www.noaa.gov/"),
         ("🐙 BİLGİ KÜRESİ | DOĞA", "Ahtapotların üç kalbi vardır: İkisi solungaçlara kan pompalar, üçüncüsü kanı vücudun geri kalanına gönderir.\n\nDoğayı tanıdıkça, canlılığın ne kadar farklı çözümler geliştirdiğini görürüz.\n\nKaynak: Smithsonian Ocean — https://ocean.si.edu/"),
         ("🏜️ BİLGİ KÜRESİ | COĞRAFYA", "Antarktika, dünyanın en büyük çölüdür. Çöl olmak için sıcak olmak gerekmez; temel ölçüt, bölgenin çok az yağış almasıdır.\n\nBazen bir kavramı doğru anlamak, ezberlediğimiz görüntüyü değiştirmeye yeter.\n\nKaynak: British Antarctic Survey — https://www.bas.ac.uk/"),
         ("🌌 BİLGİ KÜRESİ | ASTRONOMİ", "Işık yılı bir zaman değil, mesafe birimidir: Işığın boşlukta bir yılda aldığı yol yaklaşık 9,46 trilyon kilometredir.\n\nGökyüzüne baktığımızda yalnızca uzaklığı değil, geçmişten gelen ışığı da görürüz.\n\nKaynak: NASA — https://science.nasa.gov/"),
@@ -77,7 +77,7 @@ POSTS = {
 EN_POSTS = {
     "genel_kultur": [
         "A day on Venus is longer than its year. Venus takes about 243 Earth days to rotate once, but only about 225 days to orbit the Sun.\n\nThe universe can challenge even our everyday sense of time.",
-        "Air inside a lightning channel can reach around 30,000 kelvin—far hotter than the Sun's visible surface.\n\nNature can produce astonishing amounts of energy.",
+        "Air around a lightning channel can reach about 30,000°C—far hotter than the Sun's visible surface, which is about 5,500°C.\n\nNature can produce astonishing amounts of energy.",
         "Octopuses have three hearts: two pump blood to the gills, while the third pumps it to the rest of the body.\n\nThe natural world is full of remarkable adaptations.",
         "Antarctica is the world's largest desert. A desert is defined by very low precipitation, not by high temperatures.\n\nUnderstanding a concept can change the picture we have in mind.",
         "A light-year is a unit of distance, not time. It is about 9.46 trillion kilometres—the distance light travels in a year.\n\nWhen we look at the sky, we also see light from the past.",
