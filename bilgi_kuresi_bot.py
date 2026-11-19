@@ -141,9 +141,8 @@ def choose_post(slot: str, now: datetime) -> str:
     body_en = translations[index]
     date_label = now.strftime("%d.%m.%Y")
     return (
-        f"{heading}\n\nTR\n{body_tr}"
-        f"\n\nEN\n{body_en}"
-        f"\n\n📅 {date_label} | @BilgiKuresi"
+        f"{heading}\n\n🇹🇷 TR\n{body_tr}"
+        f"\n\n🇬🇧 EN\n{body_en}"
     )
 
 def find_video_url(query: str) -> str | None:
@@ -248,7 +247,7 @@ def main() -> int:
     query = VIDEO_QUERIES.get(slot, "nature technology")
     video_url = find_video_url(query)
     if video_url:
-        video_caption = f"🌍 BİLGİ KÜRESİ | {slot.replace('_', ' ').upper()}\nTR • EN"
+        video_caption = f"🌍 BİLGİ KÜRESİ | {slot.replace('_', ' ').upper()}\n🇹🇷 TR • 🇬🇧 EN"
         video_result = send_video(token, chat_id, video_url, video_caption)
         print(f"Published video message_id={video_result.get('result', {}).get('message_id')}")
     else:
