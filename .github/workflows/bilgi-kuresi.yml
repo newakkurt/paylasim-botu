@@ -1,0 +1,54 @@
+name: Bilgi Kuresi Telegram Publisher
+
+on:
+  schedule:
+    # Europe/Istanbul: 09:00, 12:00, 15:00, 18:00, 21:00 (UTC is 3 hours behind)
+    - cron: "0 6 * * *"
+    - cron: "0 9 * * *"
+    - cron: "0 12 * * *"
+    - cron: "0 15 * * *"
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Test edilecek içerik kategorisi"
+        type: choice
+        required: true
+        default: genel_kultur
+        options:
+          - genel_kultur
+          - network
+          - yapay_zeka
+          - karakter
+          - iman_ahlak
+      publish_live:
+        description: "Gerçek kanala gönder (kapalıysa yalnızca test çıktısı üretir)"
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bilgi-kuresi-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate and publish scheduled post
+        run: python bilgi_kuresi_bot.py
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+          BILGI_KURESI_SLOT: ${{ inputs.slot }}
+          PUBLISH_LIVE: ${{ inputs.publish_live }}
+          BILGI_KURESI_BOT_TOKEN: ${{ secrets.BILGI_KURESI_BOT_TOKEN }}
+          BILGI_KURESI_CHAT_ID: ${{ vars.BILGI_KURESI_CHAT_ID || '@BilgiKuresi' }}
