@@ -141,9 +141,9 @@ def choose_post(slot: str, now: datetime) -> str:
     body_en = translations[index]
     date_label = now.strftime("%d.%m.%Y")
     return (
-        f"{heading}\\n\\n🇹🇷 TÜRKÇE\\n{body_tr}"
-        f"\\n\\n🇬🇧 ENGLISH\\n{body_en}"
-        f"\\n\\n📅 {date_label} | @BilgiKuresi"
+        f"{heading}\n\n🇹🇷 TÜRKÇE\n{body_tr}"
+        f"\n\n🇬🇧 ENGLISH\n{body_en}"
+        f"\n\n📅 {date_label} | @BilgiKuresi"
     )
 
 def find_video_url(query: str) -> str | None:
@@ -236,7 +236,7 @@ def main() -> int:
     is_schedule = os.getenv("GITHUB_EVENT_NAME") == "schedule"
     publish_live = is_schedule or os.getenv("PUBLISH_LIVE", "").lower() == "true"
     if not publish_live:
-        print(f"[DRY RUN] slot={slot}\\n{message}")
+        print(f"[DRY RUN] slot={slot}\n{message}")
         print("Live publishing is disabled. Set publish_live=true only for a deliberate test.")
         return 0
 
@@ -248,7 +248,7 @@ def main() -> int:
     query = VIDEO_QUERIES.get(slot, "nature technology")
     video_url = find_video_url(query)
     if video_url:
-        video_caption = f"🌍 BİLGİ KÜRESİ | {slot.replace('_', ' ').upper()}\\n🇹🇷 Türkçe • 🇬🇧 English"
+        video_caption = f"🌍 BİLGİ KÜRESİ | {slot.replace('_', ' ').upper()}\n🇹🇷 Türkçe • 🇬🇧 English"
         video_result = send_video(token, chat_id, video_url, video_caption)
         print(f"Published video message_id={video_result.get('result', {}).get('message_id')}")
     else:
