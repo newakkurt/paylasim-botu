@@ -50,6 +50,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Check Python syntax
+        run: python -m py_compile bilgi_kuresi_bot.py bilgi_kuresi_x.py
       - name: Validate and publish scheduled post
         run: python bilgi_kuresi_bot.py
         env:
