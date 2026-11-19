@@ -73,15 +73,126 @@ POSTS = {
     ],
 }
 
+
+EN_POSTS = {
+    "genel_kultur": [
+        "A day on Venus is longer than its year. Venus takes about 243 Earth days to rotate once, but only about 225 days to orbit the Sun.\n\nThe universe can challenge even our everyday sense of time.",
+        "Air inside a lightning channel can reach around 30,000 kelvin—far hotter than the Sun's visible surface.\n\nNature can produce astonishing amounts of energy.",
+        "Octopuses have three hearts: two pump blood to the gills, while the third pumps it to the rest of the body.\n\nThe natural world is full of remarkable adaptations.",
+        "Antarctica is the world's largest desert. A desert is defined by very low precipitation, not by high temperatures.\n\nUnderstanding a concept can change the picture we have in mind.",
+        "A light-year is a unit of distance, not time. It is about 9.46 trillion kilometres—the distance light travels in a year.\n\nWhen we look at the sky, we also see light from the past.",
+        "The Rosetta Stone helped scholars decipher ancient Egyptian hieroglyphs because the same decree was written in three scripts. It was discovered in 1799.\n\nSometimes one artefact can help recover the voice of an entire civilisation.",
+        "About 71% of Earth's surface is covered by ocean. Oceans influence climate, drive the water cycle and support countless forms of life.\n\nUnderstanding our planet begins with protecting it."
+    ],
+    "network": [
+        "A switch forwards traffic within a local network using MAC addresses. A router forwards IP packets between different networks.\n\nThink: Is the destination in the same VLAN, or should the packet go to the default gateway?",
+        "In IPv4 networks, ARP finds the local MAC address associated with a known IP address. A device checks its ARP cache first and sends a local query if no entry exists.\n\nAsk yourself: Is the destination in the same subnet?",
+        "DNS is a distributed naming system that resolves domain names into records such as IP addresses. Browsers usually perform DNS resolution before connecting to a domain.\n\nTroubleshooting tip: check the DNS response, then test connectivity to the destination IP.",
+        "A TCP connection is traditionally established with a three-way handshake: SYN, SYN-ACK and ACK.\n\nCan you find these three packets in Wireshark?",
+        "A VLAN divides one physical switching infrastructure into logical broadcast domains. This can separate user, server and guest networks when designed properly.\n\nRemember: a VLAN alone is not a firewall; Layer 3 access policies also matter.",
+        "If an IP packet is not destined for the local network, the device checks its routing table for the best route. Most clients use a default gateway for destinations without a more specific route.\n\nPractice: inspect 'route print' on Windows or 'ip route' on Linux.",
+        "SNMP polling is when a monitoring system periodically requests information from a device. A trap is an event notification sent by the device without waiting for the next poll.\n\nFor example, a linkDown trap can report a port failure sooner than periodic polling."
+    ],
+    "yapay_zeka": [
+        "Large language models split text into pieces called tokens and generate responses by predicting the next token from context. A token is not always a whole word.\n\nThat is why context windows and token costs matter for long prompts.",
+        "AI can produce fluent, confident-sounding answers that are still incorrect. This is often called a hallucination.\n\nVerify important decisions, technical commands, historical claims and religious information with trusted sources.",
+        "With retrieval-augmented generation (RAG), a model retrieves relevant information from an external source before generating an answer.\n\nSimple flow: question → search → relevant document → answer.",
+        "An embedding represents text or other data as a numerical vector. Items with similar meanings can be placed near one another in vector space.\n\nEmbeddings are widely used in semantic search and recommendation systems.",
+        "Temperature is a setting that can affect the randomness of model outputs. Lower values often produce more consistent responses; higher values can produce more varied ones.\n\nIt does not guarantee accuracy.",
+        "Prompt injection is an attempt to make a system treat untrusted content as instructions and behave in an unintended way.\n\nRule: never automatically trust text from a user, webpage or document as a system instruction.",
+        "A few impressive examples are not enough to evaluate an AI system. Use representative test cases, error analysis and regular measurement.\n\nA good system is one that can be measured and improved."
+    ],
+    "karakter": [
+        "A strong character does not mean being harsh to everyone. It means keeping your word, calmly maintaining boundaries and taking responsibility for mistakes.\n\nToday's practice: keep one small promise you have made.",
+        "Motivation changes; routine carries you toward your goals. A small good habit repeated daily can be more lasting than occasional bursts of effort.\n\nChoose one skill and give it 20 minutes today.",
+        "Charisma is not about talking constantly. It is about listening at the right time, speaking clearly and avoiding unnecessary showmanship.\n\nToday's practice: listen without interrupting.",
+        "Pausing before responding in anger is not weakness. A brief pause can prevent words you may later regret.\n\nTake a breath and remember your purpose before reacting.",
+        "Admitting what you do not know is the beginning of learning. People who are willing to ask questions do not have to defend what they mistakenly believe.\n\nWrite down one thing you do not understand and research it.",
+        "Character is revealed not only by how we treat people who benefit us, but also by how we treat those who expect nothing from us.\n\nDo one good deed today without expecting anything in return.",
+        "Trying to do everything can leave you unable to do what matters. Set priorities and complete one task with focus.\n\nChoose one task you will finish before moving on."
+    ],
+    "iman_ahlak": [
+        "“Surely in the remembrance of Allah do hearts find comfort.”\n\n— Qur'an, Ar-Ra'd 13:28\n\nTake a quiet moment today to remember Allah and make du'a with reflection.",
+        "“Indeed, with hardship comes ease.”\n\n— Qur'an, Ash-Sharh 94:5–6\n\nDo not lose hope in difficult times. Keep taking the right steps with patience, effort and prayer.",
+        "“Indeed, Allah commands justice, good conduct and giving to relatives.”\n\n— Qur'an, An-Nahl 16:90\n\nGood character is shown not only in words, but through fairness and kindness.",
+        "The Qur'an teaches us to avoid much suspicion, not to spy and not to backbite.\n\n— Qur'an, Al-Hujurat 49:12\n\nBefore speaking about someone, ask: Is what I am saying true and necessary?",
+        "The Qur'an teaches kindness to parents and forbids speaking to them with disrespect.\n\n— Qur'an, Al-Isra 17:23\n\nCall your parents today, ask how they are, or make a sincere prayer for them.",
+        "The Qur'an teaches that after making a decision and striving, we should place our trust in Allah.\n\n— Qur'an, Ali 'Imran 3:159\n\nTawakkul does not mean abandoning precautions; do your best and leave the outcome to Allah.",
+        "“Allah does not burden a soul beyond what it can bear.”\n\n— Qur'an, Al-Baqarah 2:286\n\nFulfil your responsibilities without exhausting yourself. Make an effort, seek help and ask Allah for ease."
+    ]
+}
+
+VIDEO_QUERIES = {
+    "genel_kultur": "nature science space ocean history",
+    "network": "data center server network technology",
+    "yapay_zeka": "artificial intelligence technology computer",
+    "karakter": "mountain sunrise calm person discipline",
+    "iman_ahlak": "peaceful nature sunrise mosque landscape"
+}
+
 def choose_post(slot: str, now: datetime) -> str:
-    """Select one deterministic, rotating post for the Istanbul calendar day."""
+    """Return a bilingual Turkish/English post for the selected daily slot."""
     posts = POSTS.get(slot)
-    if not posts:
-        raise ValueError(f"Unknown content slot: {slot}")
+    translations = EN_POSTS.get(slot)
+    if not posts or not translations or len(posts) != len(translations):
+        raise ValueError(f"Missing or mismatched bilingual content for slot: {slot}")
     index = now.timetuple().tm_yday % len(posts)
-    heading, body = posts[index]
+    heading, body_tr = posts[index]
+    body_en = translations[index]
     date_label = now.strftime("%d.%m.%Y")
-    return f"{heading}\n\n{body}\n\n📅 {date_label} | @BilgiKuresi"
+    return (
+        f"{heading}\\n\\n🇹🇷 TÜRKÇE\\n{body_tr}"
+        f"\\n\\n🇬🇧 ENGLISH\\n{body_en}"
+        f"\\n\\n📅 {date_label} | @BilgiKuresi"
+    )
+
+def find_video_url(query: str) -> str | None:
+    """Find a short landscape MP4 on Pexels; return None when unavailable."""
+    api_key = os.getenv("PEXELS_API_KEY", "").strip()
+    if not api_key:
+        print("PEXELS_API_KEY missing; video step will be skipped.")
+        return None
+    url = "https://api.pexels.com/videos/search?" + urllib.parse.urlencode({
+        "query": query, "per_page": 12, "orientation": "landscape"
+    })
+    request = urllib.request.Request(url, headers={"Authorization": api_key})
+    try:
+        with urllib.request.urlopen(request, timeout=25) as response:
+            data = json.loads(response.read().decode("utf-8"))
+    except Exception as exc:
+        print(f"Pexels search failed; continuing without video: {exc}")
+        return None
+    videos = [v for v in data.get("videos", []) if 5 <= (v.get("duration") or 0) <= 45]
+    for video in videos:
+        files = sorted(
+            video.get("video_files", []),
+            key=lambda item: (item.get("file_type") == "video/mp4", item.get("quality") == "hd", item.get("width") or 0),
+            reverse=True,
+        )
+        for item in files:
+            if item.get("file_type") == "video/mp4" and item.get("link"):
+                return item["link"]
+    return None
+
+def send_video(token: str, chat_id: str, video_url: str, caption: str) -> dict:
+    """Ask Telegram to fetch and publish the public MP4 URL."""
+    url = f"https://api.telegram.org/bot{token}/sendVideo"
+    payload = urllib.parse.urlencode({
+        "chat_id": chat_id,
+        "video": video_url,
+        "caption": caption[:900],
+        "supports_streaming": "true",
+    }).encode("utf-8")
+    request = urllib.request.Request(url, data=payload, method="POST")
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            result = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        details = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"Telegram sendVideo HTTP {exc.code}: {details}") from exc
+    if not result.get("ok"):
+        raise RuntimeError(f"Telegram rejected video: {result}")
+    return result
 
 def get_slot() -> str:
     event_name = os.getenv("GITHUB_EVENT_NAME", "")
@@ -125,17 +236,27 @@ def main() -> int:
     is_schedule = os.getenv("GITHUB_EVENT_NAME") == "schedule"
     publish_live = is_schedule or os.getenv("PUBLISH_LIVE", "").lower() == "true"
     if not publish_live:
-        print(f"[DRY RUN] slot={slot}\n{message}")
-        print("Manual publishing is disabled. Set publish_live=true only for a deliberate live test.")
+        print(f"[DRY RUN] slot={slot}\\n{message}")
+        print("Live publishing is disabled. Set publish_live=true only for a deliberate test.")
         return 0
 
     token = os.getenv("BILGI_KURESI_BOT_TOKEN", "").strip()
     chat_id = os.getenv("BILGI_KURESI_CHAT_ID", "@BilgiKuresi").strip()
     if not token:
         raise RuntimeError("Missing BILGI_KURESI_BOT_TOKEN GitHub Secret")
-    result = send_message(token, chat_id, message)
-    message_id = result.get("result", {}).get("message_id")
-    print(f"Published slot={slot}, message_id={message_id}, chat={chat_id}")
+
+    query = VIDEO_QUERIES.get(slot, "nature technology")
+    video_url = find_video_url(query)
+    if video_url:
+        video_caption = f"🌍 BİLGİ KÜRESİ | {slot.replace('_', ' ').upper()}\\n🇹🇷 Türkçe • 🇬🇧 English"
+        video_result = send_video(token, chat_id, video_url, video_caption)
+        print(f"Published video message_id={video_result.get('result', {}).get('message_id')}")
+    else:
+        print("No suitable video found; publishing bilingual text only.")
+
+    text_result = send_message(token, chat_id, message)
+    message_id = text_result.get("result", {}).get("message_id")
+    print(f"Published bilingual text slot={slot}, message_id={message_id}, chat={chat_id}")
     return 0
 
 if __name__ == "__main__":
