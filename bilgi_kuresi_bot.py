@@ -18,11 +18,11 @@ from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Europe/Istanbul")
 SCHEDULE_TO_SLOT = {
-    "0 6 * * *": "genel_kultur",
-    "0 9 * * *": "network",
-    "0 12 * * *": "yapay_zeka",
-    "0 15 * * *": "karakter",
-    "0 18 * * *": "iman_ahlak",
+    "17 6 * * *": "genel_kultur",
+    "17 9 * * *": "network",
+    "17 12 * * *": "yapay_zeka",
+    "17 15 * * *": "karakter",
+    "17 18 * * *": "iman_ahlak",
 }
 
 POSTS = {
@@ -340,22 +340,42 @@ def get_slot() -> str:
     return slot
 
 def send_message(token: str, chat_id: str, message: str) -> dict:
+    """Send the text post with bounded retries for temporary Telegram/network failures."""
     url = f"https://api.telegram.org/bot{token}/sendMessage"
     payload = urllib.parse.urlencode({
         "chat_id": chat_id,
         "text": message,
         "disable_web_page_preview": "true",
     }).encode("utf-8")
-    request = urllib.request.Request(url, data=payload, method="POST")
-    try:
-        with urllib.request.urlopen(request, timeout=25) as response:
-            result = json.loads(response.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        details = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"Telegram API HTTP {exc.code}: {details}") from exc
-    if not result.get("ok"):
-        raise RuntimeError(f"Telegram API rejected message: {result}")
-    return result
+    last_error = None
+    for attempt in range(1, 4):
+        request = urllib.request.Request(url, data=payload, method="POST")
+        try:
+            with urllib.request.urlopen(request, timeout=25) as response:
+                result = json.loads(response.read().decode("utf-8"))
+            if not result.get("ok"):
+                raise RuntimeError(f"Telegram API rejected message: {result}")
+            return result
+        except urllib.error.HTTPError as exc:
+            details = exc.read().decode("utf-8", errors="replace")
+            last_error = RuntimeError(f"Telegram API HTTP {exc.code}: {details}")
+            # Retry only rate limits and temporary server-side failures.
+            if exc.code != 429 and exc.code not in (500, 502, 503, 504):
+                raise last_error from exc
+            retry_after = 0
+            try:
+                retry_after = int(json.loads(details).get("parameters", {}).get("retry_after", 0))
+            except (ValueError, TypeError, json.JSONDecodeError):
+                pass
+        except (urllib.error.URLError, TimeoutError) as exc:
+            last_error = exc
+            retry_after = 0
+        if attempt < 3:
+            import time
+            delay = max(retry_after, 2 ** attempt)
+            print(f"Telegram temporary send failure; retry {attempt + 1}/3 in {delay}s: {last_error}")
+            time.sleep(min(delay, 30))
+    raise RuntimeError(f"Telegram text delivery failed after 3 attempts: {last_error}")
 
 def main() -> int:
     now = datetime.now(TZ)
