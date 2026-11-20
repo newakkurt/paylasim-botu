@@ -111,7 +111,11 @@ def gql(query: str) -> dict:
     result = request_json(
         BUFFER_URL,
         method="POST",
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {BUFFER_API_KEY}"},
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {BUFFER_API_KEY}",
+            "User-Agent": "BilgiKuresiBot/1.0 (+https://github.com/newakkurt/paylasim-botu)",
+        },
         data=json.dumps({"query": query}).encode("utf-8"),
     )
     if result.get("errors"):
