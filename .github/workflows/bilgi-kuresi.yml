@@ -62,7 +62,8 @@ jobs:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           GITHUB_EVENT_PATH: ${{ github.event_path }}
           BILGI_KURESI_SLOT: ${{ inputs.slot || 'genel_kultur' }}
-          PUBLISH_LIVE: ${{ inputs.publish_live }}
+          # A code-fix push sends one live recovery post; scheduled runs remain live as before.
+          PUBLISH_LIVE: ${{ github.event_name == 'push' || inputs.publish_live }}
           BILGI_KURESI_BOT_TOKEN: ${{ secrets.BILGI_KURESI_BOT_TOKEN }}
           BILGI_KURESI_CHAT_ID: ${{ vars.BILGI_KURESI_CHAT_ID || '@BilgiKuresi' }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
