@@ -397,8 +397,12 @@ def main() -> int:
     video_url = find_video_url(query)
     if video_url:
         video_caption = f"🌍 BİLGİ KÜRESİ | {slot.replace('_', ' ').upper()}\n🇹🇷 TR • 🇬🇧 EN"
-        video_result = send_video(token, chat_id, video_url, video_caption)
-        print(f"Published video message_id={video_result.get('result', {}).get('message_id')}")
+        try:
+            video_result = send_video(token, chat_id, video_url, video_caption)
+            print(f"Published video message_id={video_result.get('result', {}).get('message_id')}")
+        except Exception as exc:
+            # A video delivery problem must never block the main bilingual text post.
+            print(f"Video delivery failed; continuing with text post: {type(exc).__name__}: {exc}")
     else:
         print("No suitable video found; publishing bilingual text only.")
 
