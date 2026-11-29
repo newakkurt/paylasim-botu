@@ -1797,7 +1797,17 @@ def run_job(wait: bool = True, background_reminder: bool = False) -> bool:
             print(f"⏳ Etkileşim hatırlatması {remind_after // 60} dk sonra için zamanlandı.")
         return True
 
-    notify_telegram(f"{err_title} {reason}")
+    # Buffer/X delivery can fail independently of content generation (for
+    # example, expired Buffer credentials). Preserve the reviewed draft in
+    # the configured owner Telegram chat instead of losing the content.
+    fallback_message = (
+        f"⚠️ {err_title} X/Buffer'a gönderilemedi: {reason}\n\n"
+        "📝 GÖZDEN GEÇİRİLMİŞ PAYLAŞIM TASLAĞI\n"
+        f"{text}\n\n"
+        + (f"📚 Kaynak: {src_title}\n\n" if src_title else "")
+        + "Not: Bu mesaj X'te yayınlandığı anlamına gelmez; yalnızca Telegram'a yedek taslak olarak iletildi."
+    )
+    notify_telegram(fallback_message)
     print(reason)
     return False
 
