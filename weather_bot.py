@@ -14,6 +14,8 @@ import requests
 BUFFER_API_URL = "https://api.buffer.com"
 BUFFER_API_KEY = os.getenv("BUFFER_API_KEY", "").strip()
 UNSPLASH_ACCESS_KEY = os.getenv("UNSPLASH_ACCESS_KEY", "").strip()
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 
 ISTANBUL_LAT = 41.0082
 ISTANBUL_LON = 28.9784
@@ -180,6 +182,29 @@ def create_post(channel_id: str, text: str, image_url: str | None = None) -> Non
     print("Hava durumu paylaşıldı:", result["post"])
 
 
+
+def send_telegram_fallback(message: str) -> bool:
+    """Buffer erişilemediğinde içeriği Telegram'a yedek olarak iletir."""
+    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
+        print("Telegram yedek bildirimi için bot token/chat ID eksik.")
+        return False
+    try:
+        response = requests.post(
+            f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
+            json={"chat_id": TELEGRAM_CHAT_ID, "text": message},
+            timeout=15,
+        )
+        response.raise_for_status()
+        if not response.json().get("ok"):
+            raise RuntimeError("Telegram API mesajı kabul etmedi.")
+        print("Telegram yedek bildirimi gönderildi.")
+        return True
+    except (requests.RequestException, ValueError, RuntimeError) as exc:
+        # İstek URL'si bot token içerebileceğinden hata metnini yazdırma.
+        print(f"Telegram yedek bildirimi başarısız: {type(exc).__name__}")
+        return False
+
+
 def main() -> None:
     import sys
     greeting = len(sys.argv) > 1 and sys.argv[1] == "morning"
@@ -193,16 +218,37 @@ def main() -> None:
         print(f"Unsplash kullanılamadı ({exc}); görselsiz paylaşım yapılacak.")
         image_url = None
 
-    if not BUFFER_API_KEY:
-        raise RuntimeError("BUFFER_API_KEY GitHub Secret eksik.")
+    try:
+        if not BUFFER_API_KEY:
+            raise RuntimeError("BUFFER_API_KEY GitHub Secret eksik.")
 
-    org_id = get_organization_id()
-    channels = get_channel_ids(org_id)
+        org_id = get_organization_id()
+        channels = get_channel_ids(org_id)
+        published_count = 0
 
-    if "twitter" in channels:
-        create_post(channels["twitter"], text, image_url)
-    if "instagram" in channels:
-        create_post(channels["instagram"], text, image_url)
+        if "twitter" in channels:
+            create_post(channels["twitter"], text, image_url)
+            published_count += 1
+        if "instagram" in channels:
+            create_post(channels["instagram"], text, image_url)
+            published_count += 1
+        if published_count == 0:
+            raise RuntimeError("Buffer hesabında X veya Instagram kanalı bulunamadı.")
+    except Exception as exc:
+        fallback_message = (
+            "⚠️ HAVA DURUMU YEDEK BİLDİRİMİ\\n"
+            f"Buffer paylaşım akışı tamamlanamadı ({type(exc).__name__}). "
+            "X/Instagram yayın durumunu Buffer'dan kontrol et.\\n\\n"
+            f"{text}"
+        )
+        fallback_sent = send_telegram_fallback(fallback_message)
+        if fallback_sent:
+            print("İçerik Telegram'a yedek olarak iletildi; Buffer hatası nedeniyle iş başarısız işaretlenecek.")
+        raise RuntimeError(
+            "Buffer paylaşımı başarısız; Telegram yedeği gönderildi."
+            if fallback_sent else
+            f"Buffer paylaşımı başarısız: {type(exc).__name__}"
+        ) from exc
 
 
 if __name__ == "__main__":
