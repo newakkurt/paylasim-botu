@@ -1732,6 +1732,7 @@ def run_job(wait: bool = True, background_reminder: bool = False) -> bool:
     # Her tweet tam aynı dakikada çıkmasın: Buffer gecikmesine 0..POST_JITTER_MAX dk eklenir
     delay = 3 + random.randint(0, max(0, POST_JITTER_MAX))
     success, reason, replied = post_to_x(text, media_url, is_video=is_video, delay_min=delay, thread=followups)
+    src_title = (content.get("src") or {}).get("title")
 
     if success:
         st.setdefault("recent_texts", []).append(text[:60])
