@@ -145,7 +145,13 @@ def fetch_video(query: str) -> str | None:
     url = "https://api.pexels.com/videos/search?" + urllib.parse.urlencode(
         {"query": query, "per_page": 10, "orientation": "landscape"}
     )
-    data = request_json(url, headers={"Authorization": PEXELS_API_KEY}, timeout=25)
+    try:
+        data = request_json(url, headers={"Authorization": PEXELS_API_KEY}, timeout=25)
+    except (RuntimeError, OSError, ValueError) as exc:
+        # Video is optional: an upstream Pexels quota/auth failure must not
+        # block the text thread from being queued to Buffer.
+        print(f"Pexels unavailable ({exc}); continuing with text-only thread.")
+        return None
     videos = [v for v in data.get("videos", []) if (v.get("duration") or 0) <= 45]
     if not videos:
         return None
