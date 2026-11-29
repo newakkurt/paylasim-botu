@@ -12,8 +12,8 @@ import random
 import requests
 
 BUFFER_API_URL = "https://api.buffer.com"
-BUFFER_API_KEY = os.environ["BUFFER_API_KEY"]
-UNSPLASH_ACCESS_KEY = os.environ["UNSPLASH_ACCESS_KEY"]
+BUFFER_API_KEY = os.getenv("BUFFER_API_KEY", "").strip()
+UNSPLASH_ACCESS_KEY = os.getenv("UNSPLASH_ACCESS_KEY", "").strip()
 
 ISTANBUL_LAT = 41.0082
 ISTANBUL_LON = 28.9784
@@ -86,7 +86,10 @@ def format_weather_text(data: dict, greeting: bool = False) -> str:
     return text
 
 
-def get_unsplash_image_url(query: str) -> str:
+def get_unsplash_image_url(query: str) -> str | None:
+    if not UNSPLASH_ACCESS_KEY:
+        print("UNSPLASH_ACCESS_KEY eksik; görselsiz paylaşım yapılacak.")
+        return None
     resp = requests.get(
         "https://api.unsplash.com/photos/random",
         params={"query": query, "orientation": "landscape"},
@@ -151,7 +154,7 @@ def get_channel_ids(organization_id: str) -> dict[str, str]:
     return channels
 
 
-def create_post(channel_id: str, text: str, image_url: str) -> None:
+def create_post(channel_id: str, text: str, image_url: str | None = None) -> None:
     data = buffer_graphql(
         """
         mutation CreatePost($input: CreatePostInput!) {
@@ -167,7 +170,7 @@ def create_post(channel_id: str, text: str, image_url: str) -> None:
                 "channelId": channel_id,
                 "schedulingType": "automatic",
                 "mode": "shareNow",
-                "assets": [{"image": {"url": image_url}}],
+                **({"assets": [{"image": {"url": image_url}}]} if image_url else {}),
             }
         },
     )
@@ -184,7 +187,14 @@ def main() -> None:
     weather_data = get_istanbul_weather()
     text = format_weather_text(weather_data, greeting=greeting)
     image_query = pick_image_query(weather_data["current"]["weather_code"])
-    image_url = get_unsplash_image_url(image_query)
+    try:
+        image_url = get_unsplash_image_url(image_query)
+    except (requests.RequestException, KeyError, ValueError) as exc:
+        print(f"Unsplash kullanılamadı ({exc}); görselsiz paylaşım yapılacak.")
+        image_url = None
+
+    if not BUFFER_API_KEY:
+        raise RuntimeError("BUFFER_API_KEY GitHub Secret eksik.")
 
     org_id = get_organization_id()
     channels = get_channel_ids(org_id)
