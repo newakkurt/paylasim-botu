@@ -194,6 +194,28 @@ def publish_thread(channel_id: str, first: str, second: str, media_url: str | No
         return result["post"]["id"]
     raise RuntimeError(result.get("message", "Buffer did not return a post ID"))
 
+def send_telegram_backup(text: str, reason: str) -> bool:
+    """Buffer gönderimi başarısızsa içeriği Telegram'a taslak olarak iletir."""
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+    if not (token and chat_id):
+        print("Telegram yedeği atlandı: TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID eksik.", file=sys.stderr)
+        return False
+    message = f"⚠️ Bilgi Küresi X/Buffer'a gönderilemedi: {reason[:200]}\n\n{text}"
+    try:
+        request_json(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            method="POST",
+            headers={"Content-Type": "application/json"},
+            data=json.dumps({"chat_id": chat_id, "text": message[:4096]}).encode("utf-8"),
+        )
+    except Exception as exc:
+        # Hata metni bot token içeren URL'yi taşıyabilir; yalnızca türünü yaz.
+        print(f"Telegram yedeği başarısız: {type(exc).__name__}", file=sys.stderr)
+        return False
+    print("İçerik Telegram'a yedek taslak olarak gönderildi.")
+    return True
+
 def main() -> int:
     now = datetime.now(TZ)
     index = now.timetuple().tm_yday % len(POSTS)
@@ -209,10 +231,14 @@ def main() -> int:
         print("--- POST 2 ---\n" + en)
         print("Live publishing is disabled. Set publish_live=true for a deliberate test.")
         return 0
-    channel_id = get_x_channel_id()
-    media = fetch_video(item["query"])
-    due = (datetime.now(timezone.utc) + timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
-    post_id = publish_thread(channel_id, tr, en, media, due)
+    try:
+        channel_id = get_x_channel_id()
+        media = fetch_video(item["query"])
+        due = (datetime.now(timezone.utc) + timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        post_id = publish_thread(channel_id, tr, en, media, due)
+    except Exception as exc:
+        send_telegram_backup(f"{tr}\n\n{en}", str(exc))
+        raise
     print(f"Queued bilingual X thread. post_id={post_id}; video={'yes' if media else 'no'}; category={item['category']}")
     return 0
 

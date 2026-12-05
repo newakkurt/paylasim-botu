@@ -236,9 +236,9 @@ def main() -> None:
             raise RuntimeError("Buffer hesabında X veya Instagram kanalı bulunamadı.")
     except Exception as exc:
         fallback_message = (
-            "⚠️ HAVA DURUMU YEDEK BİLDİRİMİ\\n"
+            "⚠️ HAVA DURUMU YEDEK BİLDİRİMİ\n"
             f"Buffer paylaşım akışı tamamlanamadı ({type(exc).__name__}). "
-            "X/Instagram yayın durumunu Buffer'dan kontrol et.\\n\\n"
+            "X/Instagram yayın durumunu Buffer'dan kontrol et.\n\n"
             f"{text}"
         )
         fallback_sent = send_telegram_fallback(fallback_message)
