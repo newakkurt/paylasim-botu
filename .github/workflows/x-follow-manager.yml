@@ -28,6 +28,14 @@ jobs:
       ENABLE_X_AUTO_FOLLOW: ${{ secrets.ENABLE_X_AUTO_FOLLOW }}
       X_USER_ACCESS_TOKEN: ${{ secrets.X_USER_ACCESS_TOKEN }}
       X_USER_ID: ${{ secrets.X_USER_ID }}
+      X_API_KEY: ${{ secrets.X_API_KEY }}
+      X_API_SECRET: ${{ secrets.X_API_SECRET }}
+      X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+      X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+      X_UNFOLLOW_MAX_FOLLOWERS: ${{ vars.X_UNFOLLOW_MAX_FOLLOWERS || '2000' }}
+      X_UNFOLLOW_START: ${{ vars.X_UNFOLLOW_START || '12' }}
+      X_UNFOLLOW_RAMP_STEP: ${{ vars.X_UNFOLLOW_RAMP_STEP || '6' }}
+      X_UNFOLLOW_DAILY_MAX: ${{ vars.X_UNFOLLOW_DAILY_MAX || '45' }}
       X_TARGET_USER_IDS: ${{ vars.X_TARGET_USER_IDS }}
       X_FOLLOW_MIN_FOLLOWERS: ${{ vars.X_FOLLOW_MIN_FOLLOWERS || '1000' }}
       X_CLEANUP_NONFOLLOWERS: ${{ vars.X_CLEANUP_NONFOLLOWERS || 'false' }}
@@ -39,7 +47,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install dependencies
-        run: python -m pip install --upgrade pip requests
+        run: python -m pip install --upgrade pip requests requests-oauthlib
       - name: Run X manager
         run: python x_follow_manager.py
       - name: Save daily action state
