@@ -2,45 +2,45 @@
  "planlar": {
   "2027-01-03": {
    "ayet": {
-    "post_id": "6b395062392b2fb2d376852a",
+    "post_id": "6b3950e1392b2fb2d376c36f",
     "zaman": "2027-01-03T04:00:00.000Z",
     "baslik": "Günün Ayeti",
-    "asset_id": "6b3950615f09f26543ee0794",
+    "asset_id": "6b3950e072f9a1108d0433c2",
     "kart": true
    },
    "hadis": {
-    "post_id": "6b3950655491fab350e8d147",
+    "post_id": "6b3950e44ded4d9c91b4d398",
     "zaman": "2027-01-03T07:00:00.000Z",
     "baslik": "Günün Hadisi",
-    "asset_id": "6b3950648396a525d2aff96d",
+    "asset_id": "6b3950e38396a525d2affa7f",
     "kart": true
    },
    "dua": {
-    "post_id": "6b3950674ded4d9c91b48e4c",
+    "post_id": "6b3950e785d68a419cf74a5a",
     "zaman": "2027-01-03T10:00:00.000Z",
     "baslik": "Günün Duası",
-    "asset_id": "6b3950664d8747557a1ebda1",
+    "asset_id": "6b3950e68396a525d2affa8a",
     "kart": true
    },
    "sure": {
-    "post_id": "6b3950698cfcedbdef504d19",
+    "post_id": "6b3950ea7dc5efb273fe20c2",
     "zaman": "2027-01-03T13:00:00.000Z",
     "baslik": "Günün Suresi",
-    "asset_id": "6b3950694d8747557a1ebda5",
+    "asset_id": "6b3950e9632e57a32acb0e68",
     "kart": true
    },
    "siyer": {
-    "post_id": "6b39506c8cfcedbdef5054f3",
+    "post_id": "6b3950ed392b2fb2d376c854",
     "zaman": "2027-01-03T16:00:00.000Z",
     "baslik": "Siyerden Bir Yaprak",
-    "asset_id": "6b39506badffc8919b821f6a",
+    "asset_id": "6b3950eb8396a525d2affa96",
     "kart": true
    },
    "bilgi": {
-    "post_id": "6b39506e4ded4d9c91b491b9",
+    "post_id": "6b3950f085d68a419cf74f56",
     "zaman": "2027-01-03T19:00:00.000Z",
     "baslik": "Günün Dini Bilgisi",
-    "asset_id": "6b39506d632e57a32acb0d5b",
+    "asset_id": "6b3950ef8396a525d2affa9f",
     "kart": true
    }
   }
