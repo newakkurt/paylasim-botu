@@ -647,6 +647,16 @@ def incele(deger: str) -> int:
                 print(tip, "=>", ", ".join(a["name"] for a in alanlar))
         except Exception as hata:  # noqa: BLE001
             print(tip, "introspection hatası:", hata)
+    if deger == "uzun-test":
+        try:
+            kanal = get_x_channel_id()
+            uzun = "🧪 Uzun gönderi testi (otomatik silinecek)\n\n" + ("Bu bir deneme metnidir. " * 30)
+            pid = buffer_gonderi_olustur(kanal, [uzun], due_at="2027-12-31T12:00:00.000Z")
+            print("UZUN_TEST_KABUL:", pid, "| karakter:", len(uzun))
+            print("silindi mi:", post_sil(pid))
+        except Exception as hata:  # noqa: BLE001
+            print("UZUN_TEST_RED:", type(hata).__name__, str(hata)[:500])
+        return 0
     if deger in ("abonelik", "kanal"):
         try:
             ch_id = os.getenv("BUFFER_CHANNEL_ID", "").strip() or "6ab8b322ea19ca0bde002e01"
