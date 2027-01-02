@@ -2,37 +2,37 @@
  "planlar": {
   "2027-01-03": {
    "ayet": {
-    "post_id": "6b3906476f411e80c717b9a8",
+    "post_id": "6b3934597dc5efb273ef3fd1",
     "zaman": "2027-01-03T04:00:00.000Z",
     "baslik": "Günün Ayeti",
     "tweet_sayisi": 3
    },
    "hadis": {
-    "post_id": "6b3906485871fb99d507591b",
+    "post_id": "6b39345a5491fab350d9788a",
     "zaman": "2027-01-03T07:00:00.000Z",
     "baslik": "Günün Hadisi",
     "tweet_sayisi": 3
    },
    "dua": {
-    "post_id": "6b3906484ded4d9c918e74fb",
+    "post_id": "6b39345a5491fab350d9789e",
     "zaman": "2027-01-03T10:00:00.000Z",
     "baslik": "Günün Duası",
     "tweet_sayisi": 3
    },
    "sure": {
-    "post_id": "6b390648392b2fb2d3506c32",
+    "post_id": "6b39345b4ded4d9c91a67575",
     "zaman": "2027-01-03T13:00:00.000Z",
     "baslik": "Günün Suresi",
     "tweet_sayisi": 3
    },
    "siyer": {
-    "post_id": "6b39064957624d7ef75bcc69",
+    "post_id": "6b39345b8cfcedbdef41b8d9",
     "zaman": "2027-01-03T16:00:00.000Z",
     "baslik": "Siyerden Bir Yaprak",
     "tweet_sayisi": 2
    },
    "bilgi": {
-    "post_id": "6b3906497dc5efb273d7dcbf",
+    "post_id": "6b39345c392b2fb2d3687c2a",
     "zaman": "2027-01-03T19:00:00.000Z",
     "baslik": "Günün Dini Bilgisi",
     "tweet_sayisi": 2
