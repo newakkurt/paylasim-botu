@@ -20,6 +20,16 @@ on:
         type: string
         required: false
         default: ""
+      simdi:
+        description: "Seçilen slotu hemen paylaş (shareNow; elle test)"
+        type: boolean
+        required: true
+        default: false
+      slot:
+        description: "Hemen paylaşılacak slot (simdi=true iken)"
+        type: choice
+        options: [ayet, hadis, dua, sure, siyer, bilgi]
+        default: ayet
 
 permissions:
   contents: write
@@ -52,7 +62,9 @@ jobs:
         run: |
           set -euo pipefail
           ARGS=()
-          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.canli }}" = "true" ]; then
+          if [ "${{ inputs.simdi }}" = "true" ]; then
+            ARGS+=(--simdi --slot "${{ inputs.slot }}")
+          elif [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.canli }}" = "true" ]; then
             ARGS+=(--canli)
           fi
           if [ -n "${{ inputs.tarih }}" ]; then
