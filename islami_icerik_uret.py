@@ -396,6 +396,9 @@ def ayetleri_uret(hedef: int = 80) -> list[dict]:
         c["tr"] = yeni_diyanet_meali(c["sure_no"], c["ayet_no"]) or tr_yedek.get(ref, ("", {}))[0].strip()
         time.sleep(0.08)
         denenen += 1
+        # Muqatta'at (Elif Lâm Mîm vb.) ve birden çok ayeti kapsayan "2,3,4." önekli mealleri atla
+        if len(c["tr"]) < 25 or c["tr"][:1].isdigit() or "]" in c["tr"]:
+            continue
         if not c["tr"] or not t1_sigiyor(c):
             continue
         adaylar.append(c)

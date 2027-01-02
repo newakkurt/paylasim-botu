@@ -13,32 +13,6 @@
   "en_not": ""
  },
  {
-  "ref": "1:3",
-  "sure_no": 1,
-  "ayet_no": 3,
-  "sure_tr": "Fâtiha",
-  "sure_en": "Al-Faatiha",
-  "sure_ar": "سُورَةُ ٱلْفَاتِحَةِ",
-  "ar": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
-  "tr": "2,3,4. Hamd, Âlemlerin Rabbi, Rahmân, Rahîm, hesap ve ceza gününün (ahiret gününün) mâliki Allah’a mahsustur.",
-  "en": "The Entirely Merciful, the Especially Merciful,",
-  "tr_not": "",
-  "en_not": ""
- },
- {
-  "ref": "2:1",
-  "sure_no": 2,
-  "ayet_no": 1,
-  "sure_tr": "Bakara",
-  "sure_en": "Al-Baqara",
-  "sure_ar": "سُورَةُ البَقَرَةِ",
-  "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ الٓمٓ",
-  "tr": "Elif Lâm Mîm.",
-  "en": "Alif, Lam, Meem.",
-  "tr_not": "",
-  "en_not": ""
- },
- {
   "ref": "2:18",
   "sure_no": 2,
   "ayet_no": 18,
@@ -48,19 +22,6 @@
   "ar": "صُمٌّۢ بُكْمٌ عُمْىٌۭ فَهُمْ لَا يَرْجِعُونَ",
   "tr": "Onlar, sağırdırlar, dilsizdirler, kördürler. Artık (hakka) dönmezler.",
   "en": "Deaf, dumb and blind - so they will not return [to the right path].",
-  "tr_not": "",
-  "en_not": ""
- },
- {
-  "ref": "3:1",
-  "sure_no": 3,
-  "ayet_no": 1,
-  "sure_tr": "Âl-i İmrân",
-  "sure_en": "Aal-i-Imraan",
-  "sure_ar": "سُورَةُ آلِ عِمۡرَانَ",
-  "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ الٓمٓ",
-  "tr": "Elif Lâm Mîm.",
-  "en": "Alif, Lam, Meem.",
   "tr_not": "",
   "en_not": ""
  },
@@ -113,19 +74,6 @@
   "ar": "لِّكُلِّ نَبَإٍۢ مُّسْتَقَرٌّۭ ۚ وَسَوْفَ تَعْلَمُونَ",
   "tr": "Her haberin gerçekleşeceği bir zamanı vardır. İleride bileceksiniz.",
   "en": "For every happening is a finality; and you are going to know.",
-  "tr_not": "",
-  "en_not": ""
- },
- {
-  "ref": "7:1",
-  "sure_no": 7,
-  "ayet_no": 1,
-  "sure_tr": "A'râf",
-  "sure_en": "Al-A'raaf",
-  "sure_ar": "سُورَةُ الأَعۡرَافِ",
-  "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ الٓمٓصٓ",
-  "tr": "Elif Lâm Mîm Sâd.",
-  "en": "Alif, Lam, Meem, Sad.",
   "tr_not": "",
   "en_not": ""
  },
@@ -338,19 +286,6 @@
   "en_not": ""
  },
  {
-  "ref": "19:1",
-  "sure_no": 19,
-  "ayet_no": 1,
-  "sure_tr": "Meryem",
-  "sure_en": "Maryam",
-  "sure_ar": "سُورَةُ مَرۡيَمَ",
-  "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ كٓهيعٓصٓ",
-  "tr": "Kâf Hâ Yâ Ayn Sâd.",
-  "en": "Kaf, Ha, Ya, 'Ayn, Sad.",
-  "tr_not": "",
-  "en_not": ""
- },
- {
   "ref": "19:2",
   "sure_no": 19,
   "ayet_no": 2,
@@ -360,19 +295,6 @@
   "ar": "ذِكْرُ رَحْمَتِ رَبِّكَ عَبْدَهُۥ زَكَرِيَّآ",
   "tr": "Bu, Rabbinin, Zekeriya kuluna olan merhametinin anılmasıdır.",
   "en": "[This is] a mention of the mercy of your Lord to His servant Zechariah",
-  "tr_not": "",
-  "en_not": ""
- },
- {
-  "ref": "20:1",
-  "sure_no": 20,
-  "ayet_no": 1,
-  "sure_tr": "Tâhâ",
-  "sure_en": "Taa-Haa",
-  "sure_ar": "سُورَةُ طه",
-  "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ طه",
-  "tr": "Tâ Hâ.",
-  "en": "Ta, Ha.",
   "tr_not": "",
   "en_not": ""
  },
@@ -494,19 +416,6 @@
   "en_not": ""
  },
  {
-  "ref": "26:1",
-  "sure_no": 26,
-  "ayet_no": 1,
-  "sure_tr": "Şuarâ",
-  "sure_en": "Ash-Shu'araa",
-  "sure_ar": "سُورَةُ الشُّعَرَاءِ",
-  "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ طسٓمٓ",
-  "tr": "Tâ Sîn Mîm.",
-  "en": "Ta, Seen, Meem.",
-  "tr_not": "",
-  "en_not": ""
- },
- {
   "ref": "26:84",
   "sure_no": 26,
   "ayet_no": 84,
@@ -546,19 +455,6 @@
   "en_not": ""
  },
  {
-  "ref": "28:1",
-  "sure_no": 28,
-  "ayet_no": 1,
-  "sure_tr": "Kasas",
-  "sure_en": "Al-Qasas",
-  "sure_ar": "سُورَةُ القَصَصِ",
-  "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ طسٓمٓ",
-  "tr": "Tâ-Sîn-Mîm.",
-  "en": "Ta, Seen, Meem.",
-  "tr_not": "",
-  "en_not": ""
- },
- {
   "ref": "28:2",
   "sure_no": 28,
   "ayet_no": 2,
@@ -568,19 +464,6 @@
   "ar": "تِلْكَ ءَايَٰتُ ٱلْكِتَٰبِ ٱلْمُبِينِ",
   "tr": "Bunlar apaçık Kitab’ın âyetleridir.",
   "en": "These are the verses of the clear Book.",
-  "tr_not": "",
-  "en_not": ""
- },
- {
-  "ref": "29:1",
-  "sure_no": 29,
-  "ayet_no": 1,
-  "sure_tr": "Ankebût",
-  "sure_en": "Al-Ankaboot",
-  "sure_ar": "سُورَةُ العَنكَبُوتِ",
-  "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ الٓمٓ",
-  "tr": "Elif Lâm Mîm.",
-  "en": "Alif, Lam, Meem",
   "tr_not": "",
   "en_not": ""
  },
@@ -598,19 +481,6 @@
   "en_not": ""
  },
  {
-  "ref": "30:1",
-  "sure_no": 30,
-  "ayet_no": 1,
-  "sure_tr": "Rûm",
-  "sure_en": "Ar-Room",
-  "sure_ar": "سُورَةُ الرُّومِ",
-  "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ الٓمٓ",
-  "tr": "Elif Lâm Mîm.",
-  "en": "Alif, Lam, Meem.",
-  "tr_not": "",
-  "en_not": ""
- },
- {
   "ref": "30:59",
   "sure_no": 30,
   "ayet_no": 59,
@@ -620,45 +490,6 @@
   "ar": "كَذَٰلِكَ يَطْبَعُ ٱللَّهُ عَلَىٰ قُلُوبِ ٱلَّذِينَ لَا يَعْلَمُونَ",
   "tr": "Allah, bilmeyenlerin kalplerini işte böyle mühürler.",
   "en": "Thus does Allah seal the hearts of those who do not know.",
-  "tr_not": "",
-  "en_not": ""
- },
- {
-  "ref": "31:1",
-  "sure_no": 31,
-  "ayet_no": 1,
-  "sure_tr": "Lokmân",
-  "sure_en": "Luqman",
-  "sure_ar": "سُورَةُ لُقۡمَانَ",
-  "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ الٓمٓ",
-  "tr": "Elif Lâm Mîm.",
-  "en": "Alif, Lam, Meem.",
-  "tr_not": "",
-  "en_not": ""
- },
- {
-  "ref": "31:2",
-  "sure_no": 31,
-  "ayet_no": 2,
-  "sure_tr": "Lokmân",
-  "sure_en": "Luqman",
-  "sure_ar": "سُورَةُ لُقۡمَانَ",
-  "ar": "تِلْكَ ءَايَٰتُ ٱلْكِتَٰبِ ٱلْحَكِيمِ",
-  "tr": "2,3. Bunlar, hikmet dolu Kitab’ın; iyilik yapanlara bir hidayet ve rahmet olarak indirilmiş âyetleridir.",
-  "en": "These are verses of the wise Book,",
-  "tr_not": "",
-  "en_not": ""
- },
- {
-  "ref": "32:1",
-  "sure_no": 32,
-  "ayet_no": 1,
-  "sure_tr": "Secde",
-  "sure_en": "As-Sajda",
-  "sure_ar": "سُورَةُ السَّجۡدَةِ",
-  "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ الٓمٓ",
-  "tr": "Elif Lâm Mîm.",
-  "en": "Alif, Lam, Meem.",
   "tr_not": "",
   "en_not": ""
  },
@@ -728,32 +559,6 @@
   "en_not": ""
  },
  {
-  "ref": "36:1",
-  "sure_no": 36,
-  "ayet_no": 1,
-  "sure_tr": "Yâsîn",
-  "sure_en": "Yaseen",
-  "sure_ar": "سُورَةُ يسٓ",
-  "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ يسٓ",
-  "tr": "Yâ Sîn.",
-  "en": "Ya, Seen.",
-  "tr_not": "",
-  "en_not": ""
- },
- {
-  "ref": "36:2",
-  "sure_no": 36,
-  "ayet_no": 2,
-  "sure_tr": "Yâsîn",
-  "sure_en": "Yaseen",
-  "sure_ar": "سُورَةُ يسٓ",
-  "ar": "وَٱلْقُرْءَانِ ٱلْحَكِيمِ",
-  "tr": "2,3,4. (Ey Muhammed!) Hikmet dolu Kur’an’a andolsun ki, sen elbette dosdoğru bir yol üzere (peygamber) gönderilenlerdensin.",
-  "en": "By the wise Qur'an.",
-  "tr_not": "",
-  "en_not": ""
- },
- {
   "ref": "51:56",
   "sure_no": 51,
   "ayet_no": 56,
@@ -763,19 +568,6 @@
   "ar": "وَمَا خَلَقْتُ ٱلْجِنَّ وَٱلْإِنسَ إِلَّا لِيَعْبُدُونِ",
   "tr": "Ben cinleri ve insanları, ancak bana kulluk etsinler diye yarattım.",
   "en": "And I did not create the jinn and mankind except to worship Me.",
-  "tr_not": "",
-  "en_not": ""
- },
- {
-  "ref": "87:14",
-  "sure_no": 87,
-  "ayet_no": 14,
-  "sure_tr": "A'lâ",
-  "sure_en": "Al-A'laa",
-  "sure_ar": "سُورَةُ الأَعۡلَىٰ",
-  "ar": "قَدْ أَفْلَحَ مَن تَزَكَّىٰ",
-  "tr": "14,15. Arınan ve Rabbinin adını anıp, namaz kılan kimse mutlaka kurtuluşa erer.",
-  "en": "He has certainly succeeded who purifies himself",
   "tr_not": "",
   "en_not": ""
  },
@@ -919,32 +711,6 @@
   "ar": "وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍۢ شَرًّۭا يَرَهُۥ",
   "tr": "Kim de zerre ağırlığınca bir kötülük işlerse, onun cezasını görecektir.",
   "en": "And whoever does an atom's weight of evil will see it.",
-  "tr_not": "",
-  "en_not": ""
- },
- {
-  "ref": "103:1",
-  "sure_no": 103,
-  "ayet_no": 1,
-  "sure_tr": "Asr",
-  "sure_en": "Al-Asr",
-  "sure_ar": "سُورَةُ العَصۡرِ",
-  "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَٱلْعَصْرِ",
-  "tr": "1,2. Andolsun zamana ki, insan gerçekten ziyan içindedir.",
-  "en": "By time,",
-  "tr_not": "",
-  "en_not": ""
- },
- {
-  "ref": "103:2",
-  "sure_no": 103,
-  "ayet_no": 2,
-  "sure_tr": "Asr",
-  "sure_en": "Al-Asr",
-  "sure_ar": "سُورَةُ العَصۡرِ",
-  "ar": "إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ",
-  "tr": "1,2. Andolsun zamana ki, insan gerçekten ziyan içindedir.",
-  "en": "Indeed, mankind is in loss,",
   "tr_not": "",
   "en_not": ""
  },
