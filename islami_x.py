@@ -560,7 +560,7 @@ def incele(deger: str) -> int:
         chs = buffer_gql("query { channels(input: {organizationId: %s}) { id name service } }" % json.dumps(org["id"]))["channels"]
         for ch in chs:
             print("  CH:", ch.get("id"), "|", ch.get("service"), "|", ch.get("name"))
-    for tip in ("Post", "PostMetadata", "PostPublishingError", "TwitterMetadata", "PostsResults"):
+    for tip in ("Post", "PostMetadata", "TwitterPostMetadata", "PostPublishingError", "TwitterMetadata", "PostsResults"):
         try:
             t = buffer_gql('query { __type(name: "%s") { fields { name } inputFields { name } } }' % tip)["__type"]
             if t:
@@ -571,9 +571,9 @@ def incele(deger: str) -> int:
     if deger and deger != "kanal":
         try:
             sonuc = buffer_gql(
-                'query { post(input: {id: %s}) { id text status createdAt sentAt externalLink channelId error { __typename } metadata { __typename } } }'
+                'query { post(input: {id: %s}) { id text status createdAt sentAt externalLink channelId error { message rawError } metadata { __typename ... on TwitterPostMetadata { thread { text } } } } }'
                 % json.dumps(deger))
-            print("POST:", json.dumps(sonuc, ensure_ascii=False)[:6000])
+            print("POST:", json.dumps(sonuc, ensure_ascii=False)[:9000])
         except Exception as hata:  # noqa: BLE001
             print("post sorgusu hatası:", hata)
     return 0
