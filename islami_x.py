@@ -430,7 +430,7 @@ def get_x_channel_id() -> str:
 
 
 def post_mutation(channel_id: str, tweets: list[str], *, due_at: str | None = None,
-                  share_now: bool = False) -> str:
+                  share_now: bool = False, asset_id: str | None = None) -> str:
     """Buffer createPost GraphQL mutasyonunu üretir (saf fonksiyon — test edilebilir)."""
     if not tweets:
         raise ValueError("tweets boş olamaz")
@@ -451,6 +451,8 @@ def post_mutation(channel_id: str, tweets: list[str], *, due_at: str | None = No
     if len(tweets) > 1:
         parcalar = " ".join("{ text: %s }" % json.dumps(t, ensure_ascii=False) for t in tweets)
         q.append(f"    metadata: {{ twitter: {{ thread: [ {parcalar} ] }} }}")
+    if asset_id:
+        q.append(f"    assets: [{{ image: {{ id: {json.dumps(asset_id)} }} }}]")
     q += [
         "  }) {",
         "    ... on PostActionSuccess { post { id } }",
@@ -462,8 +464,9 @@ def post_mutation(channel_id: str, tweets: list[str], *, due_at: str | None = No
 
 
 def buffer_gonderi_olustur(channel_id: str, tweets: list[str], *, due_at: str | None = None,
-                           share_now: bool = False) -> str:
-    sonuc = buffer_gql(post_mutation(channel_id, tweets, due_at=due_at, share_now=share_now))["createPost"]
+                           share_now: bool = False, asset_id: str | None = None) -> str:
+    sonuc = buffer_gql(post_mutation(channel_id, tweets, due_at=due_at, share_now=share_now,
+                                     asset_id=asset_id))["createPost"]
     if sonuc.get("post"):
         return sonuc["post"]["id"]
     raise RuntimeError("Buffer gönderiyi reddetti: " + str(sonuc.get("message", sonuc))[:300])
@@ -543,59 +546,86 @@ def _tarih_coz(metin: str) -> date:
         raise SystemExit(f"Geçersiz tarih (YYYY-MM-DD bekleniyor): {metin}") from hata
 
 
+def kart_gonderileri(gun: date) -> list[dict]:
+    """Görsel kartlı günlük gönderiler: her slot için tweet metni (Türkçe) + ham içerik kaydı."""
+    indeks = gun_indeksi(gun)
+    sonuc = []
+    for slot, saat, baslik in SLOTLAR:
+        liste = veri(slot)
+        kayit = liste[indeks % len(liste)]
+        caption = TWEETLEYICILER[slot](kayit)[0]  # Türkçe tweet = gönderinin metni
+        sonuc.append({"slot": slot, "saat": saat, "baslik": baslik, "caption": caption, "kayit": kayit})
+    return sonuc
+
+
+def _kart_png(slot: str, kayit: dict, hedef: Path) -> str:
+    import islami_kart
+    return islami_kart.kart_png_uret(slot, kayit, hedef)
+
+
 def onizleme_yaz(gun: date) -> None:
-    print(f"=== {gun.isoformat()} ({gun.strftime('%A')}) — İslami X gönderileri ===")
-    for g in o_gunun_gonderileri(gun):
-        print(f"\n── {g['saat']} TR · {g['baslik']} · {len(g['tweets'])} tweet ──")
-        for i, t in enumerate(g["tweets"], 1):
-            print(f"[{i}/{len(g['tweets'])}] ({x_uzunluk(t)}/280)")
-            print(t)
+    print(f"=== {gun.isoformat()} ({gun.strftime('%A')}) — İslami X gönderileri (görsel kart + tweet) ===")
+    for g in kart_gonderileri(gun):
+        print(f"\n── {g['saat']} TR · {g['baslik']} · 1 tweet + görsel kart (1080×1350, Arapça+Türkçe+İngilizce) ──")
+        print(f"[metin] ({x_uzunluk(g['caption'])}/280)")
+        print(g["caption"])
         print()
 
 
 def canli_calistir(durum: dict, simdi: datetime, hedef: date | None = None) -> int:
+    import tempfile
+
     gun = hedef or planlanacak_gun(durum, simdi)
     if gun is None:
         print("Buffer'a planlanacak uygun gün yok (hepsi planlanmış ya da sıradaki gün için henüz erken).")
         return 0
     kayit = durum["planlar"].setdefault(gun.isoformat(), {})
-    gonderiler = o_gunun_gonderileri(gun)
-    hatalar = gonderileri_dogrula(gonderiler)
+    gonderiler = kart_gonderileri(gun)
+    hatalar = [f"{g['slot']}: {x_uzunluk(g['caption'])}" for g in gonderiler
+               if not g["caption"].strip() or x_uzunluk(g["caption"]) > 280 or len(g["caption"]) > 280]
     if hatalar:
-        raise RuntimeError("Tweet sınırı aşılıyor: " + "; ".join(hatalar))
+        raise RuntimeError("Gönderi metni 280 sınırını aşıyor: " + "; ".join(hatalar))
     kanal = get_x_channel_id()
     print(f"Hedef gün: {gun.isoformat()} | kanal: {kanal}")
-    for g in gonderiler:
-        slot = g["slot"]
-        if _slot_tamam(kayit, slot):
-            print(f"  atlandı (zaten planlı): {slot}")
-            continue
-        zaman = slot_zamani(gun, slot)
-        if zaman <= simdi + timedelta(minutes=2):
-            kayit[slot] = {"atlandi": True}
-            print(f"  atlandı (vakti geçmiş): {slot} {SAAT[slot]}")
+    with tempfile.TemporaryDirectory() as gecici:
+        for g in gonderiler:
+            slot = g["slot"]
+            if _slot_tamam(kayit, slot):
+                print(f"  atlandı (zaten planlı): {slot}")
+                continue
+            zaman = slot_zamani(gun, slot)
+            if zaman <= simdi + timedelta(minutes=2):
+                kayit[slot] = {"atlandi": True}
+                print(f"  atlandı (vakti geçmiş): {slot} {SAAT[slot]}")
+                durum_kaydet(durum)
+                continue
+            png = _kart_png(slot, g["kayit"], Path(gecici) / f"{gun.isoformat()}_{slot}.png")
+            asset_id = buffer_asset_yukle(png, f"{gun.isoformat()}_{slot}.png")
+            due = due_at_utc(gun, slot)
+            post_id = buffer_gonderi_olustur(kanal, [g["caption"]], due_at=due, asset_id=asset_id)
+            kayit[slot] = {"post_id": post_id, "zaman": due, "baslik": g["baslik"],
+                           "asset_id": asset_id, "kart": True}
             durum_kaydet(durum)
-            continue
-        due = due_at_utc(gun, slot)
-        post_id = buffer_gonderi_olustur(kanal, g["tweets"], due_at=due)
-        kayit[slot] = {"post_id": post_id, "zaman": due, "baslik": g["baslik"], "tweet_sayisi": len(g["tweets"])}
-        durum_kaydet(durum)
-        print(f"  planlandı: {slot} {SAAT[slot]} TR → {due} (post {post_id})")
+            print(f"  planlandı: {slot} {SAAT[slot]} TR → {due} (post {post_id}, görsel {asset_id})")
     print("Bitti.")
     return 0
 
 
 def simdi_paylas(durum: dict, gun: date, slot: str) -> int:
-    gonderiler = {g["slot"]: g for g in o_gunun_gonderileri(gun)}
-    g = gonderiler[slot]
-    hatalar = gonderileri_dogrula([g])
-    if hatalar:
-        raise RuntimeError("Tweet sınırı aşılıyor: " + "; ".join(hatalar))
+    import tempfile
+
+    g = next(x for x in kart_gonderileri(gun) if x["slot"] == slot)
+    if not g["caption"].strip() or x_uzunluk(g["caption"]) > 280 or len(g["caption"]) > 280:
+        raise RuntimeError(f"Gönderi metni 280 sınırını aşıyor: {x_uzunluk(g['caption'])}")
     kanal = get_x_channel_id()
-    post_id = buffer_gonderi_olustur(kanal, g["tweets"], share_now=True)
-    durum.setdefault("hemen", []).append({"gun": gun.isoformat(), "slot": slot, "post_id": post_id})
+    with tempfile.TemporaryDirectory() as gecici:
+        png = _kart_png(slot, g["kayit"], Path(gecici) / f"{gun.isoformat()}_{slot}.png")
+        asset_id = buffer_asset_yukle(png, f"{gun.isoformat()}_{slot}.png")
+        post_id = buffer_gonderi_olustur(kanal, [g["caption"]], share_now=True, asset_id=asset_id)
+    durum.setdefault("hemen", []).append({"gun": gun.isoformat(), "slot": slot, "post_id": post_id,
+                                           "asset_id": asset_id, "kart": True})
     durum_kaydet(durum)
-    print(f"Hemen paylaşıldı: {gun.isoformat()} {slot} → post {post_id}")
+    print(f"Hemen paylaşıldı: {gun.isoformat()} {slot} → post {post_id} (görsel {asset_id})")
     return 0
 
 

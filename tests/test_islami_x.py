@@ -86,6 +86,50 @@ class TweetTestleri(unittest.TestCase):
         self.assertEqual(ix.gun_indeksi(ix.BASLANGIC), 0)
         self.assertEqual(ix.gun_indeksi(ix.BASLANGIC + timedelta(days=3)), 3)
 
+    def test_kart_gonderileri_metinleri_sinirda(self):
+        for gun_sayisi in range(120):
+            gun = ix.BASLANGIC + timedelta(days=gun_sayisi)
+            gonderiler = ix.kart_gonderileri(gun)
+            self.assertEqual([g["slot"] for g in gonderiler], ix.SLOT_ADLARI)
+            for g in gonderiler:
+                self.assertTrue(g["caption"].strip())
+                self.assertLessEqual(ix.x_uzunluk(g["caption"]), 280, f"{gun} {g['slot']}")
+                self.assertLessEqual(len(g["caption"]), 280, f"{gun} {g['slot']}")
+        # Kart gönderisinin metni, eski thread'in Türkçe tweet'iyle aynı olmalı
+        gun = ix.BASLANGIC
+        eski = ix.o_gunun_gonderileri(gun)
+        yeni = ix.kart_gonderileri(gun)
+        for a, b in zip(eski, yeni):
+            self.assertEqual(a["tweets"][0], b["caption"])
+
+    def test_kart_html_uc_dili_icerir(self):
+        import html as _html
+        import islami_kart
+
+        gun = ix.BASLANGIC
+        kayitlar = islami_kart.gunun_kayitlari(gun)
+        ornek_metin = {
+            "ayet": kayitlar["ayet"]["tr"],
+            "hadis": kayitlar["hadis"]["tr"],
+            "dua": kayitlar["dua"]["tr"],
+            "sure": kayitlar["sure"]["tema_tr"],
+            "siyer": kayitlar["siyer"]["metin_tr"],
+            "bilgi": kayitlar["bilgi"]["metin_tr"],
+        }
+        for slot in ("ayet", "hadis", "dua", "sure", "siyer", "bilgi"):
+            sayfa = islami_kart.html_uret(slot, kayitlar[slot])
+            self.assertIn("TÜRKÇE", sayfa)
+            self.assertIn("ENGLISH", sayfa)
+            self.assertIn(_html.escape(ornek_metin[slot][:20], quote=False), sayfa)
+            self.assertIn('class="content"', sayfa)
+            self.assertIn("dataset.hazir", sayfa)
+        # Arapça asıl metin ayet ve sure kartlarında bulunmalı
+        self.assertIn(_html.escape(kayitlar["ayet"]["ar"][:18], quote=False), islami_kart.html_uret("ayet", kayitlar["ayet"]))
+        self.assertIn(_html.escape(kayitlar["sure"]["ad_ar"][:18], quote=False), islami_kart.html_uret("sure", kayitlar["sure"]))
+        # Siyer ve bilgi kartlarında Arapça etiket bulunur
+        self.assertIn("السيرة النبوية", islami_kart.html_uret("siyer", kayitlar["siyer"]))
+        self.assertIn("معلومة دينية", islami_kart.html_uret("bilgi", kayitlar["bilgi"]))
+
 
 class ZamanlamaTestleri(unittest.TestCase):
     def _zaman(self, yil, ay, gun, saat, dakika=0):
@@ -156,6 +200,15 @@ class BufferSorguTestleri(unittest.TestCase):
     def test_due_at_olmadan_hata(self):
         with self.assertRaises(ValueError):
             ix.post_mutation("kanal1", ["tek"])
+
+    def test_gorsel_ekli_mutasyon(self):
+        q = ix.post_mutation("kanal1", ["📖 GÜNÜN AYETİ"], due_at="2027-01-03T04:00:00.000Z", asset_id="asset123")
+        self.assertIn('assets: [{ image: { id: "asset123" } }]', q)
+        self.assertNotIn("metadata", q)  # tek tweet, thread değil
+        self.assertIn("mode: customScheduled", q)
+        q2 = ix.post_mutation("kanal1", ["tek"], share_now=True, asset_id="asset456")
+        self.assertIn('assets: [{ image: { id: "asset456" } }]', q2)
+        self.assertIn("mode: shareNow", q2)
 
 
 if __name__ == "__main__":

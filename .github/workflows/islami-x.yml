@@ -56,7 +56,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -65,13 +65,20 @@ jobs:
           python-version: "3.11"
 
       - name: Check Python syntax
-        run: python -m py_compile islami_x.py islami_icerik_uret.py
+        run: python -m py_compile islami_x.py islami_icerik_uret.py islami_kart.py
 
       - name: Testler
         run: python -m unittest discover -s tests -p "test_islami*.py" -v
 
-      - name: Bağımlılıkları kur (X silme için tweepy)
-        run: python -m pip install --quiet tweepy
+      - name: Bağımlılıkları kur (tweepy + Playwright/Chromium)
+        run: |
+          python -m pip install --quiet tweepy playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Kart render testi (Buffer'a dokunmadan)
+        run: |
+          python islami_kart.py --tarih 2027-01-03 --slot ayet --png-klasor "$RUNNER_TEMP/kart-test"
+          ls -la "$RUNNER_TEMP/kart-test"
 
       - name: Buffer'a planla / önizle / X'ten sil
         env:

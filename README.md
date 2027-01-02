@@ -10,36 +10,41 @@ X hesabı İslami bilgi sayfasına dönüştürüldü. X'e yalnızca bu sayfa g�
 - X API kredileri tükendiği için (402 Payment Required) X Follow Manager ve X Follow-back Audit yalnızca elle çalıştırılabilir.
 
 ### Günlük yayın akışı (Europe/Istanbul)
-| Saat | Slot | Dil | İçerik |
-|---|---|---|---|
-| 07:00 | `ayet` | TR → EN → AR | Günün Ayeti (Diyanet meali, Sahih International, Arapça metin) |
-| 10:00 | `hadis` | TR → EN → AR | Günün Hadisi (kaynak ve derece bilgisiyle) |
-| 13:00 | `dua` | TR → EN → AR | Günün Duası (Kur'an'dan veya sünnetten, kaynağıyla) |
-| 16:00 | `sure` | TR → EN → AR | Günün Suresi (adı, anlamı, iniş yeri, ayet sayısı, teması) |
-| 19:00 | `siyer` | TR + EN | Siyerden Bir Yaprak (kronolojik, 40 yaprak) |
-| 22:00 | `bilgi` | TR + EN | Günün Dini Bilgisi (Diyanet İslam İlmihali'ne dayalı) |
+| Saat | Slot | İçerik |
+|---|---|---|
+| 07:00 | `ayet` | Günün Ayeti (Arapça metin + Diyanet meali + Sahih International) |
+| 10:00 | `hadis` | Günün Hadisi (kaynak ve derece bilgisiyle) |
+| 13:00 | `dua` | Günün Duası (Kur'an'dan veya sünnetten, kaynağıyla) |
+| 16:00 | `sure` | Günün Suresi (adı, anlamı, iniş yeri, ayet sayısı, teması) |
+| 19:00 | `siyer` | Siyerden Bir Yaprak (kronolojik, 40 yaprak) |
+| 22:00 | `bilgi` | Günün Dini Bilgisi (Diyanet İslam İlmihali'ne dayalı) |
 
-Thread sırası: önce Türkçe tweet, yanıt olarak İngilizce, en sonda Arapça orijinal. Böylece profil akışında Türkçe + İngilizce birlikte görünür; Arapça metin hemen altındadır. Siyer ve dinî bilgi gönderileri Türkçe → İngilizce 2 tweet'tir.
+**Gönderi biçimi (Ocak 2027):** Her slot tek bir X gönderisidir: **1080×1350 görsel kart + kısa Türkçe tweet metni**. Kartın içinde içerik Arapça, Türkçe ve İngilizce olarak birlikte yer alır (ayet/hadis/dua/sure: Arapça asıl metin + Türkçe + İngilizce; siyer ve dinî bilgi: Arapça başlık etiketi + Türkçe + İngilizce). Böylece yanıt/thread olmadan üç dil tek gönderide görünür. Görsel, Buffer'a `assets` ile eklenir (önce `uploads.buffer.com` tus yüklemesi ile asset ID alınır).
 
 ### Dosyalar
-- `islami_x.py` — yayıncı: günün gönderilerini oluşturur, Buffer'a `customScheduled` ile planlar, durumu `islami_x_state.json` dosyasında tutar.
+- `islami_x.py` — yayıncı: günün gönderilerini (metin + kart) hazırlar, Buffer'a `customScheduled` ile planlar, durumu `islami_x_state.json` dosyasında tutar.
+- `islami_kart.py` — üç dilli görsel kart üretici: HTML şablonu + Playwright/Chromium ile 1080×1350 PNG; metin sığmazsa yazıyı otomatik küçültür.
 - `islami_icerik/` — yayına hazır içerik veri seti (`ayetler.json`, `hadisler.json`, `dualar.json`, `sureler.json`, `siyer.json`, `dini_bilgiler.json`).
 - `islami_icerik_uret.py` — veri setini kaynaklardan yeniden üretir (alquran.cloud, kuranmeali.com, hadeethenc.com; siyer ve dinî bilgiler dosyada elle yazılıdır).
-- `.github/workflows/islami-x.yml` — günde bir kez (15:00 UTC / 18:00 TR) çalışır; testleri koşar ve sıradaki günü Buffer'a planlar.
-- `tests/test_islami_x.py` — 120 günün tüm tweetlerini 280 karakter sınırına, döngü kapsamına ve zamanlama mantığına karşı doğrular.
+- `.github/workflows/islami-x.yml` — günde bir kez (15:00 UTC / 18:00 TR) çalışır; testleri koşar, kart render testi yapar ve sıradaki günü Buffer'a planlar.
+- `tests/test_islami_x.py` — 120 günün tweet metinlerini 280 karakter sınırına, kart HTML'lerini üç dile, döngü kapsamına ve zamanlama mantığına karşı doğrular.
 
 ### Zamanlama mantığı
 GitHub Actions zamanlanmış işleri saatlerce gecikebildiği için gönderiler tek tek tetiklenmez; tek çalıştırmada sıradaki günün 6 gönderisi Buffer'a ileri tarihli (`customScheduled`, `dueAt` UTC) planlanır. Buffer kotası (ücretsiz planda kanal başına 10 bekleyen gönderi) için bir seferde yalnızca bir gün kuyruğa eklenir; ilk slotuna 20 saatten fazla kalan günler planlanmaz. Vakti geçmiş slotlar `atlandi` olarak işaretlenir, ertesi gün kaldığı yerden devam edilir.
 
 ### Kullanım
 ```bash
-python islami_x.py --tarih 2027-01-03     # kuru çalışma: günün 6 gönderisini ekrana yazar
-python islami_x.py --canli                # sıradaki uygun günü Buffer'a planlar
-python islami_x.py --simdi --slot ayet    # seçilen gönderiyi hemen paylaşır (elle test)
+python islami_x.py --tarih 2027-01-03     # kuru çalışma: günün 6 gönderi metnini ekrana yazar
+python islami_kart.py --tarih 2027-01-03 --slot ayet --html kart.html   # kart HTML önizlemesi
+python islami_kart.py --tarih 2027-01-03 --hepsi --png-klasor kartlar   # 6 kartı PNG üret (Playwright gerekir)
+python islami_x.py --canli                # sıradaki uygun günü (kart + metin) Buffer'a planlar
+python islami_x.py --simdi --slot ayet --tarih 2027-02-18   # seçilen gönderiyi hemen paylaşır (elle test)
+python islami_x.py --yenile 2027-01-03    # o günün bekleyen Buffer gönderilerini silip yeni şablonla yeniden planlar
+python islami_x.py --incele kuyruk        # Buffer kuyruğunu listeler
 python -m unittest discover -s tests -v   # testler
 ```
-Gerekli GitHub Secrets: `BUFFER_API_KEY` (zorunlu), `BUFFER_CHANNEL_ID` (Buffer hesabında birden fazla X kanalı varsa).
-Manuel workflow çalıştırması varsayılan olarak kuru çalışmadır; gerçek planlama için `canli=true` seçilir.
+Gerekli GitHub Secrets: `BUFFER_API_KEY` (zorunlu; `assets:write` kapsamı görsel yükleme için gerekir), `BUFFER_CHANNEL_ID` (Buffer hesabında birden fazla X kanalı varsa).
+Manuel workflow çalıştırması varsayılan olarak kuru çalışmadır; gerçek planlama için `canli=true` seçilir. Workflow her çalışmada Playwright + Chromium kurar ve Buffer'a dokunmadan bir test kartı render eder.
 
 > İçerik notu: Ayetlerin Türkçe meali Diyanet İşleri Başkanlığı'nın güncel mealidir (Diyanet İşleri Meali - Yeni; kuranmeali.com üzerinden alınır, erişilemezse api.alquran.cloud `tr.diyanet` yedeği kullanılır). Arapça metin (`quran-uthmani`) ve İngilizce meal (`en.sahih`, Saheeh International) api.alquran.cloud'dandır. Hadis ve dualar Hadeeth Encyclopedia'dan (hadeethenc.com) kaynak ve derece bilgisiyle alınmıştır. Siyer ve dinî bilgi metinleri Diyanet İslam İlmihali ve standart siyer kaynaklarına dayanılarak hazırlanmıştır; yayına almadan önce bir ilahiyat ehline kontrol ettirmeniz tavsiye edilir.
 
