@@ -98,34 +98,30 @@ except ValueError:
 
 HELP_TEXT = (
     "🌿 Doğa Paylaşım Botu - Komutlar\n\n"
-    "/paylas — Bilgi + görsel paylaşımı yapar (X + Instagram)\n"
-    "/hava — Anlık İstanbul hava durumu paylaşır\n"
+    "/hava — İstanbul hava durumu paylaşır (Instagram)\n"
     "/video — Pexels'ten tekrarsız HD doğa videosu paylaşır\n"
     "/etkilesim — Günlük etkileşim önerisi (hesap listesi + örnek yorumlar)\n"
     "/durum — Son 7 günün bot çalışma özeti\n"
     "/rapor — Haftalık paylaşım raporu\n"
     "/hatalar — Son başarısız çalışma kayıtları\n"
     "/yardim — Bu mesajı gösterir\n\n"
+    "ℹ️ X paylaşımları kapatıldı; X hesabı İslami bilgi sayfasına dönüştürüldü.\n\n"
     "🕐 Otomatik günlük akış:\n"
     "07:00 — Hava durumu (Günaydın)\n"
     "09:00 — Etkileşim önerisi\n"
-    "11:00, 14:00 — Bilgi + görsel paylaşımı\n"
     "16:00, 21:00 — Video paylaşımı\n\n"
-    "🤝 Bilgi + görsel paylaşımından 16 dk sonra otomatik etkileşim hatırlatması gelir.\n"
     "📊 Pazar günleri haftalık özet rapor otomatik gelir."
 )
 
 # Otomatik günlük paylaşım saatleri (İstanbul saatiyle, 24 saat formatında)
-# Günde 5 paylaşım: 07 hava (Günaydın), 11-14 görsel, 16-21 video
+# X paylaşımları kapatıldı (Ocak 2027): doğa botu ve hava durumunun X ayağı kaldırıldı.
 SCHEDULE = {
     "weather_bot.py": [7],
-    "twitter_nature_bot.py": [11, 14],
     "video_bot.py": [16, 21],
     "engagement_suggestions.py": [9],  # sabah 9'da günlük etkileşim önerisi
 }
 
 COMMANDS = {
-    "/paylas": "twitter_nature_bot.py",
     "/hava": "weather_bot.py",
     "/video": "video_bot.py",
     "/etkilesim": "engagement_suggestions.py",

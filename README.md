@@ -1,11 +1,50 @@
 # Doğa / Sosyal Medya Otomasyon Botları
 
-Bu depo; doğa içerikleri üretimi, Buffer üzerinden X paylaşımı, İstanbul hava durumu, Telegram kontrol paneli ve LinkedIn / YouTube yayın akışlarını bir araya getirir.
+Bu depo; İslami bilgi X sayfası yayını, doğa içerikleri üretimi, İstanbul hava durumu, Telegram kontrol paneli ve LinkedIn / YouTube yayın akışlarını bir araya getirir.
+
+## İslami Bilgi X Sayfası (Ocak 2027)
+X hesabı İslami bilgi sayfasına dönüştürüldü. X'e yalnızca bu sayfa gönderi atar; diğer botların X paylaşımları kapatıldı:
+- Doğa botu (`twitter_nature_bot.py`) zamanlaması kaldırıldı, X paylaşımı `X_POSTING_ENABLED=true` olmadan çalışmaz.
+- Hava durumu botu artık yalnızca Instagram'a paylaşır (`WEATHER_X_ENABLED=true` ile X ayağı geri açılabilir).
+- Eski Bilgi Küresi X yayıncısı (`bilgi_kuresi_x.py` / `bilgi-kuresi-x.yml`) kaldırıldı.
+- X API kredileri tükendiği için (402 Payment Required) X Follow Manager ve X Follow-back Audit yalnızca elle çalıştırılabilir.
+
+### Günlük yayın akışı (Europe/Istanbul)
+| Saat | Slot | Dil | İçerik |
+|---|---|---|---|
+| 07:00 | `ayet` | AR + TR + EN | Günün Ayeti (Arapça metin, Diyanet meali, Sahih International) |
+| 10:00 | `hadis` | AR + TR + EN | Günün Hadisi (kaynak ve derece bilgisiyle) |
+| 13:00 | `dua` | AR + TR + EN | Günün Duası (Kur'an'dan veya sünnetten, kaynağıyla) |
+| 16:00 | `sure` | AR + TR + EN | Günün Suresi (adı, anlamı, iniş yeri, ayet sayısı, teması) |
+| 19:00 | `siyer` | TR + EN | Siyerden Bir Yaprak (kronolojik, 40 yaprak) |
+| 22:00 | `bilgi` | TR + EN | Günün Dini Bilgisi (Diyanet İslam İlmihali'ne dayalı) |
+
+### Dosyalar
+- `islami_x.py` — yayıncı: günün gönderilerini oluşturur, Buffer'a `customScheduled` ile planlar, durumu `islami_x_state.json` dosyasında tutar.
+- `islami_icerik/` — yayına hazır içerik veri seti (`ayetler.json`, `hadisler.json`, `dualar.json`, `sureler.json`, `siyer.json`, `dini_bilgiler.json`).
+- `islami_icerik_uret.py` — veri setini kaynaklardan yeniden üretir (alquran.cloud, hadeethenc.com; siyer ve dinî bilgiler dosyada elle yazılıdır).
+- `.github/workflows/islami-x.yml` — günde bir kez (15:00 UTC / 18:00 TR) çalışır; testleri koşar ve sıradaki günü Buffer'a planlar.
+- `tests/test_islami_x.py` — 120 günün tüm tweetlerini 280 karakter sınırına, döngü kapsamına ve zamanlama mantığına karşı doğrular.
+
+### Zamanlama mantığı
+GitHub Actions zamanlanmış işleri saatlerce gecikebildiği için gönderiler tek tek tetiklenmez; tek çalıştırmada sıradaki günün 6 gönderisi Buffer'a ileri tarihli (`customScheduled`, `dueAt` UTC) planlanır. Buffer kotası (ücretsiz planda kanal başına 10 bekleyen gönderi) için bir seferde yalnızca bir gün kuyruğa eklenir; ilk slotuna 20 saatten fazla kalan günler planlanmaz. Vakti geçmiş slotlar `atlandi` olarak işaretlenir, ertesi gün kaldığı yerden devam edilir.
+
+### Kullanım
+```bash
+python islami_x.py --tarih 2027-01-03     # kuru çalışma: günün 6 gönderisini ekrana yazar
+python islami_x.py --canli                # sıradaki uygun günü Buffer'a planlar
+python islami_x.py --simdi --slot ayet    # seçilen gönderiyi hemen paylaşır (elle test)
+python -m unittest discover -s tests -v   # testler
+```
+Gerekli GitHub Secrets: `BUFFER_API_KEY` (zorunlu), `BUFFER_CHANNEL_ID` (Buffer hesabında birden fazla X kanalı varsa).
+Manuel workflow çalıştırması varsayılan olarak kuru çalışmadır; gerçek planlama için `canli=true` seçilir.
+
+> İçerik notu: Ayet mealleri Diyanet İşleri Başkanlığı mealidir (api.alquran.cloud `tr.diyanet`), İngilizce meal Saheeh International'dır (`en.sahih`). Hadis ve dualar Hadeeth Encyclopedia'dan (hadeethenc.com) kaynak ve derece bilgisiyle alınmıştır. Siyer ve dinî bilgi metinleri Diyanet İslam İlmihali ve standart siyer kaynaklarına dayanılarak hazırlanmıştır; yayına almadan önce bir ilahiyat ehline kontrol ettirmeniz tavsiye edilir.
 
 ## Güncel mimari
 - **GitHub Actions:** Günlük otomatik yayınların tek zamanlama kaynağıdır.
 - **Render:** Telegram komut kontrol panelini çalıştırır. ENABLE_DAILY_SCHEDULER=0 olmalıdır.
-- **Buffer:** Ana doğa gönderilerini X kanalına; hava durumu gönderilerini bağlı X ve Instagram kanallarına yollar.
+- **Buffer:** İslami bilgi sayfasının X gönderilerini ve hava durumunun Instagram gönderisini yollar.
 - **LinkedIn:** nature_facts.txt içindeki doğa bilgilerini profesyonel metin olarak günlük üye veya yetkili şirket sayfası adına yayımlar.
 - **YouTube Funny Animals Shorts:** Pexels'ten dikey hayvan görüntüsü seçer; özgün İngilizce mini hikâye, gTTS anlatım ve ekran yazılarıyla Shorts üretir. Günde iki planlı deneme vardır.
 - **Eski doğa Shorts / derleme:** Otomatik yayınları durduruldu; kanalın yeni konseptine karışmaması için yalnızca arşiv olarak tutulur.
@@ -30,12 +69,13 @@ Rapor `x_not_following_back_YYYYMMDD_HHMMSSZ.csv` adıyla oluşturulur. X API er
 ## Otomatik yayın saatleri (Europe/Istanbul)
 | Saat | İş | Hedef |
 |---|---|---|
-| 07:00 | İstanbul hava durumu | Buffer: X + bağlı Instagram |
+| 07:00 | İstanbul hava durumu | Buffer: Instagram |
+| 07:00, 10:00, 13:00, 16:00, 19:00, 22:00 | İslami bilgi gönderileri (ayet, hadis, dua, sure, siyer, dinî bilgi) | Buffer: X (`islami-x.yml`) |
 | 09:00 | Etkileşim önerileri | Telegram |
-| 10:00 | Günlük doğa bilgisi | LinkedIn |
-| 11:00, 14:00 | Doğa bilgisi + medya | Buffer: X |
+| 09:17, 12:17, 15:17, 18:17, 21:17 | Bilgi Küresi Telegram kanalı | Telegram |
 | 16:00, 21:00 | Pexels doğa videosu | Telegram |
 | 13:00, 20:00 | Özgün İngilizce hayvan komedisi | YouTube Shorts (yeni iş akışı) |
+| — | Doğa botu X paylaşımı | Kapatıldı (X hesabı İslami sayfaya dönüştü) |
 | — | Uzun video | Yeni özgün hikâye formatı hazırlanırken yayın duraklatıldı |
 
 ## YouTube Funny Animals kurulumu
@@ -95,13 +135,7 @@ python -m unittest discover -s tests -v
 
 
 ## Bilgi Küresi X (Twitter) yayın akışı
-- Yayın kodu: `bilgi_kuresi_x.py`
-- Zamanlama: `.github/workflows/bilgi-kuresi-x.yml`
-- Saatler (Europe/Istanbul): 10:00, 15:00 ve 20:00.
-- Her paylaşım Türkçe ve İngilizce iki gönderilik X dizisi olarak hazırlanır; uygun olduğunda Pexels'ten kısa video eklenir.
-- Buffer üzerinden bağlı X kanalına gönderilir. `BUFFER_CHANNEL_ID` tanımlıysa doğrudan o kanal kullanılır; boşsa hesapta tek bir X kanalı bulunması gerekir.
-- Gerekli GitHub Secrets: `BUFFER_API_KEY`, `PEXELS_API_KEY` (video isteğe bağlı), `BUFFER_CHANNEL_ID` (birden fazla X kanalı varsa gerekli).
-- Manuel workflow çalıştırması varsayılan olarak dry-run'dır; gerçek gönderim için `publish_live=true` seçilir. Zamanlanmış çalıştırmalar otomatik yayın yapar.
+Eski Bilgi Küresi X yayıncısı kaldırıldı; X sayfası artık yukarıdaki **İslami Bilgi X Sayfası** akışıyla (`islami_x.py` / `islami-x.yml`) yönetiliyor. Buffer'da tek bir X kanalı vardır ve bu kanal İslami bilgi sayfasına ayrılmıştır.
 
 ## Bilgi Küresi Telegram kanalı
 Bilgi Küresi yayın akışı, mevcut Telegram kontrol botundan ve sosyal medya yayınlarından bağımsızdır.

@@ -1,10 +1,8 @@
 name: X Follow-back Audit
 
 on:
+  # X API kredileri tükendiği için (402 Payment Required) haftalık zamanlama kaldırıldı (Ocak 2027).
   workflow_dispatch:
-  schedule:
-    # Weekly audit; this workflow only reads follower/following lists.
-    - cron: "0 7 * * 1"
 
 permissions:
   contents: read

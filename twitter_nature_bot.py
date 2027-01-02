@@ -1638,6 +1638,11 @@ def build_content(mode: str, st: dict, now: datetime, cat=None, src=None, hook_s
 
 
 def run_job(wait: bool = True, background_reminder: bool = False) -> bool:
+    # X hesabı İslami bilgi sayfasına dönüştürüldü (Ocak 2027). Doğa botunun X paylaşımı
+    # varsayılan olarak kapalıdır; yalnızca X_POSTING_ENABLED=true iken çalışır.
+    if os.getenv("X_POSTING_ENABLED", "false").strip().lower() != "true":
+        print("X paylaşımları kapatıldı (X_POSTING_ENABLED=false). Bu bot artık X'e gönderim yapmıyor.")
+        return True
     st = load_state()
     ok, why = posting_allowed(st)
     if not ok:

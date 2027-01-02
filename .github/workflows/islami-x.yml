@@ -1,0 +1,68 @@
+name: Islami Bilgi X Publisher
+
+on:
+  schedule:
+    # Günde bir kez 18:00 TR (15:00 UTC). GitHub zamanlamaları saatlerce gecikebilir;
+    # bu yüzden gönderiler anında değil, Buffer'da ileri tarihli (customScheduled) planlanır.
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+    inputs:
+      canli:
+        description: "Gerçekten Buffer'a planla (kapalıysa yalnızca önizleme)"
+        type: boolean
+        required: true
+        default: false
+      tarih:
+        description: "Gün (YYYY-MM-DD); boşsa otomatik seçilir"
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: islami-x-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check Python syntax
+        run: python -m py_compile islami_x.py islami_icerik_uret.py
+
+      - name: Testler
+        run: python -m unittest discover -s tests -p "test_islami*.py" -v
+
+      - name: Buffer'a planla / önizle
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_CHANNEL_ID: ${{ secrets.BUFFER_CHANNEL_ID }}
+        run: |
+          set -euo pipefail
+          ARGS=()
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.canli }}" = "true" ]; then
+            ARGS+=(--canli)
+          fi
+          if [ -n "${{ inputs.tarih }}" ]; then
+            ARGS+=(--tarih "${{ inputs.tarih }}")
+          fi
+          python islami_x.py "${ARGS[@]}"
+
+      - name: Durum kaydet
+        if: always()
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          if [ -f islami_x_state.json ]; then
+            git add islami_x_state.json
+            git diff --cached --quiet || (git commit -m "islami-x state" && git pull --rebase --autostash && git push)
+          fi

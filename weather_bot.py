@@ -226,19 +226,21 @@ def main() -> None:
         channels = get_channel_ids(org_id)
         published_count = 0
 
-        if "twitter" in channels:
+        # X kanalı İslami bilgi sayfasına ayrıldı (Ocak 2027); hava durumu artık yalnızca
+        # Instagram'a gider. Gerekirse WEATHER_X_ENABLED=true ile X paylaşımı geri açılabilir.
+        if "twitter" in channels and os.getenv("WEATHER_X_ENABLED", "false").strip().lower() == "true":
             create_post(channels["twitter"], text, image_url)
             published_count += 1
         if "instagram" in channels:
             create_post(channels["instagram"], text, image_url)
             published_count += 1
         if published_count == 0:
-            raise RuntimeError("Buffer hesabında X veya Instagram kanalı bulunamadı.")
+            raise RuntimeError("Buffer hesabında Instagram kanalı bulunamadı.")
     except Exception as exc:
         fallback_message = (
             "⚠️ HAVA DURUMU YEDEK BİLDİRİMİ\n"
             f"Buffer paylaşım akışı tamamlanamadı ({type(exc).__name__}). "
-            "X/Instagram yayın durumunu Buffer'dan kontrol et.\n\n"
+            "Instagram yayın durumunu Buffer'dan kontrol et.\n\n"
             f"{text}"
         )
         fallback_sent = send_telegram_fallback(fallback_message)

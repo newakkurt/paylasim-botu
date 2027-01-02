@@ -1,9 +1,7 @@
 name: Nature Bot Daily Post
 
 on:
-  schedule:
-    # Istanbul 11:00 and 14:00 (UTC 08:00 and 11:00)
-    - cron: "0 8,11 * * *"
+  # X hesabı İslami bilgi sayfasına dönüştürüldü (Ocak 2027): otomatik X paylaşımı durduruldu.
   workflow_dispatch:
     inputs:
       skip_wait:

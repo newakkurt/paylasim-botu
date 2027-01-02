@@ -1,6 +1,8 @@
 name: X Follow Manager
 
 on:
+  # X API kredileri tükendiği için (402 Payment Required) zamanlama kaldırıldı (Ocak 2027).
+  # X Developer Console'a kredi eklenince schedule + "20 14 * * *" satırı geri konabilir.
   workflow_dispatch:
     inputs:
       mode:
@@ -10,8 +12,6 @@ on:
           - dry-run
           - apply
         default: dry-run
-  schedule:
-    - cron: "20 14 * * *"
 
 concurrency:
   group: x-follow-manager
