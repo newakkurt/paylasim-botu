@@ -615,6 +615,30 @@ def yeniden_planla(durum: dict, gun: date) -> int:
     return canli_calistir(durum, datetime.now(TZ), gun)
 
 
+def x_tweet_sil(ids: list[str]) -> int:
+    """X API v2 (OAuth1 kullanıcı bağlamı) ile verilen tweet'leri siler. Hata durumunda 402/403 mesajını yazdırır."""
+    try:
+        import tweepy
+    except ImportError as hata:
+        raise SystemExit("tweepy kurulu değil (pip install tweepy)") from hata
+    ck, cs = os.getenv("X_API_KEY", "").strip(), os.getenv("X_API_SECRET", "").strip()
+    at, ats = os.getenv("X_ACCESS_TOKEN", "").strip(), os.getenv("X_ACCESS_SECRET", "").strip()
+    if not all([ck, cs, at, ats]):
+        raise SystemExit("X_API_KEY / X_API_SECRET / X_ACCESS_TOKEN / X_ACCESS_SECRET eksik")
+    istemci = tweepy.Client(consumer_key=ck, consumer_secret=cs, access_token=at, access_token_secret=ats)
+    for tid in ids:
+        tid = tid.strip()
+        if not tid:
+            continue
+        try:
+            yanit = istemci.delete_tweet(tid)
+            print(f"X_SIL_OK: {tid} | yanit: {getattr(yanit, 'data', yanit)}", flush=True)
+        except Exception as hata:  # noqa: BLE001
+            durum = getattr(hata, "response", None)
+            print(f"X_SIL_HATA: {tid} | {type(hata).__name__}: {str(hata)[:300]} | HTTP: {getattr(durum, 'status_code', '?')}", flush=True)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="İslami Bilgi X yayıncısı (Buffer)")
     p.add_argument("--canli", action="store_true", help="Buffer'a gerçekten planla (yoksa kuru çalışma)")
@@ -623,10 +647,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--slot", choices=SLOT_ADLARI, help="--simdi ile kullanılacak slot")
     p.add_argument("--incele", metavar="POST_ID|kanal", help="Tanılama: kanalları ve istenen Buffer gönderisini yazdır")
     p.add_argument("--yenile", metavar="YYYY-MM-DD", help="Günün bekleyen Buffer gönderilerini silip yeni şablonla yeniden planla")
+    p.add_argument("--x-sil", metavar="TWEET_IDLERI", help="X'teki tweet'leri sil (virgülle ayrılmış ID listesi)")
     args = p.parse_args(argv)
 
     if args.incele:
         return incele(args.incele)
+
+    if args.x_sil:
+        return x_tweet_sil(args.x_sil.split(","))
 
     simdi = datetime.now(TZ)
     durum = durum_yukle()

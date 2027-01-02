@@ -40,6 +40,11 @@ on:
         type: string
         required: false
         default: ""
+      xsil:
+        description: "X'ten silinecek tweet ID'leri (virgülle ayrılmış; boş = kapalı)"
+        type: string
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -65,14 +70,23 @@ jobs:
       - name: Testler
         run: python -m unittest discover -s tests -p "test_islami*.py" -v
 
-      - name: Buffer'a planla / önizle
+      - name: Bağımlılıkları kur (X silme için tweepy)
+        run: python -m pip install --quiet tweepy
+
+      - name: Buffer'a planla / önizle / X'ten sil
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_CHANNEL_ID: ${{ secrets.BUFFER_CHANNEL_ID }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
         run: |
           set -euo pipefail
           ARGS=()
-          if [ -n "${{ inputs.incele }}" ]; then
+          if [ -n "${{ inputs.xsil }}" ]; then
+            ARGS+=(--x-sil "${{ inputs.xsil }}")
+          elif [ -n "${{ inputs.incele }}" ]; then
             ARGS+=(--incele "${{ inputs.incele }}")
           elif [ -n "${{ inputs.yenile }}" ]; then
             ARGS+=(--yenile "${{ inputs.yenile }}")
