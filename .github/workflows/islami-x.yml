@@ -30,6 +30,11 @@ on:
         type: choice
         options: [ayet, hadis, dua, sure, siyer, bilgi]
         default: ayet
+      incele:
+        description: "Tanılama: 'kanal' ya da incelenecek Buffer post ID'si (boş = kapalı)"
+        type: string
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -62,7 +67,9 @@ jobs:
         run: |
           set -euo pipefail
           ARGS=()
-          if [ "${{ inputs.simdi }}" = "true" ]; then
+          if [ -n "${{ inputs.incele }}" ]; then
+            ARGS+=(--incele "${{ inputs.incele }}")
+          elif [ "${{ inputs.simdi }}" = "true" ]; then
             ARGS+=(--simdi --slot "${{ inputs.slot }}")
           elif [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.canli }}" = "true" ]; then
             ARGS+=(--canli)

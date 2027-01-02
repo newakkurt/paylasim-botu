@@ -550,13 +550,45 @@ def simdi_paylas(durum: dict, gun: date, slot: str) -> int:
     return 0
 
 
+def incele(deger: str) -> int:
+    """Tanılama: Buffer hesabındaki organizasyon/kanalları ve istenen gönderiyi yazdırır."""
+    orgs = buffer_gql("query { account { organizations { id name } } }")["account"]["organizations"]
+    org_id = None
+    for org in orgs:
+        print("ORG:", org.get("id"), "|", org.get("name"))
+        org_id = org_id or org.get("id")
+        chs = buffer_gql("query { channels(input: {organizationId: %s}) { id name service } }" % json.dumps(org["id"]))["channels"]
+        for ch in chs:
+            print("  CH:", ch.get("id"), "|", ch.get("service"), "|", ch.get("name"))
+    for tip in ("Post", "PostInput", "PostsInput", "PostsFiltersInput"):
+        try:
+            t = buffer_gql('query { __type(name: "%s") { fields { name } inputFields { name } } }' % tip)["__type"]
+            if t:
+                alanlar = t.get("fields") or t.get("inputFields") or []
+                print(tip, "=>", ", ".join(a["name"] for a in alanlar))
+        except Exception as hata:  # noqa: BLE001
+            print(tip, "introspection hatası:", hata)
+    if deger and deger != "kanal" and org_id:
+        try:
+            sonuc = buffer_gql('query { post(input: {id: %s, organizationId: %s}) { id text status createdAt channelId } }'
+                               % (json.dumps(deger), json.dumps(org_id)))
+            print("POST:", json.dumps(sonuc, ensure_ascii=False)[:4000])
+        except Exception as hata:  # noqa: BLE001
+            print("post sorgusu hatası:", hata)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="İslami Bilgi X yayıncısı (Buffer)")
     p.add_argument("--canli", action="store_true", help="Buffer'a gerçekten planla (yoksa kuru çalışma)")
     p.add_argument("--tarih", help="Gün (YYYY-MM-DD); boşsa otomatik seçilir")
     p.add_argument("--simdi", action="store_true", help="Seçilen gönderiyi hemen paylaş (shareNow)")
     p.add_argument("--slot", choices=SLOT_ADLARI, help="--simdi ile kullanılacak slot")
+    p.add_argument("--incele", metavar="POST_ID|kanal", help="Tanılama: kanalları ve istenen Buffer gönderisini yazdır")
     args = p.parse_args(argv)
+
+    if args.incele:
+        return incele(args.incele)
 
     simdi = datetime.now(TZ)
     durum = durum_yukle()
