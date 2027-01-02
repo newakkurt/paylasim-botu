@@ -568,6 +568,18 @@ def incele(deger: str) -> int:
                 print(tip, "=>", ", ".join(a["name"] for a in alanlar))
         except Exception as hata:  # noqa: BLE001
             print(tip, "introspection hatası:", hata)
+    if deger == "kuyruk" and org_id:
+        try:
+            sonuc = buffer_gql(
+                'query { posts(first: 60, input: {organizationId: %s, filter: {status: [scheduled], channelIds: [%s]}}) '
+                '{ edges { node { id text dueAt status createdAt } } } }'
+                % (json.dumps(org_id), json.dumps(os.getenv("BUFFER_CHANNEL_ID", "").strip() or "6ab8b322ea19ca0bde002e01")))
+            for kenar in sonuc["posts"]["edges"]:
+                n = kenar["node"]
+                print("KUYRUK:", n["id"], "|", n.get("dueAt"), "|", (n.get("text") or "")[:90].replace("\n", " / "))
+        except Exception as hata:  # noqa: BLE001
+            print("kuyruk sorgusu hatası:", hata)
+        return 0
     if deger and deger != "kanal":
         try:
             sonuc = buffer_gql(
