@@ -2,9 +2,12 @@ name: Islami Bilgi X Publisher
 
 on:
   schedule:
-    # Günde bir kez 18:00 TR (15:00 UTC). GitHub zamanlamaları saatlerce gecikebilir;
+    # Ana çalıştırma: 18:00 TR (15:00 UTC). GitHub zamanlamaları saatlerce gecikebilir;
     # bu yüzden gönderiler anında değil, Buffer'da ileri tarihli (customScheduled) planlanır.
     - cron: "0 15 * * *"
+    # Yedek çalıştırma: 22:00 TR (19:00 UTC). Ana çalıştırma düşer veya gecikirse aynı gün
+    # kalan slotları planlar; gerek yoksa hiçbir şey yapmaz (durum dosyası idempotenttir).
+    - cron: "0 19 * * *"
   workflow_dispatch:
     inputs:
       canli:
@@ -65,4 +68,17 @@ jobs:
           if [ -f islami_x_state.json ]; then
             git add islami_x_state.json
             git diff --cached --quiet || (git commit -m "islami-x state" && git pull --rebase --autostash && git push)
+          fi
+
+      - name: Hata bildirimi (Telegram)
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
+            curl -sS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+              -d "chat_id=${TELEGRAM_CHAT_ID}" \
+              --data-urlencode "text=⚠️ İslami X yayıncısı hata verdi. Kontrol et: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+              > /dev/null || true
           fi
