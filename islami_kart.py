@@ -241,7 +241,7 @@ def html_uret(slot: str, kayit: dict) -> str:
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<title>Bilgi Küresi — {baslik_tr}</title>
+<title>Sırrü'l-Gayb — {baslik_tr}</title>
 {FONTS_LINK}
 <style>{CSS}</style>
 </head>
@@ -252,14 +252,14 @@ def html_uret(slot: str, kayit: dict) -> str:
     <div class="frame"></div>
     <div class="inner">
       <header>
-        <div class="kicker">Bilgi Küresi</div>
+        <div class="kicker">Sırrü'l-Gayb</div>
         <h1 class="slot-tr">{baslik_tr}</h1>
         <div class="slot-en">{baslik_en}</div>
         <div class="ornament"><span class="line"></span><span class="star">✦</span><span class="line r"></span></div>
       </header>
       <main class="content">{govde}</main>
       <footer>
-        <span class="marka">Bilgi Küresi</span>
+        <span class="marka">Sırrü'l-Gayb</span>
         <span>Türkçe · English · العربية</span>
       </footer>
     </div>

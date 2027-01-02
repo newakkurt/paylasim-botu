@@ -296,6 +296,133 @@ TWEETLEYICILER = {
 
 
 # ---------------------------------------------------------------------------
+# Görsel kartlı gönderilerin tweet metinleri (caption) + evrensel etiketler
+# ---------------------------------------------------------------------------
+# Her gönderide en az 5 evrensel (İngilizce) hashtag bulunur.
+ETIKETLER = {
+    "ayet": ["#Quran", "#VerseOfTheDay", "#DailyQuran", "#Islam", "#Ayat"],
+    "hadis": ["#Hadith", "#HadithOfTheDay", "#Sunnah", "#Islam", "#ProphetMuhammad"],
+    "dua": ["#Dua", "#DuaOfTheDay", "#Supplication", "#Islam", "#Muslim"],
+    "sure": ["#Quran", "#SurahOfTheDay", "#Surah", "#Islam", "#DailyQuran"],
+    "siyer": ["#Seerah", "#ProphetMuhammad", "#Islam", "#IslamicHistory", "#Sunnah"],
+    "bilgi": ["#Islam", "#IslamicKnowledge", "#Muslim", "#DailyReminder", "#LearnIslam"],
+}
+ETIKET_METNI = {k: " ".join(v) for k, v in ETIKETLER.items()}
+
+
+def _ilk_sigan(adaylar: list[str]) -> str:
+    for aday in adaylar:
+        if x_sigiyor(aday, X_SINIR):
+            return aday
+    return adaylar[-1]
+
+
+def ayet_caption(a: dict) -> str:
+    etiket = ETIKET_METNI["ayet"]
+    ref = f"— {a['sure_tr']} {a['ayet_no']}. ayet"
+    return _ilk_sigan([
+        f"📖 GÜNÜN AYETİ\n\n﴿{a['ar']}﴾\n{a['tr']}\n🇬🇧 {a['en']}\n{ref}\n{etiket}",
+        f"📖 GÜNÜN AYETİ\n\n{a['tr']}\n🇬🇧 {a['en']}\n{ref}\n{etiket}",
+        f"📖 GÜNÜN AYETİ\n\n{a['tr']}\n\n{ref}\n{etiket}",
+    ])
+
+
+def _kaynak_kisa(kaynak: str) -> str:
+    """Uzun tahriç metnini kısa kaynak adına indirger (ör. 'Tirmizî ve Ahmed rivayet etmiştir' → 'Tirmizî')."""
+    k = (kaynak or "").strip()
+    k = k.split(" rivayet")[0]
+    k = k.split(",")[0]
+    k = k.split(" ve ")[0]
+    return k.strip(" .;-")
+
+
+def _soz_caption(slot: str, k: dict) -> str:
+    etiket = ETIKET_METNI[slot]
+    baslik = "📜 GÜNÜN HADİSİ" if slot == "hadis" else "🤲 GÜNÜN DUASI"
+    if slot == "dua" and k.get("tur") == "kuran":
+        ref = f"— {k['sure_tr']} {k['ayet_no']}. ayet"
+        return _ilk_sigan([
+            f"{baslik}\n\n﴿{k['ar']}﴾\n{k['tr']}\n🇬🇧 {k['en']}\n{ref}\n{etiket}",
+            f"{baslik}\n\n{k['tr']}\n🇬🇧 {k['en']}\n{ref}\n{etiket}",
+            f"{baslik}\n\n{k['tr']}\n\n{ref}\n{etiket}",
+        ])
+    ar, tr, en = _tirnak_kapat(k["ar"]), _tirnak_kapat(k["tr"]), _tirnak_kapat(k["en"])
+    kaynak = _kaynak_kisa(k.get("kaynak_tr", ""))
+    return _ilk_sigan([
+        f"{baslik}\n\n«{ar}»\n{tr}\n🇬🇧 {en}\n— {kaynak}\n{etiket}",
+        f"{baslik}\n\n{tr}\n🇬🇧 {en}\n— {kaynak}\n{etiket}",
+        f"{baslik}\n\n{tr}\n\n— {kaynak}\n{etiket}",
+    ])
+
+
+def hadis_caption(h: dict) -> str:
+    return _soz_caption("hadis", h)
+
+
+def dua_caption(d: dict) -> str:
+    return _soz_caption("dua", d)
+
+
+def sure_caption(s: dict) -> str:
+    etiket = ETIKET_METNI["sure"]
+    tr_satir = f"{s['ad_tr']} — {s['anlam_tr']} · {s['inis_tr']} · {s['ayet']} ayet · {s['tema_tr']}"
+    en_satir = f"{s['ad_en']} — {s['anlam_en']} · {s['ayet']} verses · {s['tema_en']}"
+    return _ilk_sigan([
+        f"🕌 GÜNÜN SURESİ\n\n{s['ad_ar']}\n{tr_satir}\n🇬🇧 {en_satir}\n{etiket}",
+        f"🕌 GÜNÜN SURESİ\n\n{s['ad_ar']}\n{s['ad_tr']} — {s['anlam_tr']} · {s['tema_tr']}\n"
+        f"🇬🇧 {s['ad_en']} — {s['anlam_en']} · {s['tema_en']}\n{etiket}",
+        f"🕌 GÜNÜN SURESİ\n\n{s['ad_tr']} — {s['anlam_tr']} · {s['tema_tr']}\n"
+        f"🇬🇧 {s['ad_en']} — {s['anlam_en']} · {s['tema_en']}\n{etiket}",
+        f"🕌 GÜNÜN SURESİ\n\n{s['ad_tr']} — {s['anlam_tr']}\n{s['tema_tr']}\n{etiket}",
+        f"🕌 GÜNÜN SURESİ\n\n{s['ad_tr']} — {s['anlam_tr']}\n{etiket}",
+    ])
+
+
+def siyer_caption(s: dict) -> str:
+    etiket = ETIKET_METNI["siyer"]
+    return _ilk_sigan([
+        f"🕌 SİYERDEN BİR YAPRAK\n\n{s['baslik_tr']} · {s['tarih']}\n{s['metin_tr']}\n"
+        f"🇬🇧 {s['baslik_en']}\n{s['metin_en']}\n{etiket}",
+        f"🕌 SİYERDEN BİR YAPRAK\n\n{s['baslik_tr']} · {s['tarih']}\n{s['metin_tr']}\n"
+        f"🇬🇧 {s['metin_en']}\n{etiket}",
+        f"🕌 SİYERDEN BİR YAPRAK\n\n{s['baslik_tr']} · {s['tarih']}\n{s['metin_tr']}\n{etiket}",
+    ])
+
+
+def bilgi_caption(b: dict) -> str:
+    etiket = ETIKET_METNI["bilgi"]
+    return _ilk_sigan([
+        f"💡 GÜNÜN DİNİ BİLGİSİ\n\n{b['baslik_tr']}\n{b['metin_tr']}\n"
+        f"🇬🇧 {b['baslik_en']}\n{b['metin_en']}\n{etiket}",
+        f"💡 GÜNÜN DİNİ BİLGİSİ\n\n{b['baslik_tr']}\n{b['metin_tr']}\n🇬🇧 {b['metin_en']}\n{etiket}",
+        f"💡 GÜNÜN DİNİ BİLGİSİ\n\n{b['baslik_tr']}\n{b['metin_tr']}\n{etiket}",
+    ])
+
+
+CAPTIONLAYICILAR = {
+    "ayet": ayet_caption,
+    "hadis": hadis_caption,
+    "dua": dua_caption,
+    "sure": sure_caption,
+    "siyer": siyer_caption,
+    "bilgi": bilgi_caption,
+}
+
+
+def caption_dogrula(caption: str) -> list[str]:
+    """Gönderi metnini doğrular: boş olamaz, 280 karakteri aşamaz, en az 5 hashtag içerir."""
+    hatalar = []
+    if not caption or not caption.strip():
+        hatalar.append("boş metin")
+    if x_uzunluk(caption) > 280 or len(caption) > 280:
+        hatalar.append(f"{x_uzunluk(caption)} ağırlıklı / {len(caption)} ham karakter > 280")
+    etiket_sayisi = sum(1 for parca in caption.split() if parca.startswith("#"))
+    if etiket_sayisi < 5:
+        hatalar.append(f"hashtag sayısı {etiket_sayisi} < 5")
+    return hatalar
+
+
+# ---------------------------------------------------------------------------
 # Günlük içerik seçimi
 # ---------------------------------------------------------------------------
 def gun_indeksi(gun: date) -> int:
@@ -547,13 +674,13 @@ def _tarih_coz(metin: str) -> date:
 
 
 def kart_gonderileri(gun: date) -> list[dict]:
-    """Görsel kartlı günlük gönderiler: her slot için tweet metni (Türkçe) + ham içerik kaydı."""
+    """Görsel kartlı günlük gönderiler: her slot için tweet metni + ham içerik kaydı."""
     indeks = gun_indeksi(gun)
     sonuc = []
     for slot, saat, baslik in SLOTLAR:
         liste = veri(slot)
         kayit = liste[indeks % len(liste)]
-        caption = TWEETLEYICILER[slot](kayit)[0]  # Türkçe tweet = gönderinin metni
+        caption = CAPTIONLAYICILAR[slot](kayit)
         sonuc.append({"slot": slot, "saat": saat, "baslik": baslik, "caption": caption, "kayit": kayit})
     return sonuc
 
@@ -581,10 +708,11 @@ def canli_calistir(durum: dict, simdi: datetime, hedef: date | None = None) -> i
         return 0
     kayit = durum["planlar"].setdefault(gun.isoformat(), {})
     gonderiler = kart_gonderileri(gun)
-    hatalar = [f"{g['slot']}: {x_uzunluk(g['caption'])}" for g in gonderiler
-               if not g["caption"].strip() or x_uzunluk(g["caption"]) > 280 or len(g["caption"]) > 280]
+    hatalar = []
+    for g in gonderiler:
+        hatalar += [f"{g['slot']}: {h}" for h in caption_dogrula(g["caption"])]
     if hatalar:
-        raise RuntimeError("Gönderi metni 280 sınırını aşıyor: " + "; ".join(hatalar))
+        raise RuntimeError("Gönderi metni geçersiz: " + "; ".join(hatalar))
     kanal = get_x_channel_id()
     print(f"Hedef gün: {gun.isoformat()} | kanal: {kanal}")
     with tempfile.TemporaryDirectory() as gecici:
@@ -615,8 +743,9 @@ def simdi_paylas(durum: dict, gun: date, slot: str) -> int:
     import tempfile
 
     g = next(x for x in kart_gonderileri(gun) if x["slot"] == slot)
-    if not g["caption"].strip() or x_uzunluk(g["caption"]) > 280 or len(g["caption"]) > 280:
-        raise RuntimeError(f"Gönderi metni 280 sınırını aşıyor: {x_uzunluk(g['caption'])}")
+    sorun = caption_dogrula(g["caption"])
+    if sorun:
+        raise RuntimeError("Gönderi metni geçersiz: " + "; ".join(sorun))
     kanal = get_x_channel_id()
     with tempfile.TemporaryDirectory() as gecici:
         png = _kart_png(slot, g["kayit"], Path(gecici) / f"{gun.isoformat()}_{slot}.png")

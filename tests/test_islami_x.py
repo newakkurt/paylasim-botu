@@ -15,7 +15,7 @@ import islami_x as ix  # noqa: E402
 
 class IcerikVeriSetiTestleri(unittest.TestCase):
     def test_tum_kategoriler_yeterli_ve_benzersiz(self):
-        en_az = {"ayet": 40, "hadis": 30, "dua": 20, "sure": 40, "siyer": 30, "bilgi": 30}
+        en_az = {"ayet": 60, "hadis": 30, "dua": 10, "sure": 40, "siyer": 30, "bilgi": 30}
         for slot, adet in en_az.items():
             liste = ix.veri(slot)
             self.assertGreaterEqual(len(liste), adet, f"{slot} için yeterli kayıt yok")
@@ -40,46 +40,11 @@ class IcerikVeriSetiTestleri(unittest.TestCase):
 
 
 class TweetTestleri(unittest.TestCase):
-    def test_120_gunun_tum_tweetleri_280_sinirinda(self):
-        for gun_sayisi in range(120):
-            gun = ix.BASLANGIC + timedelta(days=gun_sayisi)
-            gonderiler = ix.o_gunun_gonderileri(gun)
-            self.assertEqual([g["slot"] for g in gonderiler], ix.SLOT_ADLARI)
-            hatalar = ix.gonderileri_dogrula(gonderiler)
-            self.assertEqual(hatalar, [], f"{gun}: {hatalar}")
-            for g in gonderiler:
-                self.assertGreaterEqual(len(g["tweets"]), 2, f"{gun} {g['slot']}: thread çok kısa")
-                for t in g["tweets"]:
-                    self.assertTrue(t.strip())
-                    self.assertLessEqual(ix.x_uzunluk(t), 280)
-
     def test_dongu_tum_icerikleri_kapsar(self):
         for slot in ix.SLOT_ADLARI:
             adet = len(ix.veri(slot))
             gorulen = {ix.gun_indeksi(ix.BASLANGIC + timedelta(days=d)) % adet for d in range(adet)}
             self.assertEqual(len(gorulen), adet, f"{slot}: döngü tüm kayıtları kapsamıyor")
-
-    def test_uc_dilli_thread_ve_hashtag(self):
-        gun = ix.BASLANGIC
-        gonderiler = {g["slot"]: g["tweets"] for g in ix.o_gunun_gonderileri(gun)}
-        for slot in ("ayet", "hadis", "dua", "sure"):
-            self.assertEqual(len(gonderiler[slot]), 3, f"{slot} 3 tweet olmalı (TR+EN+AR)")
-        # Sıra: Türkçe → İngilizce → Arapça
-        self.assertIn("#GününAyeti", gonderiler["ayet"][0])
-        self.assertIn("#VerseOfTheDay", gonderiler["ayet"][1])
-        self.assertTrue(gonderiler["ayet"][2].startswith("﴿"))
-        self.assertIn("GÜNÜN HADİSİ", gonderiler["hadis"][0])
-        self.assertIn("HADITH OF THE DAY", gonderiler["hadis"][1])
-        self.assertIn("حَدِيثُ الْيَوْمِ", gonderiler["hadis"][2])
-        self.assertIn("GÜNÜN DUASI", gonderiler["dua"][0])
-        self.assertIn("DUA OF THE DAY", gonderiler["dua"][1])
-        self.assertIn("دُعَاءُ الْيَوْمِ", gonderiler["dua"][2])
-        self.assertIn("GÜNÜN SURESİ", gonderiler["sure"][0])
-        self.assertIn("SURAH OF THE DAY", gonderiler["sure"][1])
-        self.assertIn("سُورَةُ الْيَوْمِ", gonderiler["sure"][2])
-        # Siyer ve bilgi 2 tweet (TR+EN)
-        self.assertEqual(len(gonderiler["siyer"]), 2)
-        self.assertEqual(len(gonderiler["bilgi"]), 2)
 
     def test_gun_indeksi_baslangictan_once_sifir(self):
         self.assertEqual(ix.gun_indeksi(date(2027, 1, 1)), 0)
@@ -92,15 +57,28 @@ class TweetTestleri(unittest.TestCase):
             gonderiler = ix.kart_gonderileri(gun)
             self.assertEqual([g["slot"] for g in gonderiler], ix.SLOT_ADLARI)
             for g in gonderiler:
-                self.assertTrue(g["caption"].strip())
+                d = ix.caption_dogrula(g["caption"])
+                self.assertEqual(d, [], f"{gun} {g['slot']}: {d}")
                 self.assertLessEqual(ix.x_uzunluk(g["caption"]), 280, f"{gun} {g['slot']}")
-                self.assertLessEqual(len(g["caption"]), 280, f"{gun} {g['slot']}")
-        # Kart gönderisinin metni, eski thread'in Türkçe tweet'iyle aynı olmalı
-        gun = ix.BASLANGIC
-        eski = ix.o_gunun_gonderileri(gun)
-        yeni = ix.kart_gonderileri(gun)
-        for a, b in zip(eski, yeni):
-            self.assertEqual(a["tweets"][0], b["caption"])
+                # Her gönderi metninde İngilizce (🇬🇧) ve en az 5 evrensel etiket bulunur
+                self.assertIn("🇬🇧", g["caption"], f"{gun} {g['slot']}: İngilizce yok")
+                etiketler = [p for p in g["caption"].split() if p.startswith("#")]
+                self.assertGreaterEqual(len(etiketler), 5, f"{gun} {g['slot']}: etiket az")
+                for e in ix.ETIKETLER[g["slot"]]:
+                    self.assertIn(e, g["caption"], f"{gun} {g['slot']}: {e} eksik")
+
+    def test_uc_dil_orijinal_metinler_metinde(self):
+        # Ayet, hadis, dua ve sure gönderilerinin tweet metninde Arapça asıl metin de bulunur
+        for gun_sayisi in range(120):
+            gun = ix.BASLANGIC + timedelta(days=gun_sayisi)
+            for g in ix.kart_gonderileri(gun):
+                cap = g["caption"]
+                if g["slot"] in ("ayet", "hadis", "dua"):
+                    self.assertTrue("«" in cap or "﴿" in cap,
+                                    f"{gun} {g['slot']}: Arapça orijinal metin caption'da yok: {cap[:80]}")
+                elif g["slot"] == "sure":
+                    self.assertTrue(any("\u0600" <= ch <= "\u06FF" for ch in cap),
+                                    f"{gun} {g['slot']}: Arapça sûre adı caption'da yok: {cap[:80]}")
 
     def test_kart_html_uc_dili_icerir(self):
         import html as _html

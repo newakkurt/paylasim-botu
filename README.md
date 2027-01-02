@@ -19,7 +19,11 @@ X hesabı İslami bilgi sayfasına dönüştürüldü. X'e yalnızca bu sayfa g�
 | 19:00 | `siyer` | Siyerden Bir Yaprak (kronolojik, 40 yaprak) |
 | 22:00 | `bilgi` | Günün Dini Bilgisi (Diyanet İslam İlmihali'ne dayalı) |
 
-**Gönderi biçimi (Ocak 2027):** Her slot tek bir X gönderisidir: **1080×1350 görsel kart + kısa Türkçe tweet metni**. Kartın içinde içerik Arapça, Türkçe ve İngilizce olarak birlikte yer alır (ayet/hadis/dua/sure: Arapça asıl metin + Türkçe + İngilizce; siyer ve dinî bilgi: Arapça başlık etiketi + Türkçe + İngilizce). Böylece yanıt/thread olmadan üç dil tek gönderide görünür. Görsel, Buffer'a `assets` ile eklenir (önce `uploads.buffer.com` tus yüklemesi ile asset ID alınır).
+**Gönderi biçimi (Ocak 2027):** Her slot tek bir X gönderisidir: **1080×1350 görsel kart + tweet metni (caption)**.
+- Kart: içerik Arapça + Türkçe + İngilizce birlikte yer alır (siyer ve dinî bilgide Arapça başlık etiketi + TR + EN). Marka: Sırrü'l-Gayb.
+- Tweet metni (280 karakter sınırı): ayet, hadis, dua ve sure gönderilerinde **Arapça asıl metin + Türkçe + İngilizce**; siyer ve dinî bilgide **Türkçe + İngilizce**. İçerik havuzları bu üç dili tek tweet'e sığacak şekilde kısa metinlerden seçilir (`ayetler.json`, `hadisler.json`, `dualar.json` üretimi sırasında caption sığma testi yapılır).
+- Her gönderide **en az 5 evrensel (İngilizce) hashtag** bulunur: `#Quran #VerseOfTheDay #DailyQuran #Islam #Ayat`, `#Hadith #HadithOfTheDay #Sunnah #Islam #ProphetMuhammad`, `#Dua #DuaOfTheDay #Supplication #Islam #Muslim`, `#Quran #SurahOfTheDay #Surah #Islam #DailyQuran`, `#Seerah #ProphetMuhammad #Islam #IslamicHistory #Sunnah`, `#Islam #IslamicKnowledge #Muslim #DailyReminder #LearnIslam`.
+- Görsel, Buffer'a `assets` ile eklenir (önce `uploads.buffer.com` tus yüklemesi ile asset ID alınır).
 
 ### Dosyalar
 - `islami_x.py` — yayıncı: günün gönderilerini (metin + kart) hazırlar, Buffer'a `customScheduled` ile planlar, durumu `islami_x_state.json` dosyasında tutar.

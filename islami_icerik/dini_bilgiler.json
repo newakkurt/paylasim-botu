@@ -1,242 +1,242 @@
 [
  {
   "baslik_tr": "İmanın şartları",
-  "baslik_en": "The pillars of faith",
-  "metin_tr": "Allah'a, meleklerine, kitaplarına, peygamberlerine, ahiret gününe ve kadere inanmaktır.",
-  "metin_en": "Belief in Allah, His angels, His books, His messengers, the Last Day and divine decree."
+  "baslik_en": "Pillars of faith",
+  "metin_tr": "Altıdır: Allah'a, meleklerine, kitaplarına, peygamberlerine, ahirete ve kadere inanmak.",
+  "metin_en": "Six: belief in Allah, His angels, books, messengers, the Last Day and divine decree."
  },
  {
   "baslik_tr": "İslam'ın şartları",
-  "baslik_en": "The pillars of Islam",
-  "metin_tr": "Kelime-i şehadet getirmek, namaz kılmak, zekât vermek, oruç tutmak ve hacca gitmektir.",
-  "metin_en": "Testifying faith, performing prayer, giving zakat, fasting and making pilgrimage."
+  "baslik_en": "Pillars of Islam",
+  "metin_tr": "Beştir: kelime-i şehadet, namaz, zekât, oruç ve hac.",
+  "metin_en": "Five: testimony of faith, prayer, zakat, fasting and pilgrimage."
  },
  {
   "baslik_tr": "Kelime-i Şehadet",
-  "baslik_en": "The testimony of faith",
-  "metin_tr": "Allah'tan başka ilah olmadığına ve Muhammed'in O'nun kulu ve elçisi olduğuna inanıp bunu sözle ifade etmektir. İslam'a girişin ilk adımıdır.",
-  "metin_en": "Testifying that there is no god but Allah and that Muhammad is His servant and messenger — the first step into Islam."
+  "baslik_en": "Testimony of faith",
+  "metin_tr": "'Allah'tan başka ilah yoktur; Muhammed O'nun kulu ve elçisidir' demektir.",
+  "metin_en": "It means: 'There is no god but Allah; Muhammad is His servant and messenger.'"
  },
  {
   "baslik_tr": "Abdestin farzları",
-  "baslik_en": "The obligatory acts of wudu",
-  "metin_tr": "Hanefî mezhebine göre dörttür: yüzü yıkamak, kolları yıkamak, başı mesh etmek, ayakları yıkamak.",
-  "metin_en": "In the Hanafi school there are four: washing the face, arms and feet, and wiping the head."
+  "baslik_en": "Obligatory acts of wudu",
+  "metin_tr": "Hanefî'de dörttür: yüzü, kolları, ayakları yıkamak ve başı mesh etmek.",
+  "metin_en": "In Hanafi fiqh, four: washing the face, arms and feet, and wiping the head."
  },
  {
   "baslik_tr": "Abdesti bozan haller",
   "baslik_en": "What breaks wudu",
-  "metin_tr": "Tuvalet ihtiyacını gidermek, yellenmek, önden veya arkadan kan ya da akıntı gelmesi, uyumak ve bayılmak.",
-  "metin_en": "Using the toilet, passing wind, discharge of blood or fluid, falling asleep, and fainting."
+  "metin_tr": "Tuvalet, yellenme, kan ya da akıntı, uyumak ve bayılmak abdesti bozar.",
+  "metin_en": "Using the toilet, passing wind, discharge, sleep and fainting break wudu."
  },
  {
   "baslik_tr": "Gusül abdesti",
   "baslik_en": "Ritual bath (ghusl)",
-  "metin_tr": "Cünüplük, hayız ve nifas hâli sona erince bütün vücudu yıkamak farzdır.",
-  "metin_en": "After major ritual impurity, menstruation or postnatal bleeding, washing the whole body is obligatory."
+  "metin_tr": "Cünüplük, hayız ve nifas bitince bütün vücudu yıkamak farzdır.",
+  "metin_en": "After major impurity, menstruation or postnatal bleeding, washing the body is due."
  },
  {
   "baslik_tr": "Teyemmüm",
   "baslik_en": "Tayammum",
-  "metin_tr": "Su bulunamadığında veya kullanılamadığında temiz toprağa elleri vurup yüzü ve kolları meshetmektir.",
-  "metin_en": "When water is unavailable or unusable, striking clean earth and wiping the face and arms."
+  "metin_tr": "Su yoksa veya kullanılamıyorsa temiz toprakla yüz ve kollar meshedilir.",
+  "metin_en": "Without usable water, one wipes the face and arms with clean earth."
  },
  {
   "baslik_tr": "Namazın şartları",
-  "baslik_en": "The conditions of prayer",
-  "metin_tr": "Hadesten ve necasetten temizlik, avret yerini örtmek, kıbleye dönmek, vakit ve niyettir.",
-  "metin_en": "Purity from major and minor impurity, covering the body, facing the qibla, the proper time and intention."
+  "baslik_en": "Conditions of prayer",
+  "metin_tr": "Temizlik, avreti örtmek, kıbleye dönmek, vakit ve niyettir.",
+  "metin_en": "Purity, covering the body, facing the qibla, the right time and intention."
  },
  {
   "baslik_tr": "Namazın rükünleri",
-  "baslik_en": "The pillars of prayer",
+  "baslik_en": "Pillars of prayer",
   "metin_tr": "İftitah tekbiri, kıyam, kıraat, rükû, secde ve son oturuştur.",
-  "metin_en": "The opening takbir, standing, recitation, bowing, prostration and the final sitting."
+  "metin_en": "Opening takbir, standing, recitation, bowing, prostration and the final sitting."
  },
  {
   "baslik_tr": "Beş vakit namaz",
-  "baslik_en": "The five daily prayers",
-  "metin_tr": "Sabah, öğle, ikindi, akşam ve yatsıdır; her biri kendi vaktinde kılınır.",
-  "metin_en": "Dawn, noon, afternoon, sunset and night; each is performed within its own time."
+  "baslik_en": "Five daily prayers",
+  "metin_tr": "Sabah, öğle, ikindi, akşam ve yatsıdır; her biri vaktinde kılınır.",
+  "metin_en": "Dawn, noon, afternoon, sunset and night; each is prayed in its time."
  },
  {
   "baslik_tr": "Sehiv secdesi",
-  "baslik_en": "The prostration of forgetfulness",
-  "metin_tr": "Namazda yanılarak eksiklik olursa son oturuşta selâm verildikten sonra iki secde yapılır ve selâmla namaz tamamlanır.",
-  "metin_en": "If one forgets part of the prayer: after the final sitting, give salam, perform two prostrations, then complete with salam."
+  "baslik_en": "Prostration of forgetfulness",
+  "metin_tr": "Namazda eksiklik olursa son oturuşta iki secde ile telafi edilir.",
+  "metin_en": "If something is missed in prayer, two prostrations at the end make up for it."
  },
  {
   "baslik_tr": "Cemaatle namaz",
-  "baslik_en": "Praying in congregation",
-  "metin_tr": "Tek başına kılınandan yirmi yedi derece daha faziletlidir.",
-  "metin_en": "It is twenty-seven times more virtuous than praying alone."
+  "baslik_en": "Congregational prayer",
+  "metin_tr": "Cemaatle kılınan namaz, tek başına kılınandan 27 derece faziletlidir.",
+  "metin_en": "Prayer in congregation is 27 times more virtuous than praying alone."
  },
  {
   "baslik_tr": "Cuma namazı",
-  "baslik_en": "The Friday prayer",
-  "metin_tr": "Akıl-bâliğ, erkek, mukim ve sağlıklı Müslümanlara farzdır; öğle namazının yerine kılınır.",
-  "metin_en": "It is obligatory for sane, adult, resident and healthy Muslim men, and replaces the noon prayer."
+  "baslik_en": "Friday prayer",
+  "metin_tr": "Akıl-bâliğ, erkek, mukim ve sağlıklı Müslümanlara farzdır.",
+  "metin_en": "Obligatory for sane, adult, resident and healthy Muslim men."
  },
  {
   "baslik_tr": "Terâvih namazı",
-  "baslik_en": "The Tarawih prayer",
-  "metin_tr": "Ramazan ayında yatsı namazından sonra kılınan sünnet namazıdır; Hanefî geleneğinde yirmi rekâttır.",
-  "metin_en": "A voluntary prayer after the night prayer in Ramadan; twenty rak'ahs in Hanafi practice."
+  "baslik_en": "Tarawih prayer",
+  "metin_tr": "Ramazan'da yatsıdan sonra kılınan sünnet; Hanefî'de 20 rekât.",
+  "metin_en": "A Ramadan prayer after Isha; twenty rak'ahs in Hanafi practice."
  },
  {
   "baslik_tr": "Bayram namazı",
-  "baslik_en": "The Eid prayer",
-  "metin_tr": "Ramazan ve Kurban Bayramı'nda kılınan iki rekâtlık namazdır; Hanefî mezhebinde vaciptir.",
-  "metin_en": "A two-rak'ah prayer on Eid al-Fitr and Eid al-Adha; wajib in the Hanafi school."
+  "baslik_en": "Eid prayer",
+  "metin_tr": "Ramazan ve Kurban Bayramı'nda kılınan iki rekâtlık vacip namaz.",
+  "metin_en": "A two-rak'ah wajib prayer on Eid al-Fitr and Eid al-Adha."
  },
  {
   "baslik_tr": "Orucun farzı",
-  "baslik_en": "The obligation of fasting",
-  "metin_tr": "İmsaktan güneş batıncaya kadar yeme-içme ve orucu bozan şeylerden uzak durmak ve niyet etmektir.",
-  "metin_en": "Abstaining from food, drink and invalidators from dawn until sunset, with the intention."
+  "baslik_en": "Obligation of fasting",
+  "metin_tr": "İmsaktan güneş batana dek yemeden, içmeden durmak ve niyet etmek.",
+  "metin_en": "Abstaining from food and drink from dawn to sunset, with intention."
  },
  {
   "baslik_tr": "Orucu bozan şeyler",
   "baslik_en": "What breaks the fast",
-  "metin_tr": "Bilerek yiyip içmek, cinsel ilişki ve orucu bozduğu bilinen şeyleri kasten yapmak.",
-  "metin_en": "Deliberately eating or drinking, sexual intercourse, and knowingly doing what invalidates the fast."
+  "metin_tr": "Bilerek yiyip içmek, cinsel ilişki ve orucu bozan şeyleri kasten yapmak.",
+  "metin_en": "Deliberately eating, drinking, intimacy or knowingly doing invalidators."
  },
  {
   "baslik_tr": "Unutarak yemek",
-  "baslik_en": "Eating by mistake",
-  "metin_tr": "Oruçluyken unutarak yiyip içen kişinin orucu bozulmaz; Peygamberimiz bunu Allah'ın ikramı olarak bildirmiştir.",
-  "metin_en": "One who eats or drinks forgetfully does not break the fast; the Prophet called it a gift from Allah."
+  "baslik_en": "Eating forgetfully",
+  "metin_tr": "Oruçluyken unutarak yiyenin orucu bozulmaz; bu Allah'ın ikramıdır.",
+  "metin_en": "One who eats forgetfully does not break the fast; it is a gift from Allah."
  },
  {
   "baslik_tr": "Kaza ve fidye",
-  "baslik_en": "Making up missed fasts",
-  "metin_tr": "Bozulan oruçların yerine gününe gün kaza tutulur; iyileşmesi mümkün olmayan hastalar fidye verir.",
-  "metin_en": "Missed fasts are made up one day for each; the chronically ill give fidya instead."
+  "baslik_en": "Making up fasts",
+  "metin_tr": "Bozulan oruç gününe gün kaza edilir; iyileşmeyen hasta fidye verir.",
+  "metin_en": "Missed fasts are made up one day each; the chronically ill pay fidya."
  },
  {
   "baslik_tr": "Zekât",
   "baslik_en": "Zakat",
-  "metin_tr": "Nisab miktarı mala sahip olan Müslümanın her yıl kırkta birini ihtiyaç sahiplerine vermesidir.",
-  "metin_en": "Giving one-fortieth of one's qualifying wealth to those in need each year."
+  "metin_tr": "Nisab mala sahip Müslümanın her yıl kırkta birini vermesidir.",
+  "metin_en": "Giving one-fortieth of one's qualifying wealth each year."
  },
  {
   "baslik_tr": "Zekâtın nisabı",
-  "baslik_en": "The minimum threshold for zakat",
-  "metin_tr": "Altında 80,18 gram, gümüşte 561 gram ve üzeri malı bir yıl elinde tutan kişiye farz olur.",
-  "metin_en": "It becomes due on wealth held for a year: 80.18 grams of gold or 561 grams of silver or their equivalent."
+  "baslik_en": "Zakat threshold",
+  "metin_tr": "Altında 80,18 gr, gümüşte 561 gr ve üzeri mala bir yıl sonra zekât düşer.",
+  "metin_en": "Due after a year on 80.18 g gold or 561 g silver or equivalent."
  },
  {
-  "baslik_tr": "Zekât kimlere verilir?",
+  "baslik_tr": "Zekât kimlere?",
   "baslik_en": "Who receives zakat?",
-  "metin_tr": "Fakirlere, yoksullara, borçlulara, yolda kalmışlara, zekât memurlarına ve Allah yolundakilere verilir.",
-  "metin_en": "To the poor, the needy, debtors, stranded travelers, zakat collectors and those in God's cause."
+  "metin_tr": "Fakir, yoksul, borçlu, yolda kalmış, zekât memuru ve Allah yolundakiler.",
+  "metin_en": "The poor, needy, debtors, stranded travelers, collectors and God's cause."
  },
  {
   "baslik_tr": "Fitre",
   "baslik_en": "Zakat al-Fitr",
-  "metin_tr": "Ramazan Bayramı namazından önce her Müslümanın kendisi ve bakmakla yükümlü oldukları için bir günlük yiyecek kadar vermesidir.",
-  "metin_en": "Given before the Eid prayer: one day's food for oneself and for each dependent."
+  "metin_tr": "Bayram namazından önce kişi başı bir günlük yiyecek kadar verilir.",
+  "metin_en": "Given before Eid prayer: one day's food for each person."
  },
  {
   "baslik_tr": "Hac",
   "baslik_en": "Hajj",
-  "metin_tr": "Ömründe bir kez olmak üzere akıl-bâliğ ve maddi-manevi imkânı olan Müslümanlara farzdır.",
-  "metin_en": "Obligatory once in a lifetime for sane, adult Muslims who have the means and ability."
+  "metin_tr": "Ömürde bir kez, imkânı olan akıl-bâliğ Müslümanlara farzdır.",
+  "metin_en": "Obligatory once in life for sane, adult Muslims who have the means."
  },
  {
   "baslik_tr": "Umre",
   "baslik_en": "Umrah",
-  "metin_tr": "İhrama girip Kâbe'yi tavaf etmek ve Safâ ile Merve arasında sa'y yapmaktır; Hanefî'de ömürde bir kez vaciptir.",
-  "metin_en": "Entering ihram, circling the Kaaba and walking between Safa and Marwah; wajib once in life in Hanafi fiqh."
+  "metin_tr": "İhram, tavaf ve sa'y ile yapılır; Hanefî'de ömürde bir kez vaciptir.",
+  "metin_en": "Ihram, tawaf and sa'i; wajib once in life in Hanafi fiqh."
  },
  {
   "baslik_tr": "Kurban",
-  "baslik_en": "The sacrifice (Qurbani)",
-  "metin_tr": "Belirli mal varlığına sahip akıl-bâliğ Müslümanlara Kurban Bayramı'nda vaciptir.",
-  "metin_en": "Wajib on Eid al-Adha for sane, adult Muslims who own the minimum qualifying wealth."
+  "baslik_en": "Qurbani",
+  "metin_tr": "Bayramda imkânı olan akıl-bâliğ Müslümana vaciptir.",
+  "metin_en": "Wajib on Eid for sane, adult Muslims who have the means."
  },
  {
   "baslik_tr": "Kurban eti",
-  "baslik_en": "Distributing the sacrifice",
-  "metin_tr": "Üçe ayrılır: bir kısmı eve, bir kısmı komşu ve dostlara, bir kısmı da yoksullara dağıtılır.",
-  "metin_en": "It is divided into three: for the household, for neighbors and friends, and for the poor."
+  "baslik_en": "Sharing the sacrifice",
+  "metin_tr": "Üçe ayrılır: ev, komşu-dost ve yoksullar için.",
+  "metin_en": "Divided in three: household, neighbors and friends, and the poor."
  },
  {
   "baslik_tr": "Yemin kefareti",
-  "baslik_en": "Expiation for an oath",
-  "metin_tr": "Yeminini bozan kişi on yoksulu doyurur ya da giydirir; buna gücü yetmezse üç gün oruç tutar.",
-  "metin_en": "Whoever breaks an oath feeds or clothes ten needy people; if unable, he fasts three days."
+  "baslik_en": "Oath expiation",
+  "metin_tr": "On yoksulu doyurmak veya giydirmek; gücü yetmezse üç gün oruç.",
+  "metin_en": "Feed or clothe ten needy people; if unable, fast three days."
  },
  {
   "baslik_tr": "Adak",
-  "baslik_en": "Vows (Nadhr)",
-  "metin_tr": "Kişinin kendi iradesiyle bir ibadeti yapmayı üstlenmesidir; şartları oluşunca yerine getirilir.",
-  "metin_en": "A self-imposed commitment to an act of worship; it must be fulfilled once its conditions are met."
+  "baslik_en": "Vow (nadhr)",
+  "metin_tr": "Kişinin kendi iradesiyle bir ibadeti yapmayı üstlenmesidir.",
+  "metin_en": "A self-imposed commitment to perform an act of worship."
  },
  {
   "baslik_tr": "Tövbe",
   "baslik_en": "Repentance",
-  "metin_tr": "Günahtan vazgeçip pişmanlık duymak ve bir daha yapmamaya karar vermektir; Allah tövbeleri kabul eder.",
-  "metin_en": "Leaving sin, feeling remorse and resolving not to return to it; Allah accepts repentance."
+  "metin_tr": "Günahtan vazgeçip pişman olmak ve bir daha yapmamaya karar vermek.",
+  "metin_en": "Leaving sin, feeling remorse and resolving not to return to it."
  },
  {
   "baslik_tr": "Gıybet",
   "baslik_en": "Backbiting",
-  "metin_tr": "Bir kişinin arkasından hoşlanmayacağı şekilde konuşmaktır; Kur'an bunu kardeş eti yemeye benzetir (Hucurât 49:12).",
-  "metin_en": "Speaking of someone in their absence in a way they dislike; the Qur'an compares it to eating a brother's flesh (49:12)."
+  "metin_tr": "Birinin arkasından hoşlanmayacağı sözü söylemek; Kur'an'da yasaklandı.",
+  "metin_en": "Speaking of someone in their absence in a way they dislike; forbidden."
  },
  {
   "baslik_tr": "Anne-baba hakkı",
-  "baslik_en": "The rights of parents",
-  "metin_tr": "Onlara iyilik yapmak, 'öf' bile dememek Kur'an'ın emridir (İsrâ 17:23).",
-  "metin_en": "Kindness to them, not even saying 'ugh', is a Quranic command (17:23)."
+  "baslik_en": "Rights of parents",
+  "metin_tr": "Onlara iyilik etmek, 'öf' bile dememek Kur'an'ın emridir (İsrâ 17:23).",
+  "metin_en": "Kindness to parents, not even saying 'ugh', is a Quranic command (17:23)."
  },
  {
   "baslik_tr": "Komşuluk hakkı",
-  "baslik_en": "The rights of neighbors",
-  "metin_tr": "Peygamberimiz komşuya iyilik yapmayı ve komşusu açken tok yatmamayı öğütlemiştir.",
-  "metin_en": "The Prophet taught kindness to neighbors and that one who sleeps full while his neighbor is hungry is not of us."
+  "baslik_en": "Rights of neighbors",
+  "metin_tr": "Komşuya iyilik etmek ve komşusu açken tok yatmamak öğütlendi.",
+  "metin_en": "Kindness to neighbors; not sleeping full while a neighbor is hungry."
  },
  {
   "baslik_tr": "Selâm vermek",
   "baslik_en": "Giving salam",
-  "metin_tr": "Sünnettir; alınan selâmı almak ise farzdır. Selâm, Müslümanlar arasındaki sevgiyi artırır.",
-  "metin_en": "It is a sunnah, and returning it is obligatory; salam increases love between Muslims."
+  "metin_tr": "Selâm vermek sünnet, almak farzdır; selâm sevgiyi artırır.",
+  "metin_en": "Giving salam is sunnah, returning it obligatory; it increases love."
  },
  {
   "baslik_tr": "Yalan söylemek",
   "baslik_en": "Telling lies",
-  "metin_tr": "Büyük günahlardandır; münafıklığın alametlerinden biridir.",
-  "metin_en": "It is a major sin and one of the signs of hypocrisy."
+  "metin_tr": "Yalan büyük günahtır; münafıklığın alametlerindendir.",
+  "metin_en": "Lying is a major sin and a sign of hypocrisy."
  },
  {
   "baslik_tr": "Helâl kazanç",
   "baslik_en": "Lawful earnings",
-  "metin_tr": "Müslümanın kazancının helâl yoldan olması gerekir; hile, faiz ve gasp ile kazanılan mal haramdır.",
-  "metin_en": "A Muslim's earnings must be lawful; wealth gained by deceit, interest or usurpation is forbidden."
+  "metin_tr": "Kazanç helâl olmalı; hile, faiz ve gasp ile kazanılan haramdır.",
+  "metin_en": "Earnings must be lawful; gain by deceit, interest or usurpation is forbidden."
  },
  {
   "baslik_tr": "Faiz",
-  "baslik_en": "Interest (Riba)",
-  "metin_tr": "Kur'an'da açıkça yasaklanmıştır (Bakara 2:275). Borç verirken fazlalık istemek faizdir.",
-  "metin_en": "Explicitly forbidden in the Qur'an (2:275). Asking for an excess on a loan is riba."
+  "baslik_en": "Interest (riba)",
+  "metin_tr": "Kur'an'da açıkça yasaklandı (Bakara 2:275); borca fazlalık faizdir.",
+  "metin_en": "Explicitly forbidden (2:275); asking extra on a loan is riba."
  },
  {
   "baslik_tr": "İsraf",
   "baslik_en": "Extravagance",
-  "metin_tr": "Malı saçıp savurmaktır; israf edenlerin şeytanın kardeşleri olduğu bildirilir (İsrâ 17:27).",
-  "metin_en": "Wasting wealth; the extravagant are described as brothers of Satan (17:27)."
+  "metin_tr": "Malı saçıp savurmak; israf edenler şeytanın kardeşleridir (İsrâ 17:27).",
+  "metin_en": "Wasting wealth; the extravagant are brothers of Satan (17:27)."
  },
  {
   "baslik_tr": "Zikir",
   "baslik_en": "Remembrance of Allah",
-  "metin_tr": "Kalbi Allah'ı anmakla meşgul etmek huzurun kaynağıdır: 'Kalpler ancak Allah'ı anmakla huzur bulur' (Ra'd 13:28).",
-  "metin_en": "Keeping the heart busy with the remembrance of Allah brings peace: 'Hearts find rest only in the remembrance of Allah' (13:28)."
+  "metin_tr": "Kalpler ancak Allah'ı anmakla huzur bulur (Ra'd 13:28).",
+  "metin_en": "Hearts find rest only in the remembrance of Allah (13:28)."
  },
  {
   "baslik_tr": "Salavat",
   "baslik_en": "Salawat on the Prophet",
-  "metin_tr": "Peygamberimize salât ve selâm getirmek, onun şefaatine vesile olacak en güzel amellerdendir.",
-  "metin_en": "Sending blessings and peace upon the Prophet is among the best acts that earn his intercession."
+  "metin_tr": "Peygamberimize salât ve selâm getirmek şefaate vesiledir.",
+  "metin_en": "Sending blessings upon the Prophet is a means of his intercession."
  }
 ]

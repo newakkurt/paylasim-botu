@@ -307,7 +307,7 @@ def _tum_kuran(edition: str) -> dict[str, tuple[str, dict]]:
     harita: dict[str, tuple[str, dict]] = {}
     for s in veri["data"]["surahs"]:
         for a in s["ayahs"]:
-            harita[f'{s["number"]}:{a["numberInSurah"]}'] = (a["text"], s)
+            harita[f'{s["number"]}:{a["numberInSurah"]}'] = (a["text"].replace("\ufeff", ""), s)
     return harita
 
 
@@ -348,40 +348,62 @@ def yeni_diyanet_meali(sure_no: int, ayet_no: int) -> str | None:
     return None
 
 
-def ayetleri_uret() -> list[dict]:
+def ayetleri_uret(hedef: int = 80) -> list[dict]:
+    """Üç dilin tamamı (Arapça + Türkçe + İngilizce) TEK tweet metnine sığan ayetleri seçer."""
+    import islami_x as ix
+
     print("Ayetler getiriliyor (Arapça + İngilizce: alquran.cloud; Türkçe: Diyanet İşleri - Yeni)...")
     ar_harita = _tum_kuran("quran-uthmani")
     tr_yedek = _tum_kuran("tr.diyanet")
     en_harita = _tum_kuran("en.sahih")
-    adaylar = []
-    for ref in AYET_ADAYLARI:
-        if ref not in ar_harita or ref not in en_harita:
-            print(f"  bulunamadı: {ref}")
-            continue
+
+    def aday(ref: str) -> dict:
         sure_no, ayet_no = (int(x) for x in ref.split(":"))
-        ar = ar_harita[ref][0].strip()
-        tr = yeni_diyanet_meali(sure_no, ayet_no) or tr_yedek.get(ref, ("", {}))[0].strip()
-        time.sleep(0.12)
-        en = en_harita[ref][0].strip()
-        if len(ar) > AYET_AR_MAX or len(tr) > AYET_TR_MAX or len(en) > AYET_EN_MAX:
-            continue
         s = ar_harita[ref][1]
-        not_tr, not_en = AYET_NOTLARI.get(ref, ("", ""))
-        adaylar.append({
-            "ref": ref,
-            "sure_no": sure_no,
-            "ayet_no": ayet_no,
-            "sure_tr": SURE_TR_ADLARI[sure_no],
-            "sure_en": s.get("englishName", ""),
+        return {
+            "ref": ref, "sure_no": sure_no, "ayet_no": ayet_no,
+            "sure_tr": SURE_TR_ADLARI[sure_no], "sure_en": s.get("englishName", ""),
             "sure_ar": s.get("name", ""),
-            "ar": ar,
-            "tr": tr,
-            "en": en,
-            "tr_not": not_tr,
-            "en_not": not_en,
-        })
+            "ar": ar_harita[ref][0].strip(), "tr": "", "en": en_harita[ref][0].strip(),
+            "tr_not": "", "en_not": "",
+        }
+
+    def t1_sigiyor(c: dict) -> bool:
+        t1 = (f"📖 GÜNÜN AYETİ\n\n﴿{c['ar']}﴾\n{c['tr']}\n🇬🇧 {c['en']}\n"
+              f"— {c['sure_tr']} {c['ayet_no']}. ayet\n{ix.ETIKET_METNI['ayet']}")
+        return ix.x_sigiyor(t1, 278)
+
+    # Önce bilinen adaylar, sonra tüm Kur'an'dan kısa ayetler (mushaf sırası)
+    sirali = sorted(ar_harita.keys(), key=lambda r: tuple(int(x) for x in r.split(":")))
+    ek = []
+    for ref in sirali:
+        if ref in AYET_ADAYLARI:
+            continue
+        c = aday(ref)
+        # Türkçe meale en az 30 karakter yer kalmalı (kaba ön eleme)
+        taban = (len("📖 GÜNÜN AYETİ\n\n") + 2 + len(c["ar"]) + 2 + 1 + 4 + len(c["en"]) + 1 + 2
+                 + len(f"— {c['sure_tr']} {c['ayet_no']}. ayet") + 1 + ix.x_uzunluk(ix.ETIKET_METNI["ayet"]))
+        if 278 - taban >= 30:
+            ek.append(ref)
+
+    adaylar, sure_sayac, denenen = [], {}, 0
+    for ref in [r for r in AYET_ADAYLARI if r in ar_harita] + ek:
+        if len(adaylar) >= hedef:
+            break
+        c = aday(ref)
+        if sure_sayac.get(c["sure_no"], 0) >= 2:
+            continue
+        c["tr"] = yeni_diyanet_meali(c["sure_no"], c["ayet_no"]) or tr_yedek.get(ref, ("", {}))[0].strip()
+        time.sleep(0.08)
+        denenen += 1
+        if not c["tr"] or not t1_sigiyor(c):
+            continue
+        adaylar.append(c)
+        sure_sayac[c["sure_no"]] = sure_sayac.get(c["sure_no"], 0) + 1
+
+    adaylar.sort(key=lambda x: (x["sure_no"], x["ayet_no"]))
     _yaz("ayetler.json", adaylar)
-    print(f"  ayet adayı uygun: {len(adaylar)} / {len(AYET_ADAYLARI)}")
+    print(f"  üç dili de tweet metnine sığan ayet: {len(adaylar)} (denenen {denenen})")
     return adaylar
 
 
@@ -493,33 +515,77 @@ def _serpistir(liste: list[dict], anahtar) -> list[dict]:
         sira += 1
 
 
-def hadisleri_uret() -> list[dict]:
-    print("Hadisler getiriliyor...")
+def _kayit_topla2(hid: str) -> dict | None:
+    """Uzunluk sınırı koymadan hadis/dua detaylarını toplar (derece + kaynak kontrolü)."""
+    tr = _hadeeth_detay(hid, "tr")
+    if not tr or not tr.get("title") or not _derece_uygun(tr.get("grade", "")):
+        return None
+    if not (tr.get("attribution") or "").strip():
+        return None
+    en = _hadeeth_detay(hid, "en")
+    ar = _hadeeth_detay(hid, "ar")
+    if not en or not ar or not en.get("title") or not ar.get("title"):
+        return None
+    if not _derece_uygun_en(en.get("grade", "")):
+        return None
+
+    def temiz(x) -> str:
+        return (x or "").replace("\u200c", "").replace("\xad", "").strip()
+
+    return {
+        "id": str(hid),
+        "tr": temiz(tr["title"]), "en": temiz(en["title"]), "ar": temiz(ar["title"]),
+        "kaynak_tr": temiz(tr.get("attribution")), "kaynak_en": temiz(en.get("attribution")),
+        "kaynak_ar": temiz(ar.get("attribution")),
+        "derece_tr": temiz(tr.get("grade")), "derece_en": temiz(en.get("grade")),
+        "derece_ar": temiz(ar.get("grade")),
+    }
+
+
+def _t1_soz_sigiyor(ix, slot: str, kayit: dict) -> bool:
+    """Dua/hadis kaydının caption'ı üç dili (Arapça + TR + EN) tek tweet'e sığdırıyor mu?"""
+    cap = (ix.hadis_caption if slot == "hadis" else ix.dua_caption)(kayit)
+    return ("«" in cap or "﴿" in cap) and ix.x_sigiyor(cap, 278) and not ix.caption_dogrula(cap)
+
+
+HADIS_KATEGORI_SIRASI = [282, 283, 269, 265, 273, 278, 272, 271, 266, 267]
+
+
+def hadisleri_uret(hedef: int = 40) -> list[dict]:
+    """Üç dili de tweet metnine sığan kısa hadisleri seçer (her gönderide Arapça + TR + EN)."""
+    import islami_x as ix
+
+    print("Hadisler getiriliyor (üç dile sığan kısa hadisler)...")
     sonuc, gorulen = [], set()
-    for kategori, hedef in HADIS_KATEGORILERI:
+    for kategori in HADIS_KATEGORI_SIRASI:
+        if len(sonuc) >= hedef:
+            break
         alinan = 0
-        for sayfa in (1, 2):
-            if alinan >= hedef:
+        for sayfa in (1, 2, 3):
+            if len(sonuc) >= hedef or alinan >= 9:
                 break
             for h in _hadeeth_listesi(kategori, sayfa=sayfa):
-                if alinan >= hedef:
+                if len(sonuc) >= hedef or alinan >= 9:
                     break
                 hid = str(h.get("id", ""))
                 if not hid or hid in gorulen:
                     continue
                 baslik = h.get("title") or ""
-                if not (45 <= len(baslik) <= HADIS_BASLIK_TR_MAX):
+                if not (10 <= len(baslik) <= 110):
                     continue
-                kayit = _kayit_topla(hid, HADIS_BASLIK_TR_MAX, HADIS_BASLIK_EN_MAX, HADIS_BASLIK_AR_MAX)
+                kayit = _kayit_topla2(hid)
                 if not kayit:
                     continue
                 gorulen.add(hid)
+                if not _t1_soz_sigiyor(ix, "hadis", kayit):
+                    time.sleep(0.03)
+                    continue
                 kayit["kategori"] = kategori
                 sonuc.append(kayit)
                 alinan += 1
-                time.sleep(0.05)
-            time.sleep(0.2)
-        print(f"  kategori {kategori}: {alinan}/{hedef}")
+                time.sleep(0.03)
+            time.sleep(0.12)
+        print(f"  kategori {kategori}: {alinan} | toplam {len(sonuc)}")
     sonuc = _serpistir(sonuc, lambda x: x.get("kategori"))
     _yaz("hadisler.json", sonuc)
     return sonuc
@@ -533,72 +599,130 @@ DUA_OZEL = {
     },
 }
 
-# "Sünnette Gelen Dualar" kategorisinden seçilen, bizzat dua metni olan hadisler.
-DUA_HADIS_IDLERI = [
-    "2932",  # Dünyada ve ahirette afiyet
-    "3142",  # Ey kalpleri evirip çeviren
-    "5482",  # Dinimi ıslah eyle
-    "5485",  # Dünya ve ahirette afiyet
-    "5488",  # Nimetin zevalinden
-    "5489",  # Borç ve düşman
-    "5329",  # Kötü ahlaktan sana sığınırım
-    "5491",  # Ahlakımı güzelleştir
-    "6040",  # Dayanılamayacak dertten
-    "6072",  # Ateşin fitnesinden
-    "6047",  # Alaca hastalığından
-    "3596",  # Hidâyet, takvâ, iffet ve gönül zenginliği
-]
-
-# Kur'an'dan dua ayetleri (sûre:ayet).
+# Kur'an'dan dua ayetleri (sûre:ayet) — üç dile sığanlar seçilir.
 KURAN_DUALARI = [
-    "2:127", "2:201", "2:250", "3:53", "3:147", "7:47",
-    "17:80", "25:74", "29:30", "37:100", "71:28",
+    "2:127", "2:201", "2:250", "3:53", "3:147", "7:47", "17:80", "25:74",
+    "29:30", "37:100", "71:28", "18:10", "21:89", "23:109",
+    "20:25", "23:97", "23:98", "26:83", "10:10", "60:5", "66:11",
 ]
 
 
-def dualari_uret() -> list[dict]:
-    print("Dualar getiriliyor...")
+# Üç dili de tweet metnine sığan, bizzat dua metni olan hadisler (313: Sünnette Gelen Dualar)
+DUA_HADIS_IDLERI = ["5482", "5485"]
+
+# Elle seçilmiş kısa dualar (üç dile de tek tweet'e sığan, yaygın bilinen dualar).
+OZEL_DUALAR = [
+    # --- Kur'an'dan dua bölümleri (ayet numarasıyla) ---
+    {"tur": "kuran", "id": "20:114", "ref": "20:114", "sure_no": 20, "ayet_no": 114,
+     "sure_tr": "Tâhâ", "sure_en": "Ta-Ha", "sure_ar": "", "ar": "رَبِّ زِدْنِي عِلْمًا",
+     "tr": "Rabbim! İlmimi artır.", "en": "My Lord, increase me in knowledge."},
+    {"tur": "kuran", "id": "20:25", "ref": "20:25", "sure_no": 20, "ayet_no": 25,
+     "sure_tr": "Tâhâ", "sure_en": "Ta-Ha", "sure_ar": "",
+     "ar": "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",
+     "tr": "Rabbim! Gönlüme genişlik ver, işimi kolaylaştır.",
+     "en": "My Lord, expand for me my chest and ease for me my task."},
+    {"tur": "kuran", "id": "3:173", "ref": "3:173", "sure_no": 3, "ayet_no": 173,
+     "sure_tr": "Âl-i İmrân", "sure_en": "Ali 'Imran", "sure_ar": "",
+     "ar": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+     "tr": "Allah bize yeter; O ne güzel vekildir!",
+     "en": "Allah is sufficient for us, and He is the best Disposer of affairs."},
+    {"tur": "kuran", "id": "2:127", "ref": "2:127", "sure_no": 2, "ayet_no": 127,
+     "sure_tr": "Bakara", "sure_en": "Al-Baqara", "sure_ar": "",
+     "ar": "رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ",
+     "tr": "Rabbimiz! Bizden kabul buyur; şüphesiz Sen işitensin, bilensin.",
+     "en": "Our Lord, accept from us; indeed You are the Hearing, the Knowing."},
+    {"tur": "kuran", "id": "71:28", "ref": "71:28", "sure_no": 71, "ayet_no": 28,
+     "sure_tr": "Nûh", "sure_en": "Nuh", "sure_ar": "",
+     "ar": "رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ",
+     "tr": "Rabbim! Beni, anne-babamı ve müminleri bağışla.",
+     "en": "My Lord, forgive me, my parents and the believers."},
+    {"tur": "kuran", "id": "59:10", "ref": "59:10", "sure_no": 59, "ayet_no": 10,
+     "sure_tr": "Haşr", "sure_en": "Al-Hashr", "sure_ar": "",
+     "ar": "رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ",
+     "tr": "Rabbimiz! Bizi ve bizden önce iman etmiş kardeşlerimizi bağışla.",
+     "en": "Our Lord, forgive us and our brothers who preceded us in faith."},
+    {"tur": "kuran", "id": "23:97", "ref": "23:97", "sure_no": 23, "ayet_no": 97,
+     "sure_tr": "Mü'minûn", "sure_en": "Al-Mu'minun", "sure_ar": "",
+     "ar": "رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ",
+     "tr": "Rabbim! Şeytanların vesveselerinden Sana sığınırım.",
+     "en": "My Lord, I seek refuge in You from the incitements of the devils."},
+    {"tur": "kuran", "id": "2:286", "ref": "2:286", "sure_no": 2, "ayet_no": 286,
+     "sure_tr": "Bakara", "sure_en": "Al-Baqara", "sure_ar": "",
+     "ar": "رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا",
+     "tr": "Rabbimiz! Unutur veya yanılırsak bizi sorumlu tutma.",
+     "en": "Our Lord, do not hold us accountable if we forget or err."},
+    # --- Hadislerden kısa dualar ---
+    {"tur": "hadis", "id": "ozel-3596", "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى",
+     "tr": "Allah'ım! Senden hidayet, takva, iffet ve gönül zenginliği dilerim.",
+     "en": "O Allah, I ask You for guidance, piety, chastity and self-sufficiency.",
+     "kaynak_tr": "Müslim", "kaynak_en": "Muslim", "derece_tr": "Sahih", "derece_en": "Sahih"},
+    {"tur": "hadis", "id": "ozel-afv", "ar": "اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+     "tr": "Allah'ım! Sen affedicisin, affetmeyi seversin; beni de affet.",
+     "en": "O Allah, You are Pardoning and love to pardon; so pardon me.",
+     "kaynak_tr": "Tirmizî", "kaynak_en": "Tirmidhi", "derece_tr": "Sahih", "derece_en": "Sahih"},
+    {"tur": "hadis", "id": "ozel-istigfar", "ar": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
+     "tr": "Allah'tan bağışlanma diler, O'na tövbe ederim.",
+     "en": "I seek Allah's forgiveness and turn to Him in repentance.",
+     "kaynak_tr": "Buhârî", "kaynak_en": "Bukhari", "derece_tr": "Sahih", "derece_en": "Sahih"},
+    {"tur": "hadis", "id": "ozel-salavat", "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ",
+     "tr": "Allah'ım! Muhammed'e ve onun ailesine rahmet et.",
+     "en": "O Allah, send blessings upon Muhammad and his family.",
+     "kaynak_tr": "Buhârî", "kaynak_en": "Bukhari", "derece_tr": "Sahih", "derece_en": "Sahih"},
+]
+
+
+
+def dualari_uret(hedef: int = 20) -> list[dict]:
+    """Üç dili de (Arapça + Türkçe + İngilizce) tweet metnine sığan kısa duaları seçer."""
+    import islami_x as ix
+
+    print("Dualar getiriliyor (üç dile sığan kısa dualar)...")
     sonuc = []
     istenen = set(DUA_HADIS_IDLERI)
     for h in _hadeeth_listesi(313, sayfa=1, adet=50):  # Sünnette Gelen Dualar
         hid = str(h.get("id", ""))
         if hid not in istenen:
             continue
-        kayit = _kayit_topla(hid, DUA_BASLIK_TR_MAX, DUA_BASLIK_EN_MAX, DUA_BASLIK_AR_MAX)
+        kayit = _kayit_topla2(hid)
         if not kayit:
             print(f"  dua hadisi uygun değil: {hid}")
             continue
         kayit.update(DUA_OZEL.get(hid, {}))
+        if not _t1_soz_sigiyor(ix, "dua", kayit):
+            print(f"  (üç dile sığmadı, atlandı: {hid})")
+            continue
         kayit["tur"] = "hadis"
+        kayit["kategori"] = 313
         sonuc.append(kayit)
-        time.sleep(0.05)
+
     print("Kur'an duaları getiriliyor...")
     ar_harita = _tum_kuran("quran-uthmani")
     tr_harita = _tum_kuran("tr.diyanet")
     en_harita = _tum_kuran("en.sahih")
     for ref in KURAN_DUALARI:
-        if ref not in ar_harita:
+        if ref not in ar_harita or ref not in en_harita:
             print(f"  bulunamadı: {ref}")
             continue
         sure_no, ayet_no = (int(x) for x in ref.split(":"))
-        ar = ar_harita[ref][0].strip()
-        tr = yeni_diyanet_meali(sure_no, ayet_no) or tr_harita.get(ref, ("", {}))[0].strip()
-        time.sleep(0.12)
-        en = en_harita[ref][0].strip()
         s = ar_harita[ref][1]
-        sonuc.append({
-            "tur": "kuran",
-            "id": ref,
-            "ref": ref,
-            "sure_no": sure_no,
-            "ayet_no": ayet_no,
-            "sure_tr": SURE_TR_ADLARI[sure_no],
-            "sure_en": s.get("englishName", ""),
-            "sure_ar": s.get("name", ""),
-            "ar": ar,
-            "tr": tr,
-            "en": en,
-        })
+        tr = yeni_diyanet_meali(sure_no, ayet_no) or tr_harita.get(ref, ("", {}))[0].strip()
+        time.sleep(0.08)
+        kayit = {
+            "tur": "kuran", "id": ref, "ref": ref, "sure_no": sure_no, "ayet_no": ayet_no,
+            "sure_tr": SURE_TR_ADLARI[sure_no], "sure_en": s.get("englishName", ""),
+            "sure_ar": s.get("name", ""), "ar": ar_harita[ref][0].strip(), "tr": tr,
+            "en": en_harita[ref][0].strip(),
+        }
+        if _t1_soz_sigiyor(ix, "dua", kayit):
+            sonuc.append(kayit)
+        else:
+            print(f"  (üç dile sığmadı, atlandı: {ref})")
+    for k in OZEL_DUALAR:
+        k = dict(k)
+        if _t1_soz_sigiyor(ix, "dua", k):
+            sonuc.append(k)
+        else:
+            print(f"  (özel dua üç dile sığmadı, atlandı: {k.get('id')})")
     sonuc = _serpistir(sonuc, lambda x: x.get("tur"))
     _yaz("dualar.json", sonuc)
     return sonuc
@@ -608,126 +732,126 @@ def dualari_uret() -> list[dict]:
 # 4) Siyerden bir yaprak (kronolojik, 40 kayıt)
 # ---------------------------------------------------------------------------
 SIYER = [
-    {"tarih": "571", "baslik_tr": "Fil Vakfı ve doğumu", "baslik_en": "The Year of the Elephant and his birth",
-     "metin_tr": "Âmine'nin oğlu Muhammed (s.a.v.) 571 yılında Mekke'de dünyaya geldi. Babası Abdullah, o henüz doğmadan vefat etmişti.",
-     "metin_en": "Muhammad was born in Mecca in 571 CE. His father Abdullah had passed away before his birth."},
+    {"tarih": "571", "baslik_tr": "Fil Vakfı ve doğumu", "baslik_en": "Birth in the Year of the Elephant",
+     "metin_tr": "571'de Mekke'de doğdu; babası Abdullah o doğmadan vefat etmişti.",
+     "metin_en": "Born in Mecca in 571 CE; his father Abdullah died before his birth."},
     {"tarih": "571-575", "baslik_tr": "Sütannesi Halîme'nin yanında", "baslik_en": "With his wet nurse Halimah",
-     "metin_tr": "Bebekliğinin ilk yıllarını Benî Sa'd yurdunda sütannesi Halîme'nin yanında geçirdi; çocukluğu temiz bir çöl ikliminde geçti.",
-     "metin_en": "He spent his early years with his wet nurse Halimah in the desert, growing up in a pure, healthy environment."},
-    {"tarih": "577", "baslik_tr": "Annesinin vefatı", "baslik_en": "The passing of his mother",
-     "metin_tr": "Annesi Âmine, Medine dönüşünde Ebvâ'da vefat etti. Küçük Muhammed yetim kaldı ve dedesi Abdülmuttalib'in himayesine girdi.",
-     "metin_en": "His mother Aminah died at Abwa on the return from Medina. The orphaned boy came under the care of his grandfather Abd al-Muttalib."},
-    {"tarih": "579", "baslik_tr": "Dedesinin vefatı, Ebû Tâlib'in himayesi", "baslik_en": "Under the care of Abu Talib",
-     "metin_tr": "Dedesi Abdülmuttalib vefat edince amcası Ebû Tâlib onu yanına aldı. Ebû Tâlib, yeğenini ömrü boyunca korudu.",
-     "metin_en": "After his grandfather's death, his uncle Abu Talib took him in and protected him for the rest of his life."},
-    {"tarih": "Gençlik yılları", "baslik_tr": "Çobanlık ve ticaret", "baslik_en": "Shepherding and trade",
-     "metin_tr": "Gençliğinde çobanlık yaptı, amcalarıyla ticaret kervanlarına katıldı. Dürüstlüğü sebebiyle Mekke'de 'el-Emîn' diye anıldı.",
-     "metin_en": "He tended sheep and joined trade caravans. His honesty earned him the title al-Amin, the trustworthy, in Mecca."},
-    {"tarih": "595", "baslik_tr": "Hz. Hatice ile evliliği", "baslik_en": "His marriage to Khadijah",
-     "metin_tr": "Hz. Hatice'nin ticaretini yönetti, sonra onunla evlendi. Yirmi beş yıl süren bu evlilik sadakat ve huzur örneği oldu.",
-     "metin_en": "He managed Khadijah's trade and later married her. Their twenty-five-year marriage became a model of loyalty and tranquility."},
-    {"tarih": "605", "baslik_tr": "Kâbe'nin onarımı", "baslik_en": "The rebuilding of the Kaaba",
-     "metin_tr": "Kâbe onarılırken Hacerülesved'i yerine koyma şerefi onun hakemliğine verildi; anlaşmazlığı adaletle çözdü.",
-     "metin_en": "When the Kaaba was rebuilt, he was chosen to place the Black Stone, resolving the dispute with justice."},
+     "metin_tr": "Bebekliğini Benî Sa'd yurdunda sütannesi Halîme'nin yanında geçirdi.",
+     "metin_en": "He spent his infancy with his wet nurse Halimah among the Banu Sa'd."},
+    {"tarih": "577", "baslik_tr": "Annesinin vefatı", "baslik_en": "Passing of his mother",
+     "metin_tr": "Annesi Âmine, Medine dönüşünde Ebvâ'da vefat etti; Muhammed yetim kaldı.",
+     "metin_en": "His mother Aminah died at Abwa on the way back from Medina; he was orphaned."},
+    {"tarih": "579", "baslik_tr": "Ebû Tâlib'in himayesi", "baslik_en": "Under Abu Talib's care",
+     "metin_tr": "Dedesi Abdülmuttalib vefat edince amcası Ebû Tâlib onu yanına aldı.",
+     "metin_en": "After his grandfather's death, his uncle Abu Talib took him in and protected him."},
+    {"tarih": "Gençlik", "baslik_tr": "Çobanlık ve ticaret", "baslik_en": "Shepherding and trade",
+     "metin_tr": "Çobanlık yaptı, ticaret kervanlarına katıldı; dürüstlüğüyle 'el-Emîn' denildi.",
+     "metin_en": "He tended sheep and joined trade caravans; his honesty earned him the name al-Amin."},
+    {"tarih": "595", "baslik_tr": "Hz. Hatice ile evliliği", "baslik_en": "Marriage to Khadijah",
+     "metin_tr": "Hz. Hatice'nin ticaretini yönetti, sonra onunla evlendi; evlilik 25 yıl sürdü.",
+     "metin_en": "He managed Khadijah's trade and married her; their marriage lasted 25 years."},
+    {"tarih": "605", "baslik_tr": "Kâbe'nin onarımı", "baslik_en": "Rebuilding of the Kaaba",
+     "metin_tr": "Kâbe onarılırken Hacerülesved'i yerine koyma görevini adaletle üstlendi.",
+     "metin_en": "When the Kaaba was rebuilt, he placed the Black Stone, resolving the dispute justly."},
     {"tarih": "610", "baslik_tr": "İlk vahiy", "baslik_en": "The first revelation",
-     "metin_tr": "Hira Mağarası'nda tefekkür ederken Cebrail (a.s.) 'Oku!' emriyle geldi; Alak Suresi'nin ilk ayetleri indi.",
-     "metin_en": "While reflecting in the Cave of Hira, the angel Gabriel came with the command 'Read!' — the first verses of Surah al-Alaq were revealed."},
+     "metin_tr": "Hira'da Cebrail (a.s.) 'Oku!' dedi; Alak Suresi'nin ilk ayetleri indi.",
+     "metin_en": "In the cave of Hira, Gabriel said 'Read!'; the first verses of Surah al-Alaq came down."},
     {"tarih": "610-613", "baslik_tr": "Gizli davet", "baslik_en": "The secret call",
-     "metin_tr": "Üç yıl boyunca yakın çevresini gizlice İslam'a davet etti. Hz. Hatice, Hz. Ebû Bekir, Hz. Ali ve Zeyd bin Hârise ilk iman edenler oldu.",
-     "metin_en": "For three years he invited those closest to him privately. Khadijah, Abu Bakr, Ali and Zayd ibn Harithah were among the first believers."},
+     "metin_tr": "Üç yıl yakın çevresini gizlice İslam'a davet etti.",
+     "metin_en": "For three years he invited his closest kin to Islam in secret."},
     {"tarih": "613", "baslik_tr": "Açık davet", "baslik_en": "The public call",
-     "metin_tr": "Safa Tepesi'nde Mekkelilere seslendi: Allah'tan başka ilah olmadığını söyledi. Putperestlerin tepkisi sert oldu.",
-     "metin_en": "From Mount Safa he called the Meccans to worship the One God. The reaction of the idolaters was harsh."},
-    {"tarih": "613-615", "baslik_tr": "İlk Müslümanlara eziyet", "baslik_en": "Persecution of the first Muslims",
-     "metin_tr": "İslam'ı kabul eden köleler ve yoksullar ağır işkence gördü. Bilâl-i Habeşî, Sümeyye ve Ammâr bunlardandı.",
-     "metin_en": "Enslaved and poor believers faced severe persecution, among them Bilal, Sumayyah and Ammar."},
-    {"tarih": "615", "baslik_tr": "Habeşistan'a ilk hicret", "baslik_en": "The first migration to Abyssinia",
-     "metin_tr": "Zulüm artınca bir grup Müslüman, adaletli kral Necâşî'nin ülkesi Habeşistan'a hicret etti.",
-     "metin_en": "As persecution grew, a group of Muslims migrated to Abyssinia, whose just king Najashi granted them refuge."},
-    {"tarih": "616", "baslik_tr": "Habeşistan'a ikinci hicret", "baslik_en": "The second migration to Abyssinia",
-     "metin_tr": "Daha kalabalık bir grup Habeşistan'a gitti. Necâşî, Kureyş elçilerinin taleplerini reddedip Müslümanları korudu.",
-     "metin_en": "A larger group followed. Najashi rejected the Quraysh envoys and protected the Muslims."},
-    {"tarih": "616-619", "baslik_tr": "Boykot yılları", "baslik_en": "The years of boycott",
-     "metin_tr": "Müşrikler Müslümanları ve Benî Hâşim'i üç yıl boyunca ekonomik ve sosyal ambargoya tabi tuttu.",
-     "metin_en": "The idolaters imposed a three-year social and economic boycott on the Muslims and the Banu Hashim."},
+     "metin_tr": "Safa Tepesi'nde Mekkelileri tevhide çağırdı; putperestlerin tepkisi sert oldu.",
+     "metin_en": "From Mount Safa he called the Meccans to the One God; the idolaters reacted harshly."},
+    {"tarih": "613-615", "baslik_tr": "İlk Müslümanlara eziyet", "baslik_en": "Persecution of believers",
+     "metin_tr": "Köle ve yoksul Müslümanlar işkence gördü: Bilâl, Sümeyye, Ammâr.",
+     "metin_en": "Poor and enslaved believers were tortured, among them Bilal and Sumayyah."},
+    {"tarih": "615", "baslik_tr": "Habeşistan'a ilk hicret", "baslik_en": "First migration to Abyssinia",
+     "metin_tr": "Zulüm artınca bir grup Müslüman, adil kral Necâşî'nin ülkesine gitti.",
+     "metin_en": "As persecution grew, some Muslims migrated to the just king Najashi."},
+    {"tarih": "616", "baslik_tr": "Habeşistan'a ikinci hicret", "baslik_en": "Second migration to Abyssinia",
+     "metin_tr": "Daha kalabalık bir grup daha gitti; Necâşî, Kureyş elçilerini reddetti.",
+     "metin_en": "A larger group followed; Najashi rejected the Quraysh envoys."},
+    {"tarih": "616-619", "baslik_tr": "Boykot yılları", "baslik_en": "Years of boycott",
+     "metin_tr": "Müşrikler Müslümanlara ve Benî Hâşim'e üç yıl boykot uyguladı.",
+     "metin_en": "The idolaters boycotted the Muslims and Banu Hashim for three years."},
     {"tarih": "619-620", "baslik_tr": "Hüzün Yılı", "baslik_en": "The Year of Sorrow",
-     "metin_tr": "Amcası Ebû Tâlib ve eşi Hz. Hatice kısa süre içinde vefat etti. Peygamberimiz bu yıla 'hüzün yılı' dedi.",
-     "metin_en": "His uncle Abu Talib and his wife Khadijah passed away in quick succession. The Prophet called it the Year of Sorrow."},
+     "metin_tr": "Amcası Ebû Tâlib ve eşi Hz. Hatice kısa süre içinde vefat etti.",
+     "metin_en": "His uncle Abu Talib and his wife Khadijah passed away in quick succession."},
     {"tarih": "620", "baslik_tr": "Tâif yolculuğu", "baslik_en": "The journey to Ta'if",
-     "metin_tr": "İslam'ı anlatmak için Tâif'e gitti; taşlandı. Yine de halkı için beddua etmek yerine hidayet diledi.",
-     "metin_en": "He went to Ta'if to invite its people to Islam and was stoned. He did not curse them, but prayed for their guidance."},
-    {"tarih": "620-621", "baslik_tr": "İsrâ ve Mi'râc", "baslik_en": "The Night Journey and Ascension",
-     "metin_tr": "Bir gece Mescid-i Haram'dan Mescid-i Aksâ'ya, oradan göklere yükseltildi. Beş vakit namaz bu gece farz kılındı.",
-     "metin_en": "In one night he was taken from Mecca to Jerusalem and then through the heavens. The five daily prayers were made obligatory that night."},
-    {"tarih": "621", "baslik_tr": "Birinci Akabe Biatı", "baslik_en": "The first pledge of Aqabah",
-     "metin_tr": "Medineli on iki kişi Akabe'de Peygamberimize biat etti; İslam Medine'de yayılmaya başladı.",
-     "metin_en": "Twelve people from Medina pledged allegiance at Aqabah; Islam began to spread in Medina."},
-    {"tarih": "622", "baslik_tr": "İkinci Akabe Biatı", "baslik_en": "The second pledge of Aqabah",
-     "metin_tr": "Yetmiş üç Medineli, Peygamberimizi ve Müslümanları koruma sözü verdi; hicretin yolu açıldı.",
-     "metin_en": "Seventy-three Medinans pledged to protect the Prophet and the Muslims, paving the way for the migration."},
-    {"tarih": "622", "baslik_tr": "Hicret", "baslik_en": "The Migration (Hijrah)",
-     "metin_tr": "Peygamberimiz Hz. Ebû Bekir'le birlikte Mekke'den ayrıldı; Sevr Mağarası'nda saklandıktan sonra Medine'ye ulaştı.",
-     "metin_en": "The Prophet left Mecca with Abu Bakr, hid in the Cave of Thawr, and reached Medina."},
+     "metin_tr": "Tâif'te taşlandı; halkına beddua etmedi, hidayetleri için dua etti.",
+     "metin_en": "He was stoned at Ta'if; he did not curse them but prayed for their guidance."},
+    {"tarih": "620-621", "baslik_tr": "İsrâ ve Mi'râc", "baslik_en": "The Night Journey",
+     "metin_tr": "Bir gecede göklere yükseltildi; beş vakit namaz farz kılındı.",
+     "metin_en": "In one night he ascended to the heavens; five prayers were ordained."},
+    {"tarih": "621", "baslik_tr": "Birinci Akabe Biatı", "baslik_en": "First pledge of Aqabah",
+     "metin_tr": "Medineli on iki kişi Akabe'de biat etti; İslam Medine'de yayılmaya başladı.",
+     "metin_en": "Twelve Medinans pledged at Aqabah; Islam began to spread in Medina."},
+    {"tarih": "622", "baslik_tr": "İkinci Akabe Biatı", "baslik_en": "Second pledge of Aqabah",
+     "metin_tr": "Yetmiş üç Medineli, Peygamberimizi ve Müslümanları koruma sözü verdi.",
+     "metin_en": "Seventy-three Medinans pledged to protect the Prophet and the Muslims."},
+    {"tarih": "622", "baslik_tr": "Hicret", "baslik_en": "The Hijrah",
+     "metin_tr": "Hz. Ebû Bekir'le Mekke'den ayrıldı; Sevr'de saklandı, Medine'ye ulaştı.",
+     "metin_en": "He left Mecca with Abu Bakr, hid in the cave of Thawr and reached Medina."},
     {"tarih": "622", "baslik_tr": "Mescid-i Nebevî", "baslik_en": "The Prophet's Mosque",
-     "metin_tr": "Medine'ye varınca ilk iş olarak Mescid-i Nebevî'yi inşa etti; mescidin yanında Suffe eğitim yuvası açıldı.",
-     "metin_en": "Upon arriving in Medina he built the Prophet's Mosque, with the Suffa as a place of learning beside it."},
+     "metin_tr": "Medine'ye varınca Mescid-i Nebevî'yi inşa etti; yanında Suffe açıldı.",
+     "metin_en": "On arriving in Medina he built the Prophet's Mosque, with the Suffa beside it."},
     {"tarih": "622", "baslik_tr": "Medine kardeşliği", "baslik_en": "Brotherhood in Medina",
-     "metin_tr": "Muhacirlerle Ensar arasında kardeşlik kuruldu; Ensar, mallarını ve evlerini kardeşleriyle paylaştı.",
-     "metin_en": "A bond of brotherhood was established between the Emigrants and the Helpers, who shared their homes and wealth."},
+     "metin_tr": "Muhacirlerle Ensar kardeş ilan edildi; Ensar mallarını onlarla paylaştı.",
+     "metin_en": "The Emigrants and the Helpers were made brothers; the Helpers shared their wealth."},
     {"tarih": "622-623", "baslik_tr": "Medine Sözleşmesi", "baslik_en": "The Constitution of Medina",
-     "metin_tr": "Müslümanlar, Yahudiler ve diğer Medine halkı arasında ortak yaşamın esaslarını belirleyen bir sözleşme yapıldı.",
-     "metin_en": "A pact set out the principles of coexistence among Muslims, Jews and other communities of Medina."},
-    {"tarih": "624", "baslik_tr": "Kıble'nin değişmesi", "baslik_en": "The change of the qibla",
-     "metin_tr": "Namazda yön, Kudüs'teki Mescid-i Aksâ'dan Mekke'deki Kâbe'ye çevrildi. Bakara Suresi 144. ayet indi.",
-     "metin_en": "The direction of prayer changed from Jerusalem to the Kaaba in Mecca; verse 2:144 was revealed."},
+     "metin_tr": "Medine halkları arasında ortak yaşamın esaslarını belirleyen sözleşme yapıldı.",
+     "metin_en": "A pact set the principles of coexistence among Medina's communities."},
+    {"tarih": "624", "baslik_tr": "Kıble'nin değişmesi", "baslik_en": "Change of the qibla",
+     "metin_tr": "Namazda yön Mescid-i Aksâ'dan Kâbe'ye çevrildi; Bakara 144. ayet indi.",
+     "metin_en": "The prayer direction changed from Jerusalem to the Kaaba; verse 2:144 was revealed."},
     {"tarih": "624", "baslik_tr": "Bedir Savaşı", "baslik_en": "The Battle of Badr",
-     "metin_tr": "Müslümanlar, sayıca üç kat üstün Mekke ordusunu Bedir'de yendi. Bu zafer İslam'ın gücünü gösterdi.",
-     "metin_en": "The Muslims defeated a Meccan army three times larger at Badr, demonstrating the strength of the young community."},
+     "metin_tr": "Sayıca üç kat üstün Mekke ordusu Bedir'de yenildi; İslam'ın gücü görüldü.",
+     "metin_en": "A Meccan army three times larger was defeated at Badr, showing Islam's strength."},
     {"tarih": "625", "baslik_tr": "Uhud Savaşı", "baslik_en": "The Battle of Uhud",
-     "metin_tr": "Uhud'da okçuların yerlerini bırakmasıyla savaşın seyri değişti; Hz. Hamza şehit oldu. Ayetler sabrı öğütledi.",
-     "metin_en": "At Uhud the archers' withdrawal changed the course of the battle; Hamzah was martyred. Revelation taught patience."},
+     "metin_tr": "Okçuların yerini bırakmasıyla savaşın seyri değişti; Hz. Hamza şehit oldu.",
+     "metin_en": "The archers' withdrawal changed the battle; Hamzah was martyred."},
     {"tarih": "627", "baslik_tr": "Hendek Savaşı", "baslik_en": "The Battle of the Trench",
-     "metin_tr": "Medine'nin çevresine hendek kazıldı. Kuşatma, fırtına ve Allah'ın yardımıyla düşman bozguna uğradı.",
-     "metin_en": "A trench was dug around Medina. The siege failed through storm and divine help."},
+     "metin_tr": "Medine çevresine hendek kazıldı; kuşatma fırtına ve Allah'ın yardımıyla bozuldu.",
+     "metin_en": "A trench was dug around Medina; the siege failed through storm and divine help."},
     {"tarih": "628", "baslik_tr": "Hudeybiye Antlaşması", "baslik_en": "The Treaty of Hudaybiyyah",
-     "metin_tr": "Müslümanlar umre için Mekke'ye giderken Mekkelilerle antlaşma yapıldı; antlaşma büyük fetihlere yol açtı.",
-     "metin_en": "On the way for Umrah, the Muslims signed a treaty with Mecca; it opened the way to major victories."},
+     "metin_tr": "Mekkelilerle antlaşma yapıldı; görünüşte aleyhte şartlar büyük fetihlere yol açtı.",
+     "metin_en": "A treaty was signed with Mecca; seemingly harsh terms led to great victories."},
     {"tarih": "628", "baslik_tr": "Hayber'in fethi", "baslik_en": "The conquest of Khaybar",
-     "metin_tr": "Hayber kaleleri kuşatıldı ve fethedildi. Bu fetihle Medine çevresindeki düşmanlık büyük ölçüde sona erdi.",
-     "metin_en": "The forts of Khaybar were besieged and taken, ending much of the hostility around Medina."},
+     "metin_tr": "Hayber kaleleri kuşatılıp fethedildi; Medine çevresindeki düşmanlık zayıfladı.",
+     "metin_en": "The forts of Khaybar were taken, weakening hostility around Medina."},
     {"tarih": "629", "baslik_tr": "Umretü'l-Kazâ", "baslik_en": "The fulfilled Umrah",
-     "metin_tr": "Antlaşma gereği Müslümanlar bir yıl sonra Mekke'ye girip umre yaptı; Mekkeliler İslam'ın büyüklüğüne şahit oldu.",
-     "metin_en": "A year later the Muslims entered Mecca for Umrah as agreed; the Meccans witnessed the strength of Islam."},
+     "metin_tr": "Müslümanlar bir yıl sonra Mekke'ye girip umre yaptı; Mekkeliler hayranlıkla izledi.",
+     "metin_en": "A year later Muslims entered Mecca for Umrah; the Meccans watched in admiration."},
     {"tarih": "629", "baslik_tr": "Mûte Savaşı", "baslik_en": "The Battle of Mu'tah",
-     "metin_tr": "Zeyd bin Hârise, Ca'fer bin Ebû Tâlib ve Abdullah bin Revâha Mûte'de şehit düştü; ordu Hâlid bin Velîd ile kurtuldu.",
-     "metin_en": "Zayd, Ja'far and Abdullah ibn Rawahah were martyred at Mu'tah; Khalid ibn al-Walid led the army to safety."},
+     "metin_tr": "Zeyd, Ca'fer ve Abdullah şehit düştü; ordu Hâlid bin Velîd ile kurtuldu.",
+     "metin_en": "Zayd, Ja'far and Abdullah were martyred; Khalid ibn al-Walid led the army to safety."},
     {"tarih": "630", "baslik_tr": "Mekke'nin fethi", "baslik_en": "The conquest of Mecca",
-     "metin_tr": "On bin sahabe ile Mekke'ye girildi. Peygamberimiz genel af ilan etti; Kâbe putlardan temizlendi.",
-     "metin_en": "The Prophet entered Mecca with ten thousand companions, declared a general amnesty, and cleansed the Kaaba of idols."},
+     "metin_tr": "On bin sahabeyle Mekke'ye girildi; genel af ilan edildi, Kâbe temizlendi.",
+     "metin_en": "He entered Mecca with ten thousand companions, declared amnesty and cleansed the Kaaba."},
     {"tarih": "630", "baslik_tr": "Huneyn ve Tâif", "baslik_en": "Hunayn and Ta'if",
-     "metin_tr": "Huneyn'de kazanılan zaferin ardından Tâif kuşatıldı. Ganimetler, kalpleri İslam'a ısındırmak için dağıtıldı.",
-     "metin_en": "After the victory at Hunayn, Ta'if was besieged. The spoils were distributed to win hearts."},
+     "metin_tr": "Huneyn'de zafer kazanıldı, Tâif kuşatıldı; ganimetler gönülleri kazanmak için dağıtıldı.",
+     "metin_en": "Victory came at Hunayn, Ta'if was besieged, and spoils were given to win hearts."},
     {"tarih": "630", "baslik_tr": "Tebük Seferi", "baslik_en": "The expedition to Tabuk",
-     "metin_tr": "Bizans'a karşı son büyük sefer düzenlendi. Sıcakta ve kıtlıkta büyük fedakârlık gösterildi.",
-     "metin_en": "The last major expedition against Byzantium was undertaken amid heat and scarcity, with great sacrifice."},
+     "metin_tr": "Bizans'a karşı son büyük sefer yapıldı; sıcakta büyük fedakârlık gösterildi.",
+     "metin_en": "The last major expedition toward Byzantium was made amid heat and sacrifice."},
     {"tarih": "632", "baslik_tr": "Veda Haccı", "baslik_en": "The Farewell Pilgrimage",
-     "metin_tr": "Peygamberimiz yüz binden fazla Müslümana Veda Hutbesi'ni irad etti: can, mal ve namus kutsaldır; hepiniz kardeşsiniz.",
-     "metin_en": "The Prophet delivered his Farewell Sermon to over a hundred thousand Muslims: life, property and honor are sacred; all are brothers."},
+     "metin_tr": "Yüz bin Müslümana Veda Hutbesi'ni okudu: can, mal ve namus kutsaldır.",
+     "metin_en": "He gave the Farewell Sermon to a hundred thousand: life, property and honor are sacred."},
     {"tarih": "632", "baslik_tr": "Vefatı", "baslik_en": "His passing",
-     "metin_tr": "Peygamberimiz 12 Rebîülevvel 11'de (632) Medine'de vefat etti ve Ravza-i Mutahhara'ya defnedildi.",
-     "metin_en": "The Prophet passed away in Medina in 632 CE and was buried in the chamber of Aisha."},
+     "metin_tr": "12 Rebîülevvel 11'de (632) Medine'de vefat etti; Ravza-i Mutahhara'ya defnedildi.",
+     "metin_en": "He passed away in Medina in 632 CE and was buried in the chamber of Aisha."},
     {"tarih": "Ahlak", "baslik_tr": "Güzel ahlakı", "baslik_en": "His noble character",
-     "metin_tr": "Peygamberimiz hiç kimseyi küçümsemez, kötülüğe iyilikle karşılık verirdi. Hz. Aişe: 'Onun ahlakı Kur'an idi' dedi.",
-     "metin_en": "He never looked down on anyone and answered evil with good. Aisha said: 'His character was the Qur'an.'"},
-    {"tarih": "Aile", "baslik_tr": "Çocuklara ve ailesine şefkati", "baslik_en": "His tenderness to family and children",
-     "metin_tr": "Torunları Hz. Hasan ve Hüseyin'i omuzlarında taşır, çocuklara selam verirdi. Ailesine karşı daima nazikti.",
-     "metin_en": "He carried his grandsons Hasan and Husayn on his shoulders and greeted children. He was always gentle with his family."},
-    {"tarih": "Ahlak", "baslik_tr": "Adaleti ve affediciliği", "baslik_en": "His justice and forgiveness",
-     "metin_tr": "Mekke fethinde kendisine yıllarca eziyet edenleri affetti. Haksızlık karşısında ise kimsenin tarafını tutmazdı.",
-     "metin_en": "At the conquest of Mecca he forgave those who had persecuted him for years, yet never sided with injustice."},
+     "metin_tr": "Kimseyi küçümsemez, kötülüğe iyilikle karşılık verirdi; 'Ahlakı Kur'an'dı.'",
+     "metin_en": "He never looked down on anyone and answered evil with good; 'his character was the Qur'an.'"},
+    {"tarih": "Aile", "baslik_tr": "Ailesine şefkati", "baslik_en": "Tenderness to his family",
+     "metin_tr": "Torunlarını omuzlarında taşır, çocuklara selam verirdi.",
+     "metin_en": "He carried his grandsons on his shoulders and greeted children."},
+    {"tarih": "Ahlak", "baslik_tr": "Adaleti ve affediciliği", "baslik_en": "Justice and forgiveness",
+     "metin_tr": "Mekke fethinde yıllarca eziyet edenleri affetti; haksızlığa asla taraf olmadı.",
+     "metin_en": "At Mecca's conquest he forgave his persecutors; he never sided with injustice."},
     {"tarih": "Ahlak", "baslik_tr": "Komşuluk ve hayvan hakları", "baslik_en": "Neighbors and animal rights",
-     "metin_tr": "Komşuyu korumayı, hayvanlara merhameti ve ağaç dikmeyi öğütledi. 'Komşusu açken tok yatan bizden değildir' buyurdu.",
-     "metin_en": "He taught protecting neighbors, mercy to animals and planting trees: 'He who sleeps full while his neighbor is hungry is not one of us.'"},
+     "metin_tr": "Komşuyu korumayı, hayvanlara merhameti ve ağaç dikmeyi öğütledi.",
+     "metin_en": "He taught protecting neighbors, mercy to animals and planting trees."},
 ]
 
 
@@ -735,128 +859,127 @@ SIYER = [
 # 5) Günün dinî bilgisi (40 kayıt; kaynak: Diyanet İslam İlmihali ve Kur'an)
 # ---------------------------------------------------------------------------
 DINI_BILGILER = [
-    {"baslik_tr": "İmanın şartları", "baslik_en": "The pillars of faith",
-     "metin_tr": "Allah'a, meleklerine, kitaplarına, peygamberlerine, ahiret gününe ve kadere inanmaktır.",
-     "metin_en": "Belief in Allah, His angels, His books, His messengers, the Last Day and divine decree."},
-    {"baslik_tr": "İslam'ın şartları", "baslik_en": "The pillars of Islam",
-     "metin_tr": "Kelime-i şehadet getirmek, namaz kılmak, zekât vermek, oruç tutmak ve hacca gitmektir.",
-     "metin_en": "Testifying faith, performing prayer, giving zakat, fasting and making pilgrimage."},
-    {"baslik_tr": "Kelime-i Şehadet", "baslik_en": "The testimony of faith",
-     "metin_tr": "Allah'tan başka ilah olmadığına ve Muhammed'in O'nun kulu ve elçisi olduğuna inanıp bunu sözle ifade etmektir. İslam'a girişin ilk adımıdır.",
-     "metin_en": "Testifying that there is no god but Allah and that Muhammad is His servant and messenger — the first step into Islam."},
-    {"baslik_tr": "Abdestin farzları", "baslik_en": "The obligatory acts of wudu",
-     "metin_tr": "Hanefî mezhebine göre dörttür: yüzü yıkamak, kolları yıkamak, başı mesh etmek, ayakları yıkamak.",
-     "metin_en": "In the Hanafi school there are four: washing the face, arms and feet, and wiping the head."},
+    {"baslik_tr": "İmanın şartları", "baslik_en": "Pillars of faith",
+     "metin_tr": "Altıdır: Allah'a, meleklerine, kitaplarına, peygamberlerine, ahirete ve kadere inanmak.",
+     "metin_en": "Six: belief in Allah, His angels, books, messengers, the Last Day and divine decree."},
+    {"baslik_tr": "İslam'ın şartları", "baslik_en": "Pillars of Islam",
+     "metin_tr": "Beştir: kelime-i şehadet, namaz, zekât, oruç ve hac.",
+     "metin_en": "Five: testimony of faith, prayer, zakat, fasting and pilgrimage."},
+    {"baslik_tr": "Kelime-i Şehadet", "baslik_en": "Testimony of faith",
+     "metin_tr": "'Allah'tan başka ilah yoktur; Muhammed O'nun kulu ve elçisidir' demektir.",
+     "metin_en": "It means: 'There is no god but Allah; Muhammad is His servant and messenger.'"},
+    {"baslik_tr": "Abdestin farzları", "baslik_en": "Obligatory acts of wudu",
+     "metin_tr": "Hanefî'de dörttür: yüzü, kolları, ayakları yıkamak ve başı mesh etmek.",
+     "metin_en": "In Hanafi fiqh, four: washing the face, arms and feet, and wiping the head."},
     {"baslik_tr": "Abdesti bozan haller", "baslik_en": "What breaks wudu",
-     "metin_tr": "Tuvalet ihtiyacını gidermek, yellenmek, önden veya arkadan kan ya da akıntı gelmesi, uyumak ve bayılmak.",
-     "metin_en": "Using the toilet, passing wind, discharge of blood or fluid, falling asleep, and fainting."},
+     "metin_tr": "Tuvalet, yellenme, kan ya da akıntı, uyumak ve bayılmak abdesti bozar.",
+     "metin_en": "Using the toilet, passing wind, discharge, sleep and fainting break wudu."},
     {"baslik_tr": "Gusül abdesti", "baslik_en": "Ritual bath (ghusl)",
-     "metin_tr": "Cünüplük, hayız ve nifas hâli sona erince bütün vücudu yıkamak farzdır.",
-     "metin_en": "After major ritual impurity, menstruation or postnatal bleeding, washing the whole body is obligatory."},
+     "metin_tr": "Cünüplük, hayız ve nifas bitince bütün vücudu yıkamak farzdır.",
+     "metin_en": "After major impurity, menstruation or postnatal bleeding, washing the body is due."},
     {"baslik_tr": "Teyemmüm", "baslik_en": "Tayammum",
-     "metin_tr": "Su bulunamadığında veya kullanılamadığında temiz toprağa elleri vurup yüzü ve kolları meshetmektir.",
-     "metin_en": "When water is unavailable or unusable, striking clean earth and wiping the face and arms."},
-    {"baslik_tr": "Namazın şartları", "baslik_en": "The conditions of prayer",
-     "metin_tr": "Hadesten ve necasetten temizlik, avret yerini örtmek, kıbleye dönmek, vakit ve niyettir.",
-     "metin_en": "Purity from major and minor impurity, covering the body, facing the qibla, the proper time and intention."},
-    {"baslik_tr": "Namazın rükünleri", "baslik_en": "The pillars of prayer",
+     "metin_tr": "Su yoksa veya kullanılamıyorsa temiz toprakla yüz ve kollar meshedilir.",
+     "metin_en": "Without usable water, one wipes the face and arms with clean earth."},
+    {"baslik_tr": "Namazın şartları", "baslik_en": "Conditions of prayer",
+     "metin_tr": "Temizlik, avreti örtmek, kıbleye dönmek, vakit ve niyettir.",
+     "metin_en": "Purity, covering the body, facing the qibla, the right time and intention."},
+    {"baslik_tr": "Namazın rükünleri", "baslik_en": "Pillars of prayer",
      "metin_tr": "İftitah tekbiri, kıyam, kıraat, rükû, secde ve son oturuştur.",
-     "metin_en": "The opening takbir, standing, recitation, bowing, prostration and the final sitting."},
-    {"baslik_tr": "Beş vakit namaz", "baslik_en": "The five daily prayers",
-     "metin_tr": "Sabah, öğle, ikindi, akşam ve yatsıdır; her biri kendi vaktinde kılınır.",
-     "metin_en": "Dawn, noon, afternoon, sunset and night; each is performed within its own time."},
-    {"baslik_tr": "Sehiv secdesi", "baslik_en": "The prostration of forgetfulness",
-     "metin_tr": "Namazda yanılarak eksiklik olursa son oturuşta selâm verildikten sonra iki secde yapılır ve selâmla namaz tamamlanır.",
-     "metin_en": "If one forgets part of the prayer: after the final sitting, give salam, perform two prostrations, then complete with salam."},
-    {"baslik_tr": "Cemaatle namaz", "baslik_en": "Praying in congregation",
-     "metin_tr": "Tek başına kılınandan yirmi yedi derece daha faziletlidir.",
-     "metin_en": "It is twenty-seven times more virtuous than praying alone."},
-    {"baslik_tr": "Cuma namazı", "baslik_en": "The Friday prayer",
-     "metin_tr": "Akıl-bâliğ, erkek, mukim ve sağlıklı Müslümanlara farzdır; öğle namazının yerine kılınır.",
-     "metin_en": "It is obligatory for sane, adult, resident and healthy Muslim men, and replaces the noon prayer."},
-    {"baslik_tr": "Terâvih namazı", "baslik_en": "The Tarawih prayer",
-     "metin_tr": "Ramazan ayında yatsı namazından sonra kılınan sünnet namazıdır; Hanefî geleneğinde yirmi rekâttır.",
-     "metin_en": "A voluntary prayer after the night prayer in Ramadan; twenty rak'ahs in Hanafi practice."},
-    {"baslik_tr": "Bayram namazı", "baslik_en": "The Eid prayer",
-     "metin_tr": "Ramazan ve Kurban Bayramı'nda kılınan iki rekâtlık namazdır; Hanefî mezhebinde vaciptir.",
-     "metin_en": "A two-rak'ah prayer on Eid al-Fitr and Eid al-Adha; wajib in the Hanafi school."},
-    {"baslik_tr": "Orucun farzı", "baslik_en": "The obligation of fasting",
-     "metin_tr": "İmsaktan güneş batıncaya kadar yeme-içme ve orucu bozan şeylerden uzak durmak ve niyet etmektir.",
-     "metin_en": "Abstaining from food, drink and invalidators from dawn until sunset, with the intention."},
+     "metin_en": "Opening takbir, standing, recitation, bowing, prostration and the final sitting."},
+    {"baslik_tr": "Beş vakit namaz", "baslik_en": "Five daily prayers",
+     "metin_tr": "Sabah, öğle, ikindi, akşam ve yatsıdır; her biri vaktinde kılınır.",
+     "metin_en": "Dawn, noon, afternoon, sunset and night; each is prayed in its time."},
+    {"baslik_tr": "Sehiv secdesi", "baslik_en": "Prostration of forgetfulness",
+     "metin_tr": "Namazda eksiklik olursa son oturuşta iki secde ile telafi edilir.",
+     "metin_en": "If something is missed in prayer, two prostrations at the end make up for it."},
+    {"baslik_tr": "Cemaatle namaz", "baslik_en": "Congregational prayer",
+     "metin_tr": "Cemaatle kılınan namaz, tek başına kılınandan 27 derece faziletlidir.",
+     "metin_en": "Prayer in congregation is 27 times more virtuous than praying alone."},
+    {"baslik_tr": "Cuma namazı", "baslik_en": "Friday prayer",
+     "metin_tr": "Akıl-bâliğ, erkek, mukim ve sağlıklı Müslümanlara farzdır.",
+     "metin_en": "Obligatory for sane, adult, resident and healthy Muslim men."},
+    {"baslik_tr": "Terâvih namazı", "baslik_en": "Tarawih prayer",
+     "metin_tr": "Ramazan'da yatsıdan sonra kılınan sünnet; Hanefî'de 20 rekât.",
+     "metin_en": "A Ramadan prayer after Isha; twenty rak'ahs in Hanafi practice."},
+    {"baslik_tr": "Bayram namazı", "baslik_en": "Eid prayer",
+     "metin_tr": "Ramazan ve Kurban Bayramı'nda kılınan iki rekâtlık vacip namaz.",
+     "metin_en": "A two-rak'ah wajib prayer on Eid al-Fitr and Eid al-Adha."},
+    {"baslik_tr": "Orucun farzı", "baslik_en": "Obligation of fasting",
+     "metin_tr": "İmsaktan güneş batana dek yemeden, içmeden durmak ve niyet etmek.",
+     "metin_en": "Abstaining from food and drink from dawn to sunset, with intention."},
     {"baslik_tr": "Orucu bozan şeyler", "baslik_en": "What breaks the fast",
-     "metin_tr": "Bilerek yiyip içmek, cinsel ilişki ve orucu bozduğu bilinen şeyleri kasten yapmak.",
-     "metin_en": "Deliberately eating or drinking, sexual intercourse, and knowingly doing what invalidates the fast."},
-    {"baslik_tr": "Unutarak yemek", "baslik_en": "Eating by mistake",
-     "metin_tr": "Oruçluyken unutarak yiyip içen kişinin orucu bozulmaz; Peygamberimiz bunu Allah'ın ikramı olarak bildirmiştir.",
-     "metin_en": "One who eats or drinks forgetfully does not break the fast; the Prophet called it a gift from Allah."},
-    {"baslik_tr": "Kaza ve fidye", "baslik_en": "Making up missed fasts",
-     "metin_tr": "Bozulan oruçların yerine gününe gün kaza tutulur; iyileşmesi mümkün olmayan hastalar fidye verir.",
-     "metin_en": "Missed fasts are made up one day for each; the chronically ill give fidya instead."},
+     "metin_tr": "Bilerek yiyip içmek, cinsel ilişki ve orucu bozan şeyleri kasten yapmak.",
+     "metin_en": "Deliberately eating, drinking, intimacy or knowingly doing invalidators."},
+    {"baslik_tr": "Unutarak yemek", "baslik_en": "Eating forgetfully",
+     "metin_tr": "Oruçluyken unutarak yiyenin orucu bozulmaz; bu Allah'ın ikramıdır.",
+     "metin_en": "One who eats forgetfully does not break the fast; it is a gift from Allah."},
+    {"baslik_tr": "Kaza ve fidye", "baslik_en": "Making up fasts",
+     "metin_tr": "Bozulan oruç gününe gün kaza edilir; iyileşmeyen hasta fidye verir.",
+     "metin_en": "Missed fasts are made up one day each; the chronically ill pay fidya."},
     {"baslik_tr": "Zekât", "baslik_en": "Zakat",
-     "metin_tr": "Nisab miktarı mala sahip olan Müslümanın her yıl kırkta birini ihtiyaç sahiplerine vermesidir.",
-     "metin_en": "Giving one-fortieth of one's qualifying wealth to those in need each year."},
-    {"baslik_tr": "Zekâtın nisabı", "baslik_en": "The minimum threshold for zakat",
-     "metin_tr": "Altında 80,18 gram, gümüşte 561 gram ve üzeri malı bir yıl elinde tutan kişiye farz olur.",
-     "metin_en": "It becomes due on wealth held for a year: 80.18 grams of gold or 561 grams of silver or their equivalent."},
-    {"baslik_tr": "Zekât kimlere verilir?", "baslik_en": "Who receives zakat?",
-     "metin_tr": "Fakirlere, yoksullara, borçlulara, yolda kalmışlara, zekât memurlarına ve Allah yolundakilere verilir.",
-     "metin_en": "To the poor, the needy, debtors, stranded travelers, zakat collectors and those in God's cause."},
+     "metin_tr": "Nisab mala sahip Müslümanın her yıl kırkta birini vermesidir.",
+     "metin_en": "Giving one-fortieth of one's qualifying wealth each year."},
+    {"baslik_tr": "Zekâtın nisabı", "baslik_en": "Zakat threshold",
+     "metin_tr": "Altında 80,18 gr, gümüşte 561 gr ve üzeri mala bir yıl sonra zekât düşer.",
+     "metin_en": "Due after a year on 80.18 g gold or 561 g silver or equivalent."},
+    {"baslik_tr": "Zekât kimlere?", "baslik_en": "Who receives zakat?",
+     "metin_tr": "Fakir, yoksul, borçlu, yolda kalmış, zekât memuru ve Allah yolundakiler.",
+     "metin_en": "The poor, needy, debtors, stranded travelers, collectors and God's cause."},
     {"baslik_tr": "Fitre", "baslik_en": "Zakat al-Fitr",
-     "metin_tr": "Ramazan Bayramı namazından önce her Müslümanın kendisi ve bakmakla yükümlü oldukları için bir günlük yiyecek kadar vermesidir.",
-     "metin_en": "Given before the Eid prayer: one day's food for oneself and for each dependent."},
+     "metin_tr": "Bayram namazından önce kişi başı bir günlük yiyecek kadar verilir.",
+     "metin_en": "Given before Eid prayer: one day's food for each person."},
     {"baslik_tr": "Hac", "baslik_en": "Hajj",
-     "metin_tr": "Ömründe bir kez olmak üzere akıl-bâliğ ve maddi-manevi imkânı olan Müslümanlara farzdır.",
-     "metin_en": "Obligatory once in a lifetime for sane, adult Muslims who have the means and ability."},
+     "metin_tr": "Ömürde bir kez, imkânı olan akıl-bâliğ Müslümanlara farzdır.",
+     "metin_en": "Obligatory once in life for sane, adult Muslims who have the means."},
     {"baslik_tr": "Umre", "baslik_en": "Umrah",
-     "metin_tr": "İhrama girip Kâbe'yi tavaf etmek ve Safâ ile Merve arasında sa'y yapmaktır; Hanefî'de ömürde bir kez vaciptir.",
-     "metin_en": "Entering ihram, circling the Kaaba and walking between Safa and Marwah; wajib once in life in Hanafi fiqh."},
-    {"baslik_tr": "Kurban", "baslik_en": "The sacrifice (Qurbani)",
-     "metin_tr": "Belirli mal varlığına sahip akıl-bâliğ Müslümanlara Kurban Bayramı'nda vaciptir.",
-     "metin_en": "Wajib on Eid al-Adha for sane, adult Muslims who own the minimum qualifying wealth."},
-    {"baslik_tr": "Kurban eti", "baslik_en": "Distributing the sacrifice",
-     "metin_tr": "Üçe ayrılır: bir kısmı eve, bir kısmı komşu ve dostlara, bir kısmı da yoksullara dağıtılır.",
-     "metin_en": "It is divided into three: for the household, for neighbors and friends, and for the poor."},
-    {"baslik_tr": "Yemin kefareti", "baslik_en": "Expiation for an oath",
-     "metin_tr": "Yeminini bozan kişi on yoksulu doyurur ya da giydirir; buna gücü yetmezse üç gün oruç tutar.",
-     "metin_en": "Whoever breaks an oath feeds or clothes ten needy people; if unable, he fasts three days."},
-    {"baslik_tr": "Adak", "baslik_en": "Vows (Nadhr)",
-     "metin_tr": "Kişinin kendi iradesiyle bir ibadeti yapmayı üstlenmesidir; şartları oluşunca yerine getirilir.",
-     "metin_en": "A self-imposed commitment to an act of worship; it must be fulfilled once its conditions are met."},
+     "metin_tr": "İhram, tavaf ve sa'y ile yapılır; Hanefî'de ömürde bir kez vaciptir.",
+     "metin_en": "Ihram, tawaf and sa'i; wajib once in life in Hanafi fiqh."},
+    {"baslik_tr": "Kurban", "baslik_en": "Qurbani",
+     "metin_tr": "Bayramda imkânı olan akıl-bâliğ Müslümana vaciptir.",
+     "metin_en": "Wajib on Eid for sane, adult Muslims who have the means."},
+    {"baslik_tr": "Kurban eti", "baslik_en": "Sharing the sacrifice",
+     "metin_tr": "Üçe ayrılır: ev, komşu-dost ve yoksullar için.",
+     "metin_en": "Divided in three: household, neighbors and friends, and the poor."},
+    {"baslik_tr": "Yemin kefareti", "baslik_en": "Oath expiation",
+     "metin_tr": "On yoksulu doyurmak veya giydirmek; gücü yetmezse üç gün oruç.",
+     "metin_en": "Feed or clothe ten needy people; if unable, fast three days."},
+    {"baslik_tr": "Adak", "baslik_en": "Vow (nadhr)",
+     "metin_tr": "Kişinin kendi iradesiyle bir ibadeti yapmayı üstlenmesidir.",
+     "metin_en": "A self-imposed commitment to perform an act of worship."},
     {"baslik_tr": "Tövbe", "baslik_en": "Repentance",
-     "metin_tr": "Günahtan vazgeçip pişmanlık duymak ve bir daha yapmamaya karar vermektir; Allah tövbeleri kabul eder.",
-     "metin_en": "Leaving sin, feeling remorse and resolving not to return to it; Allah accepts repentance."},
+     "metin_tr": "Günahtan vazgeçip pişman olmak ve bir daha yapmamaya karar vermek.",
+     "metin_en": "Leaving sin, feeling remorse and resolving not to return to it."},
     {"baslik_tr": "Gıybet", "baslik_en": "Backbiting",
-     "metin_tr": "Bir kişinin arkasından hoşlanmayacağı şekilde konuşmaktır; Kur'an bunu kardeş eti yemeye benzetir (Hucurât 49:12).",
-     "metin_en": "Speaking of someone in their absence in a way they dislike; the Qur'an compares it to eating a brother's flesh (49:12)."},
-    {"baslik_tr": "Anne-baba hakkı", "baslik_en": "The rights of parents",
-     "metin_tr": "Onlara iyilik yapmak, 'öf' bile dememek Kur'an'ın emridir (İsrâ 17:23).",
-     "metin_en": "Kindness to them, not even saying 'ugh', is a Quranic command (17:23)."},
-    {"baslik_tr": "Komşuluk hakkı", "baslik_en": "The rights of neighbors",
-     "metin_tr": "Peygamberimiz komşuya iyilik yapmayı ve komşusu açken tok yatmamayı öğütlemiştir.",
-     "metin_en": "The Prophet taught kindness to neighbors and that one who sleeps full while his neighbor is hungry is not of us."},
+     "metin_tr": "Birinin arkasından hoşlanmayacağı sözü söylemek; Kur'an'da yasaklandı.",
+     "metin_en": "Speaking of someone in their absence in a way they dislike; forbidden."},
+    {"baslik_tr": "Anne-baba hakkı", "baslik_en": "Rights of parents",
+     "metin_tr": "Onlara iyilik etmek, 'öf' bile dememek Kur'an'ın emridir (İsrâ 17:23).",
+     "metin_en": "Kindness to parents, not even saying 'ugh', is a Quranic command (17:23)."},
+    {"baslik_tr": "Komşuluk hakkı", "baslik_en": "Rights of neighbors",
+     "metin_tr": "Komşuya iyilik etmek ve komşusu açken tok yatmamak öğütlendi.",
+     "metin_en": "Kindness to neighbors; not sleeping full while a neighbor is hungry."},
     {"baslik_tr": "Selâm vermek", "baslik_en": "Giving salam",
-     "metin_tr": "Sünnettir; alınan selâmı almak ise farzdır. Selâm, Müslümanlar arasındaki sevgiyi artırır.",
-     "metin_en": "It is a sunnah, and returning it is obligatory; salam increases love between Muslims."},
+     "metin_tr": "Selâm vermek sünnet, almak farzdır; selâm sevgiyi artırır.",
+     "metin_en": "Giving salam is sunnah, returning it obligatory; it increases love."},
     {"baslik_tr": "Yalan söylemek", "baslik_en": "Telling lies",
-     "metin_tr": "Büyük günahlardandır; münafıklığın alametlerinden biridir.",
-     "metin_en": "It is a major sin and one of the signs of hypocrisy."},
+     "metin_tr": "Yalan büyük günahtır; münafıklığın alametlerindendir.",
+     "metin_en": "Lying is a major sin and a sign of hypocrisy."},
     {"baslik_tr": "Helâl kazanç", "baslik_en": "Lawful earnings",
-     "metin_tr": "Müslümanın kazancının helâl yoldan olması gerekir; hile, faiz ve gasp ile kazanılan mal haramdır.",
-     "metin_en": "A Muslim's earnings must be lawful; wealth gained by deceit, interest or usurpation is forbidden."},
-    {"baslik_tr": "Faiz", "baslik_en": "Interest (Riba)",
-     "metin_tr": "Kur'an'da açıkça yasaklanmıştır (Bakara 2:275). Borç verirken fazlalık istemek faizdir.",
-     "metin_en": "Explicitly forbidden in the Qur'an (2:275). Asking for an excess on a loan is riba."},
+     "metin_tr": "Kazanç helâl olmalı; hile, faiz ve gasp ile kazanılan haramdır.",
+     "metin_en": "Earnings must be lawful; gain by deceit, interest or usurpation is forbidden."},
+    {"baslik_tr": "Faiz", "baslik_en": "Interest (riba)",
+     "metin_tr": "Kur'an'da açıkça yasaklandı (Bakara 2:275); borca fazlalık faizdir.",
+     "metin_en": "Explicitly forbidden (2:275); asking extra on a loan is riba."},
     {"baslik_tr": "İsraf", "baslik_en": "Extravagance",
-     "metin_tr": "Malı saçıp savurmaktır; israf edenlerin şeytanın kardeşleri olduğu bildirilir (İsrâ 17:27).",
-     "metin_en": "Wasting wealth; the extravagant are described as brothers of Satan (17:27)."},
+     "metin_tr": "Malı saçıp savurmak; israf edenler şeytanın kardeşleridir (İsrâ 17:27).",
+     "metin_en": "Wasting wealth; the extravagant are brothers of Satan (17:27)."},
     {"baslik_tr": "Zikir", "baslik_en": "Remembrance of Allah",
-     "metin_tr": "Kalbi Allah'ı anmakla meşgul etmek huzurun kaynağıdır: 'Kalpler ancak Allah'ı anmakla huzur bulur' (Ra'd 13:28).",
-     "metin_en": "Keeping the heart busy with the remembrance of Allah brings peace: 'Hearts find rest only in the remembrance of Allah' (13:28)."},
+     "metin_tr": "Kalpler ancak Allah'ı anmakla huzur bulur (Ra'd 13:28).",
+     "metin_en": "Hearts find rest only in the remembrance of Allah (13:28)."},
     {"baslik_tr": "Salavat", "baslik_en": "Salawat on the Prophet",
-     "metin_tr": "Peygamberimize salât ve selâm getirmek, onun şefaatine vesile olacak en güzel amellerdendir.",
-     "metin_en": "Sending blessings and peace upon the Prophet is among the best acts that earn his intercession."},
+     "metin_tr": "Peygamberimize salât ve selâm getirmek şefaate vesiledir.",
+     "metin_en": "Sending blessings upon the Prophet is a means of his intercession."},
 ]
-
 
 
 def statikleri_yaz() -> None:
