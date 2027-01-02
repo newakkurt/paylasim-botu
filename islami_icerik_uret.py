@@ -486,6 +486,14 @@ def hadisleri_uret() -> list[dict]:
     return sonuc
 
 
+# Kaynak API'deki metni daha okunur hâliyle değiştirilen kayıtlar (id -> alanlar).
+DUA_OZEL = {
+    "3596": {
+        "tr": "Allahümme innî es'elüke'l-hüdâ ve't-tükâ ve'l-afâfe ve'l-ğınâ. (Allah'ım! Senden hidayet, takva, iffet ve gönül zenginliği dilerim.)",
+        "en": "Allahumma inni as'aluka al-huda wa at-tuqa wa al-'afafa wa al-ghina. (O Allah, I ask You for guidance, piety, chastity and self-sufficiency.)",
+    },
+}
+
 # "Sünnette Gelen Dualar" kategorisinden seçilen, bizzat dua metni olan hadisler.
 DUA_HADIS_IDLERI = [
     "2932",  # Dünyada ve ahirette afiyet
@@ -521,6 +529,7 @@ def dualari_uret() -> list[dict]:
         if not kayit:
             print(f"  dua hadisi uygun değil: {hid}")
             continue
+        kayit.update(DUA_OZEL.get(hid, {}))
         kayit["tur"] = "hadis"
         sonuc.append(kayit)
         time.sleep(0.05)

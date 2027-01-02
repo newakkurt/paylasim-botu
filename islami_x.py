@@ -139,33 +139,45 @@ def ayet_tweetleri(a: dict) -> list[str]:
     return [ar, tr, en]
 
 
+def _tirnak_kapat(metin: str) -> str:
+    """Açılan « kapanmamışsa kapat (kaynak metinlerdeki eksik kapanış tırnakları için)."""
+    metin = (metin or "").strip()
+    if metin.count("«") > metin.count("»"):
+        metin += "»"
+    return metin
+
+
 def _hadis_benzeri_tweetler(ust_baslik_tr: str, ust_baslik_en: str, ust_baslik_ar: str,
                             kayit: dict, hashtag_tr: str, hashtag_en: str, hashtag_ar: str) -> list[str]:
+    ar_metin = kayit["ar"] if kayit["ar"].startswith("«") else f"«{_tirnak_kapat(kayit['ar'])}»"
+    tr_metin = _tirnak_kapat(kayit["tr"])
+    en_metin = _tirnak_kapat(kayit["en"])
+
     ar = _birlestir([
         ust_baslik_ar,
-        f"«{kayit['ar']}»",
+        ar_metin,
         f"— {kayit.get('kaynak_ar', '')} ({kayit.get('derece_ar', '')})",
     ])
     if not x_sigiyor(ar):
-        ar = _birlestir([ust_baslik_ar, f"«{kayit['ar']}»", f"— {kayit.get('kaynak_ar', '')}"])
+        ar = _birlestir([ust_baslik_ar, ar_metin, f"— {kayit.get('kaynak_ar', '')}"])
 
     tr = _birlestir([
         ust_baslik_tr,
-        kayit["tr"],
+        tr_metin,
         f"— {kayit.get('kaynak_tr', '')} ({kayit.get('derece_tr', '')})",
     ])
     if not x_sigiyor(tr + "\n\n" + hashtag_tr):
-        tr = _birlestir([ust_baslik_tr, kayit["tr"], f"— {kayit.get('kaynak_tr', '')}"])
+        tr = _birlestir([ust_baslik_tr, tr_metin, f"— {kayit.get('kaynak_tr', '')}"])
     if x_sigiyor(tr + "\n\n" + hashtag_tr):
         tr += "\n\n" + hashtag_tr
 
     en = _birlestir([
         ust_baslik_en,
-        kayit["en"],
+        en_metin,
         f"— {kayit.get('kaynak_en', '')} ({kayit.get('derece_en', '')})",
     ])
     if not x_sigiyor(en + "\n\n" + hashtag_en):
-        en = _birlestir([ust_baslik_en, kayit["en"], f"— {kayit.get('kaynak_en', '')}"])
+        en = _birlestir([ust_baslik_en, en_metin, f"— {kayit.get('kaynak_en', '')}"])
     if x_sigiyor(en + "\n\n" + hashtag_en):
         en += "\n\n" + hashtag_en
 
