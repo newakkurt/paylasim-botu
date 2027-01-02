@@ -2,8 +2,9 @@
 """İslami X sayfası için günlük içerik veri setini üretir.
 
 Kaynaklar:
-- Ayetler: api.alquran.cloud — Arapça metin (quran-uthmani), Türkçe meal (tr.diyanet),
-  İngilizce meal (en.sahih).
+- Ayetler: Arapça metin ve İngilizce meal api.alquran.cloud (quran-uthmani, en.sahih);
+  Türkçe meal Diyanet İşleri Başkanlığı'nın GÜNCEL meali (Diyanet İşleri Meali - Yeni,
+  kuranmeali.com üzerinden; erişilemezse api.alquran.cloud tr.diyanet yedeği kullanılır).
 - Hadisler ve dualar: hadeethenc.com (Hadis Ansiklopedisi) — Türkçe/İngilizce/Arapça
   metin, tahriç (attribution) ve derece (grade) bilgisiyle.
 - Sûre bilgileri: api.alquran.cloud sûre listesi (ayet sayısı, iniş yeri) + bu dosyadaki
@@ -241,7 +242,7 @@ AYET_ADAYLARI = [
 
 # Ayet başına yayıncıdaki sınırlara uyum için üst sınırlar (karakter).
 AYET_AR_MAX = 150
-AYET_TR_MAX = 150
+AYET_TR_MAX = 165
 AYET_EN_MAX = 170
 
 # Kısa yansıma notları (sûre:ayet -> (TR, EN)). Sadece seçilen ayetler için.
@@ -310,22 +311,60 @@ def _tum_kuran(edition: str) -> dict[str, tuple[str, dict]]:
     return harita
 
 
+def yeni_diyanet_meali(sure_no: int, ayet_no: int) -> str | None:
+    """Diyanet İşleri Başkanlığı'nın güncel mealini (Diyanet İşleri Meali - Yeni) getirir.
+
+    kuranmeali.com karşılaştırma sayfasındaki `diyanetisleriyeni` bloğundan okunur;
+    metin içindeki dipnot işaretleri ([40] gibi) temizlenir. Erişilemezse None döner.
+    """
+    import html as _html
+    import re as _re
+    import ssl as _ssl
+
+    url = f"https://www.kuranmeali.com/AyetKarsilastirma.php?sure={sure_no}&ayet={ayet_no}"
+    baglam = _ssl.create_default_context()
+    baglam.check_hostname = False
+    baglam.verify_mode = _ssl.CERT_NONE
+    for deneme in range(3):
+        try:
+            istek = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "tr-TR,tr;q=0.9"})
+            with urllib.request.urlopen(istek, timeout=30, context=baglam) as yanit:
+                sayfa = yanit.read().decode("utf-8", errors="replace")
+            blok = _re.search(r"<div id='diyanetisleriyeni'[^>]*>(.*?)</div></div>", sayfa, _re.S)
+            if not blok:
+                continue
+            span = _re.search(r"<span style='font-size:16px;'>(.*?)</span>", blok.group(1), _re.S)
+            if not span:
+                continue
+            metin = _re.sub(r"<ins[^>]*>.*?</ins>", "", span.group(1), flags=_re.S)
+            metin = _re.sub(r"<[^>]+>", "", metin)
+            metin = _html.unescape(metin).replace("\r", " ").replace("\n", " ")
+            metin = _re.sub(r"\[\d+\]", "", metin)
+            metin = _re.sub(r"\s+", " ", metin).strip()
+            if metin:
+                return metin
+        except Exception:  # noqa: BLE001
+            time.sleep(1 + deneme)
+    return None
+
+
 def ayetleri_uret() -> list[dict]:
-    print("Ayetler getiriliyor (tam Kur'an, 3 dil)...")
+    print("Ayetler getiriliyor (Arapça + İngilizce: alquran.cloud; Türkçe: Diyanet İşleri - Yeni)...")
     ar_harita = _tum_kuran("quran-uthmani")
-    tr_harita = _tum_kuran("tr.diyanet")
+    tr_yedek = _tum_kuran("tr.diyanet")
     en_harita = _tum_kuran("en.sahih")
     adaylar = []
     for ref in AYET_ADAYLARI:
-        if ref not in ar_harita or ref not in tr_harita or ref not in en_harita:
+        if ref not in ar_harita or ref not in en_harita:
             print(f"  bulunamadı: {ref}")
             continue
+        sure_no, ayet_no = (int(x) for x in ref.split(":"))
         ar = ar_harita[ref][0].strip()
-        tr = tr_harita[ref][0].strip()
+        tr = yeni_diyanet_meali(sure_no, ayet_no) or tr_yedek.get(ref, ("", {}))[0].strip()
+        time.sleep(0.12)
         en = en_harita[ref][0].strip()
         if len(ar) > AYET_AR_MAX or len(tr) > AYET_TR_MAX or len(en) > AYET_EN_MAX:
             continue
-        sure_no, ayet_no = (int(x) for x in ref.split(":"))
         s = ar_harita[ref][1]
         not_tr, not_en = AYET_NOTLARI.get(ref, ("", ""))
         adaylar.append({
@@ -541,10 +580,11 @@ def dualari_uret() -> list[dict]:
         if ref not in ar_harita:
             print(f"  bulunamadı: {ref}")
             continue
-        ar = ar_harita[ref][0].strip()
-        tr = tr_harita[ref][0].strip()
-        en = en_harita[ref][0].strip()
         sure_no, ayet_no = (int(x) for x in ref.split(":"))
+        ar = ar_harita[ref][0].strip()
+        tr = yeni_diyanet_meali(sure_no, ayet_no) or tr_harita.get(ref, ("", {}))[0].strip()
+        time.sleep(0.12)
+        en = en_harita[ref][0].strip()
         s = ar_harita[ref][1]
         sonuc.append({
             "tur": "kuran",

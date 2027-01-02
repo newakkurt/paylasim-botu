@@ -22,7 +22,7 @@
   "sure_en": "Al-Baqara",
   "sure_ar": "سُورَةُ البَقَرَةِ",
   "ar": "وَإِذْ يَرْفَعُ إِبْرَٰهِۦمُ ٱلْقَوَاعِدَ مِنَ ٱلْبَيْتِ وَإِسْمَٰعِيلُ رَبَّنَا تَقَبَّلْ مِنَّآ ۖ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلْعَلِيمُ",
-  "tr": "İbrahim ve İsmail, Kabenin temellerini yükseltiyordu: \"Rabbimiz! Yaptığımızı kabul buyur. Şüphesiz ki, Sen hem işitir hem bilirsin\"",
+  "tr": "Hani İbrahim, İsmail ile birlikte evin (Kâbe’nin) temellerini yükseltiyor, “Ey Rabbimiz! Bizden kabul buyur! Şüphesiz sen hakkıyla işitensin, hakkıyla bilensin” diyorlardı.",
   "en": "And [mention] when Abraham was raising the foundations of the House and [with him] Ishmael, [saying], \"Our Lord, accept [this] from us. Indeed You are the Hearing, the Knowing."
  },
  {
@@ -48,7 +48,7 @@
   "sure_en": "Al-Baqara",
   "sure_ar": "سُورَةُ البَقَرَةِ",
   "ar": "وَمِنْهُم مَّن يَقُولُ رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةًۭ وَفِى ٱلْءَاخِرَةِ حَسَنَةًۭ وَقِنَا عَذَابَ ٱلنَّارِ",
-  "tr": "\"Rabbimiz! Bize dünyada iyiyi, ahirette de iyiyi ver, bizi ateşin azabından koru\" diyenler vardır.",
+  "tr": "Onlardan, “Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru” diyenler de vardır.",
   "en": "But among them is he who says, \"Our Lord, give us in this world [that which is] good and in the Hereafter [that which is] good and protect us from the punishment of the Fire.\""
  },
  {
@@ -74,7 +74,7 @@
   "sure_en": "Al-Baqara",
   "sure_ar": "سُورَةُ البَقَرَةِ",
   "ar": "وَلَمَّا بَرَزُوا۟ لِجَالُوتَ وَجُنُودِهِۦ قَالُوا۟ رَبَّنَآ أَفْرِغْ عَلَيْنَا صَبْرًۭا وَثَبِّتْ أَقْدَامَنَا وَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَٰفِرِينَ",
-  "tr": "Calut ve ordusuna karşı çıktıklarında, \"Rabbimiz! Bize sabır ver, sebatımızı artır, inkar eden millete karşı bize yardım et\" dediler.",
+  "tr": "(Tâlût’un askerleri) Câlût ve askerleriyle karşı karşıya gelince şöyle dediler: “Ey Rabbimiz! Üzerimize sabır yağdır, ayaklarımızı sağlam bastır ve şu kâfir kavme karşı bize yardım et.”",
   "en": "And when they went forth to [face] Goliath and his soldiers, they said, \"Our Lord, pour upon us patience and plant firmly our feet and give us victory over the disbelieving people.\""
  },
  {
@@ -100,7 +100,7 @@
   "sure_en": "Aal-i-Imraan",
   "sure_ar": "سُورَةُ آلِ عِمۡرَانَ",
   "ar": "رَبَّنَآ ءَامَنَّا بِمَآ أَنزَلْتَ وَٱتَّبَعْنَا ٱلرَّسُولَ فَٱكْتُبْنَا مَعَ ٱلشَّٰهِدِينَ",
-  "tr": "\"Rabbimiz! İndirdiğine inandık, Peygambere uyduk; bizi sahid olanlarla beraber yaz\".",
+  "tr": "“Rabbimiz! Senin indirdiğine iman ettik ve Peygamber’e uyduk. Artık bizi (hakikate) şahitlik edenlerle beraber yaz.”",
   "en": "Our Lord, we have believed in what You revealed and have followed the messenger Jesus, so register us among the witnesses [to truth].\""
  },
  {
@@ -126,7 +126,7 @@
   "sure_en": "Aal-i-Imraan",
   "sure_ar": "سُورَةُ آلِ عِمۡرَانَ",
   "ar": "وَمَا كَانَ قَوْلَهُمْ إِلَّآ أَن قَالُوا۟ رَبَّنَا ٱغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِىٓ أَمْرِنَا وَثَبِّتْ أَقْدَامَنَا وَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَٰفِرِينَ",
-  "tr": "Dedikleri ancak şu idi: \"Rabbimiz! Günahlarımızı, işimizdeki aşırılıklarımızı bize bağışla, sebatımızı arttır, inkarcı topluluğa karşı bize yardım et\".",
+  "tr": "Onların sözleri ancak, “Rabbimiz! Bizim günahlarımızı ve işimizdeki taşkınlıklarımızı bağışla ve (yolunda) ayaklarımızı sağlam tut. Kâfir topluma karşı bize yardım et” demekten ibaretti.",
   "en": "And their words were not but that they said, \"Our Lord, forgive us our sins and the excess [committed] in our affairs and plant firmly our feet and give us victory over the disbelieving people.\""
  },
  {
@@ -152,7 +152,7 @@
   "sure_en": "Al-A'raaf",
   "sure_ar": "سُورَةُ الأَعۡرَافِ",
   "ar": "۞ وَإِذَا صُرِفَتْ أَبْصَٰرُهُمْ تِلْقَآءَ أَصْحَٰبِ ٱلنَّارِ قَالُوا۟ رَبَّنَا لَا تَجْعَلْنَا مَعَ ٱلْقَوْمِ ٱلظَّٰلِمِينَ",
-  "tr": "Gözleri cehennemlikler yönüne çevrilince: \"Rabbimiz! Bizi zalimlerle beraber bulundurma\" derler.",
+  "tr": "Gözleri cehennemlikler tarafına çevrildiği zaman, “Ey Rabbimiz! Bizi zalim toplumla beraber kılma” derler.",
   "en": "And when their eyes are turned toward the companions of the Fire, they say, \"Our Lord, do not place us with the wrongdoing people.\""
  },
  {
@@ -178,7 +178,7 @@
   "sure_en": "Al-Israa",
   "sure_ar": "سُورَةُ الإِسۡرَاءِ",
   "ar": "وَقُل رَّبِّ أَدْخِلْنِى مُدْخَلَ صِدْقٍۢ وَأَخْرِجْنِى مُخْرَجَ صِدْقٍۢ وَٱجْعَل لِّى مِن لَّدُنكَ سُلْطَٰنًۭا نَّصِيرًۭا",
-  "tr": "De ki: \"Rabbim! Beni dahil edeceğin yere hoşnutluk ve esenlikle dahil et; çıkaracağın yerden de hoşnutluk ve esenlikle çıkar. Katından beni destekleyecek bir kuvvet ver.\"",
+  "tr": "De ki: “Rabbim! (Gireceğim yere) doğruluk ve esenlik içinde girmemi sağla. (Çıkacağım yerden de) beni doğruluk ve esenlik içinde çıkar. Katından bana yardımcı bir kuvvet ver.”",
   "en": "And say, \"My Lord, cause me to enter a sound entrance and to exit a sound exit and grant me from Yourself a supporting authority.\""
  },
  {
@@ -204,7 +204,7 @@
   "sure_en": "Al-Furqaan",
   "sure_ar": "سُورَةُ الفُرۡقَانِ",
   "ar": "وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّٰتِنَا قُرَّةَ أَعْيُنٍۢ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
-  "tr": "Onlar: \"Rabbimiz! Bize eşlerimizden ve çocuklarımızdan gözümüzün aydınlığı olacak insanlar ihsan et ve bizi, Allah'a karşı gelmekten sakınanlara önder yap\" derler.",
+  "tr": "Onlar, “Ey Rabbimiz! Eşlerimizi ve çocuklarımızı bize göz aydınlığı kıl ve bizi Allah’a karşı gelmekten sakınanlara önder eyle” diyenlerdir.",
   "en": "And those who say, \"Our Lord, grant us from among our wives and offspring comfort to our eyes and make us an example for the righteous.\""
  },
  {
@@ -230,7 +230,7 @@
   "sure_en": "Al-Ankaboot",
   "sure_ar": "سُورَةُ العَنكَبُوتِ",
   "ar": "قَالَ رَبِّ ٱنصُرْنِى عَلَى ٱلْقَوْمِ ٱلْمُفْسِدِينَ",
-  "tr": "Lut: \"Rabbim! Bozgunculara karşı bana yardım et\" dedi.",
+  "tr": "(Lût) “Ey Rabbim! Şu bozguncu kavme karşı bana yardım et” dedi.",
   "en": "He said, \"My Lord, support me against the corrupting people.\""
  },
  {
@@ -256,7 +256,7 @@
   "sure_en": "As-Saaffaat",
   "sure_ar": "سُورَةُ الصَّافَّاتِ",
   "ar": "رَبِّ هَبْ لِى مِنَ ٱلصَّٰلِحِينَ",
-  "tr": "\"Rabbim! Bana iyilerden olacak bir çocuk ver\" diye yalvardı.",
+  "tr": "“Ey Rabbim! Bana salihlerden olacak bir çocuk bağışla.”",
   "en": "My Lord, grant me [a child] from among the righteous.\""
  },
  {
@@ -282,7 +282,7 @@
   "sure_en": "Nooh",
   "sure_ar": "سُورَةُ نُوحٍ",
   "ar": "رَّبِّ ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِمَن دَخَلَ بَيْتِىَ مُؤْمِنًۭا وَلِلْمُؤْمِنِينَ وَٱلْمُؤْمِنَٰتِ وَلَا تَزِدِ ٱلظَّٰلِمِينَ إِلَّا تَبَارًۢا",
-  "tr": "\"Rabbim! Beni, anamı, babamı, evime inanmış olarak gireni, inanan erkek ve kadınları bağışla; zalimlerin de yalnız helakını artır.\"",
+  "tr": "“Rabbim! Beni, ana babamı, iman etmiş olarak evime girenleri, iman eden erkekleri ve iman eden kadınları bağışla. Zalimlerin de ancak helâkini arttır.”",
   "en": "My Lord, forgive me and my parents and whoever enters my house a believer and the believing men and believing women. And do not increase the wrongdoers except in destruction.\""
  },
  {

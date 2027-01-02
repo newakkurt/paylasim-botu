@@ -7,7 +7,7 @@
   "sure_en": "Al-Baqara",
   "sure_ar": "سُورَةُ البَقَرَةِ",
   "ar": "فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ",
-  "tr": "Artık Beni anın, Ben de sizi anayım; Bana şükredin, nankörlük etmeyin.",
+  "tr": "Öyleyse yalnız beni anın ki ben de sizi anayım. Bana şükredin, sakın nankörlük etmeyin.",
   "en": "So remember Me; I will remember you. And be grateful to Me and do not deny Me.",
   "tr_not": "Zikir ve şükür, kalbin gıdasıdır.",
   "en_not": "Remembrance and gratitude are food for the heart."
@@ -20,7 +20,7 @@
   "sure_en": "Al-Baqara",
   "sure_ar": "سُورَةُ البَقَرَةِ",
   "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ",
-  "tr": "Ey İnananlar! Sabır ve namazla yardım dileyin. Allah, muhakkak ki sabredenlerle beraberdir.",
+  "tr": "Ey iman edenler! Sabrederek ve namaz kılarak Allah’tan yardım dileyin. Şüphe yok ki, Allah sabredenlerle beraberdir.",
   "en": "O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient.",
   "tr_not": "Sabır ve namaz, zorlukları aşmanın iki anahtarıdır.",
   "en_not": "Patience and prayer are two keys through hardship."
@@ -33,7 +33,7 @@
   "sure_en": "Aal-i-Imraan",
   "sure_ar": "سُورَةُ آلِ عِمۡرَانَ",
   "ar": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ ٱلْوَهَّابُ",
-  "tr": "Rabbimiz! Bizi doğru yola erdirdikten sonra kalblerimizi eğriltme, katından bize rahmet bağışla; şüphesiz Sen sonsuz bağışta bulunansın.",
+  "tr": "(Onlar şöyle yakarırlar): “Rabbimiz! Bizi hidayete erdirdikten sonra kalplerimizi eğriltme. Bize katından bir rahmet bahşet. Şüphesiz sen çok bahşedensin.”",
   "en": "[Who say], \"Our Lord, let not our hearts deviate after You have guided us and grant us from Yourself mercy. Indeed, You are the Bestower.",
   "tr_not": "Hidayet, kalbin istikametidir; onu her gün isteyelim.",
   "en_not": "Guidance is the heart's steadfastness; ask for it daily."
@@ -46,7 +46,7 @@
   "sure_en": "Aal-i-Imraan",
   "sure_ar": "سُورَةُ آلِ عِمۡرَانَ",
   "ar": "قُلْ إِن كُنتُمْ تُحِبُّونَ ٱللَّهَ فَٱتَّبِعُونِى يُحْبِبْكُمُ ٱللَّهُ وَيَغْفِرْ لَكُمْ ذُنُوبَكُمْ ۗ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌۭ",
-  "tr": "De ki: \"Allah'ı seviyorsanız bana uyun. Allah da sizi sevsin ve günahlarınızı bağışlasın. Allah affeder ve merhamet eder\".",
+  "tr": "De ki: “Eğer Allah’ı seviyorsanız bana uyun ki, Allah da sizi sevsin ve günahlarınızı bağışlasın. Çünkü Allah çok bağışlayandır, çok merhamet edendir.”",
   "en": "Say, [O Muhammad], \"If you should love Allah, then follow me, [so] Allah will love you and forgive you your sins. And Allah is Forgiving and Merciful.\"",
   "tr_not": "Peygamber'e uymak, Allah sevgisinin ölçüsüdür.",
   "en_not": "Following the Prophet is the measure of loving God."
@@ -59,7 +59,7 @@
   "sure_en": "Aal-i-Imraan",
   "sure_ar": "سُورَةُ آلِ عِمۡرَانَ",
   "ar": "وَلَا تَهِنُوا۟ وَلَا تَحْزَنُوا۟ وَأَنتُمُ ٱلْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ",
-  "tr": "Gevşemeyin, üzülmeyin, inanmışsanız, mutlaka siz en üstünsünüzdür.",
+  "tr": "Gevşemeyin, hüzünlenmeyin. Eğer (gerçekten) iman etmiş kimseler iseniz üstün olan sizlersiniz.",
   "en": "So do not weaken and do not grieve, and you will be superior if you are [true] believers.",
   "tr_not": "İman, ümitsizliği yasaklar; güç ve onur verir.",
   "en_not": "Faith forbids despair and grants strength and dignity."
@@ -72,7 +72,7 @@
   "sure_en": "Aal-i-Imraan",
   "sure_ar": "سُورَةُ آلِ عِمۡرَانَ",
   "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱصْبِرُوا۟ وَصَابِرُوا۟ وَرَابِطُوا۟ وَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تُفْلِحُونَ",
-  "tr": "Ey İnananlar! Sabredin, düşmanlarınızdan daha sabırlı olun, cihada hazır bulunun, Allah'a karşı gelmekten sakının ki başarıya erişebilesiniz.",
+  "tr": "Ey iman edenler! Sabredin. Sabır yarışında düşmanlarınızı geçin. (Cihat için) hazırlıklı ve uyanık olun ve Allah’a karşı gelmekten sakının ki kurtuluşa eresiniz.",
   "en": "O you who have believed, persevere and endure and remain stationed and fear Allah that you may be successful.",
   "tr_not": "Sabır, hazırlık ve Allah'a bağlılık birlikte gerekir.",
   "en_not": "Patience, readiness and reliance on God go together."
@@ -85,7 +85,7 @@
   "sure_en": "An-Nisaa",
   "sure_ar": "سُورَةُ النِّسَاءِ",
   "ar": "وَمَن يَعْمَلْ سُوٓءًا أَوْ يَظْلِمْ نَفْسَهُۥ ثُمَّ يَسْتَغْفِرِ ٱللَّهَ يَجِدِ ٱللَّهَ غَفُورًۭا رَّحِيمًۭا",
-  "tr": "Kim kötülük işler veya kendine yazık eder de sonra Allah'tan bağışlanma dilerse, Allah'ı mağfiret ve merhamet sahibi olarak bulur.",
+  "tr": "Kim bir kötülük yapar, yahut kendine zulmeder, sonra da Allah’tan bağışlama dilerse, Allah’ı çok bağışlayıcı ve çok merhamet edici bulur.",
   "en": "And whoever does a wrong or wrongs himself but then seeks forgiveness of Allah will find Allah Forgiving and Merciful.",
   "tr_not": "Tövbe kapısı her zaman açıktır.",
   "en_not": "The door of repentance is always open."
@@ -98,23 +98,10 @@
   "sure_en": "Al-Maaida",
   "sure_ar": "سُورَةُ المَائـِدَةِ",
   "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَٱبْتَغُوٓا۟ إِلَيْهِ ٱلْوَسِيلَةَ وَجَٰهِدُوا۟ فِى سَبِيلِهِۦ لَعَلَّكُمْ تُفْلِحُونَ",
-  "tr": "Ey İnananlar! Allah'tan sakının, O'na ulaşmaya yol arayın, yolunda cihad edin ki kurtulasınız.",
+  "tr": "Ey iman edenler! Allah’a karşı gelmekten sakının, O’na yaklaşmaya vesile arayın ve O’nun yolunda cihad edin ki kurtuluşa eresiniz.",
   "en": "O you who have believed, fear Allah and seek the means [of nearness] to Him and strive in His cause that you may succeed.",
   "tr_not": "Allah'a yakınlaşmanın yolu: takva, vesile ve gayret.",
   "en_not": "The path to God: piety, seeking means and striving."
- },
- {
-  "ref": "6:17",
-  "sure_no": 6,
-  "ayet_no": 17,
-  "sure_tr": "En'âm",
-  "sure_en": "Al-An'aam",
-  "sure_ar": "سُورَةُ الأَنۡعَامِ",
-  "ar": "وَإِن يَمْسَسْكَ ٱللَّهُ بِضُرٍّۢ فَلَا كَاشِفَ لَهُۥٓ إِلَّا هُوَ ۖ وَإِن يَمْسَسْكَ بِخَيْرٍۢ فَهُوَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌۭ",
-  "tr": "Allah sana bir sıkıntı verirse, O'ndan başkası gideremez. Sana bir iyilik verirse başkası onu engelleyemez. O, her şeye Kadir'dir.",
-  "en": "And if Allah should touch you with adversity, there is no remover of it except Him. And if He touches you with good - then He is over all things competent.",
-  "tr_not": "Sıkıntıyı da iyiliği de yalnız Allah verir.",
-  "en_not": "Only God removes hardship and grants good."
  },
  {
   "ref": "7:23",
@@ -124,7 +111,7 @@
   "sure_en": "Al-A'raaf",
   "sure_ar": "سُورَةُ الأَعۡرَافِ",
   "ar": "قَالَا رَبَّنَا ظَلَمْنَآ أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ ٱلْخَٰسِرِينَ",
-  "tr": "Her ikisi, \"Rabbimiz! Kendimize yazık ettik; bizi bağışlamaz ve bize merhamet etmezsen biz kaybedenlerden oluruz\" dediler.",
+  "tr": "Dediler ki: “Rabbimiz! Biz kendimize zulüm ettik. Eğer bizi bağışlamaz ve bize acımazsan mutlaka ziyan edenlerden oluruz.”",
   "en": "They said, \"Our Lord, we have wronged ourselves, and if You do not forgive us and have mercy upon us, we will surely be among the losers.\"",
   "tr_not": "Hata edince hemen Rabbine yönel; O bağışlayandır.",
   "en_not": "When you err, turn to your Lord; He is forgiving."
@@ -137,7 +124,7 @@
   "sure_en": "Al-A'raaf",
   "sure_ar": "سُورَةُ الأَعۡرَافِ",
   "ar": "۞ يَٰبَنِىٓ ءَادَمَ خُذُوا۟ زِينَتَكُمْ عِندَ كُلِّ مَسْجِدٍۢ وَكُلُوا۟ وَٱشْرَبُوا۟ وَلَا تُسْرِفُوٓا۟ ۚ إِنَّهُۥ لَا يُحِبُّ ٱلْمُسْرِفِينَ",
-  "tr": "Ey Ademoğulları! Her mescide güzel elbiselerinizi giyinerek gidin; yiyin için fakat israf etmeyin, çünkü Allah müsrifleri sevmez.",
+  "tr": "Ey Âdemoğulları! Her mescitte ziynetinizi takının (güzel ve temiz giyinin). Yiyin için fakat israf etmeyin. Çünkü O, israf edenleri sevmez.",
   "en": "O children of Adam, take your adornment at every masjid, and eat and drink, but be not excessive. Indeed, He likes not those who commit excess.",
   "tr_not": "Süslen, ye, iç; ama israf etme.",
   "en_not": "Dress well, eat and drink, but do not waste."
@@ -150,23 +137,10 @@
   "sure_en": "Al-A'raaf",
   "sure_ar": "سُورَةُ الأَعۡرَافِ",
   "ar": "ٱدْعُوا۟ رَبَّكُمْ تَضَرُّعًۭا وَخُفْيَةً ۚ إِنَّهُۥ لَا يُحِبُّ ٱلْمُعْتَدِينَ",
-  "tr": "Rabbinize gönülden ve gizlice yalvarın. Doğrusu O aşırı gidenleri sevmez.",
+  "tr": "Rabbinize alçak gönüllüce ve için için dua edin. Çünkü O, haddi aşanları sevmez.",
   "en": "Call upon your Lord in humility and privately; indeed, He does not like transgressors.",
   "tr_not": "Dua, gönülden ve gizlice yapılır.",
   "en_not": "Pray to your Lord humbly and privately."
- },
- {
-  "ref": "7:56",
-  "sure_no": 7,
-  "ayet_no": 56,
-  "sure_tr": "A'râf",
-  "sure_en": "Al-A'raaf",
-  "sure_ar": "سُورَةُ الأَعۡرَافِ",
-  "ar": "وَلَا تُفْسِدُوا۟ فِى ٱلْأَرْضِ بَعْدَ إِصْلَٰحِهَا وَٱدْعُوهُ خَوْفًۭا وَطَمَعًا ۚ إِنَّ رَحْمَتَ ٱللَّهِ قَرِيبٌۭ مِّنَ ٱلْمُحْسِنِينَ",
-  "tr": "Düzeltilmişken, yeryüzünde bozgunculuk yapmayın. Allah'a korkarak ve umutla yalvarın. Doğrusu Allah'ın rahmeti iyi davrananlara yakındır.",
-  "en": "And cause not corruption upon the earth after its reformation. And invoke Him in fear and aspiration. Indeed, the mercy of Allah is near to the doers of good.",
-  "tr_not": "",
-  "en_not": ""
  },
  {
   "ref": "7:199",
@@ -176,7 +150,7 @@
   "sure_en": "Al-A'raaf",
   "sure_ar": "سُورَةُ الأَعۡرَافِ",
   "ar": "خُذِ ٱلْعَفْوَ وَأْمُرْ بِٱلْعُرْفِ وَأَعْرِضْ عَنِ ٱلْجَٰهِلِينَ",
-  "tr": "Sen af yolunu tut, bağışla, uygun olanı emret, bilgisizlere aldırış etme.",
+  "tr": "Sen af yolunu tut, iyiliği emret, cahillerden yüz çevir.",
   "en": "Take what is given freely, enjoin what is good, and turn away from the ignorant.",
   "tr_not": "Affet, iyiliği emret, cahili hoş gör.",
   "en_not": "Forgive, enjoin what is right, and overlook ignorance."
@@ -189,7 +163,7 @@
   "sure_en": "Al-A'raaf",
   "sure_ar": "سُورَةُ الأَعۡرَافِ",
   "ar": "وَإِذَا قُرِئَ ٱلْقُرْءَانُ فَٱسْتَمِعُوا۟ لَهُۥ وَأَنصِتُوا۟ لَعَلَّكُمْ تُرْحَمُونَ",
-  "tr": "Kuran okunduğu zaman ona kulak verin, dinleyin ki merhamet olunasınız.",
+  "tr": "Kur’an okunduğu zaman ona kulak verip dinleyin ve susun ki size merhamet edilsin.",
   "en": "So when the Qur'an is recited, then listen to it and pay attention that you may receive mercy.",
   "tr_not": "Kur'an dinlemek, rahmete açılan bir kapıdır.",
   "en_not": "Listening to the Qur'an opens the door to mercy."
@@ -202,7 +176,7 @@
   "sure_en": "At-Tawba",
   "sure_ar": "سُورَةُ التَّوۡبَةِ",
   "ar": "قُل لَّن يُصِيبَنَآ إِلَّا مَا كَتَبَ ٱللَّهُ لَنَا هُوَ مَوْلَىٰنَا ۚ وَعَلَى ٱللَّهِ فَلْيَتَوَكَّلِ ٱلْمُؤْمِنُونَ",
-  "tr": "De ki: \"Allah'ın bize yazdığından başkası başımıza gelmez. O bizim Mevlamızdır, inananlar Allah'a güvensin.\"",
+  "tr": "De ki: “Bizim başımıza ancak, Allah’ın bizim için yazdığı şeyler gelir. O, bizim yardımcımızdır. Öyleyse mü’minler, yalnız Allah’a güvensinler.”",
   "en": "Say, \"Never will we be struck except by what Allah has decreed for us; He is our protector.\" And upon Allah let the believers rely.",
   "tr_not": "Teslimiyet: O bizim Mevlamızdır.",
   "en_not": "Trust: He is our Protector."
@@ -215,7 +189,7 @@
   "sure_en": "At-Tawba",
   "sure_ar": "سُورَةُ التَّوۡبَةِ",
   "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَكُونُوا۟ مَعَ ٱلصَّٰدِقِينَ",
-  "tr": "Ey inananlar! Allah'tan sakının ve doğrularla beraber olun.",
+  "tr": "Ey iman edenler! Allah’a karşı gelmekten sakının ve doğrularla beraber olun.",
   "en": "O you who have believed, fear Allah and be with those who are true.",
   "tr_not": "Doğruluk, dostluk; doğrularla beraber ol.",
   "en_not": "Be truthful and keep company with the truthful."
@@ -228,7 +202,7 @@
   "sure_en": "Yunus",
   "sure_ar": "سُورَةُ يُونُسَ",
   "ar": "يَٰٓأَيُّهَا ٱلنَّاسُ قَدْ جَآءَتْكُم مَّوْعِظَةٌۭ مِّن رَّبِّكُمْ وَشِفَآءٌۭ لِّمَا فِى ٱلصُّدُورِ وَهُدًۭى وَرَحْمَةٌۭ لِّلْمُؤْمِنِينَ",
-  "tr": "Ey insanlar! Rabbinizden size bir öğüt ve kalblerde olana şifa, inananlara doğruyu gösteren bir rehber ve rahmet gelmiştir.",
+  "tr": "Ey insanlar! İşte size Rabbinizden bir öğüt, kalplere bir şifâ ve inananlar için yol gösterici bir rehber ve rahmet (olan Kur’an) geldi.",
   "en": "O mankind, there has to come to you instruction from your Lord and healing for what is in the breasts and guidance and mercy for the believers.",
   "tr_not": "Kur'an, kalplerin şifasıdır.",
   "en_not": "The Qur'an is a healing for the hearts."
@@ -241,7 +215,7 @@
   "sure_en": "Yunus",
   "sure_ar": "سُورَةُ يُونُسَ",
   "ar": "قُلْ بِفَضْلِ ٱللَّهِ وَبِرَحْمَتِهِۦ فَبِذَٰلِكَ فَلْيَفْرَحُوا۟ هُوَ خَيْرٌۭ مِّمَّا يَجْمَعُونَ",
-  "tr": "De ki: \"Bunlar, Allah'ın bol nimeti ve rahmetiyledir.\" Buna sevinsinler. O, onların topladıklarından daha hayırlıdır.",
+  "tr": "De ki: “Ancak Allah’ın lütuf ve rahmetiyle, yalnız bunlarla sevinsinler. Bu, onların toplayıp durduklarından daha hayırlıdır.”",
   "en": "Say, \"In the bounty of Allah and in His mercy - in that let them rejoice; it is better than what they accumulate.\"",
   "tr_not": "",
   "en_not": ""
@@ -254,7 +228,7 @@
   "sure_en": "Hud",
   "sure_ar": "سُورَةُ هُودٍ",
   "ar": "وَٱسْتَغْفِرُوا۟ رَبَّكُمْ ثُمَّ تُوبُوٓا۟ إِلَيْهِ ۚ إِنَّ رَبِّى رَحِيمٌۭ وَدُودٌۭ",
-  "tr": "\"Rabbinizden mağfiret dileyin; O'na tevbe edin; doğrusu Rabbim merhamet eder ve çok sever.\"",
+  "tr": "“Rabbinizden bağışlanma dileyin, sonra O’na tövbe edin. Şüphesiz Rabbim çok merhametlidir, çok sevendir.”",
   "en": "And ask forgiveness of your Lord and then repent to Him. Indeed, my Lord is Merciful and Affectionate.\"",
   "tr_not": "Tövbe ve mağfiret, merhametli Rabbe sığınmaktır.",
   "en_not": "Repentance is taking refuge in the Most Merciful."
@@ -267,7 +241,7 @@
   "sure_en": "Ar-Ra'd",
   "sure_ar": "سُورَةُ الرَّعۡدِ",
   "ar": "ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ",
-  "tr": "Onlar inanmışlar, kalbleri Allah'ı anmakla huzura kavuşmuştur. Dikkat edin, kalbler ancak Allah'ı anmakla huzura kavuşur.",
+  "tr": "Onlar, inananlar ve kalpleri Allah’ı anmakla huzura kavuşanlardır. Biliniz ki, kalpler ancak Allah’ı anmakla huzur bulur.",
   "en": "Those who have believed and whose hearts are assured by the remembrance of Allah. Unquestionably, by the remembrance of Allah hearts are assured.\"",
   "tr_not": "Kalpler ancak Allah'ı anmakla huzur bulur.",
   "en_not": "Hearts find rest only in the remembrance of God."
@@ -280,7 +254,7 @@
   "sure_en": "Ibrahim",
   "sure_ar": "سُورَةُ إِبۡرَاهِيمَ",
   "ar": "وَإِذْ تَأَذَّنَ رَبُّكُمْ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ ۖ وَلَئِن كَفَرْتُمْ إِنَّ عَذَابِى لَشَدِيدٌۭ",
-  "tr": "Rabbiniz: \"Şükrederseniz and olsun ki, size karşılığını artıracağım; nankörlük ederseniz bilin ki azabım pek çetindir\" diye bildirmişti.",
+  "tr": "Hani Rabbiniz şöyle duyurmuştu: “Andolsun, eğer şükrederseniz elbette size nimetimi artırırım. Eğer nankörlük ederseniz, hiç şüphesiz azabım çok şiddetlidir.”",
   "en": "And [remember] when your Lord proclaimed, 'If you are grateful, I will surely increase you [in favor]; but if you deny, indeed, My punishment is severe.' \"",
   "tr_not": "Şükür, nimeti artırır.",
   "en_not": "Gratitude increases blessings."
@@ -293,7 +267,7 @@
   "sure_en": "Ibrahim",
   "sure_ar": "سُورَةُ إِبۡرَاهِيمَ",
   "ar": "رَبَّنَا ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ ٱلْحِسَابُ",
-  "tr": "\"Rabbimiz! Hesap görülecek günde, beni, anamı babamı ve inananları bağışla.\"",
+  "tr": "“Rabbimiz! Hesap görülecek günde, beni, ana-babamı ve inananları bağışla.”",
   "en": "Our Lord, forgive me and my parents and the believers the Day the account is established.\"",
   "tr_not": "Anne-baba ve müminler için dua et.",
   "en_not": "Pray for your parents and for the believers."
@@ -306,7 +280,7 @@
   "sure_en": "Al-Hijr",
   "sure_ar": "سُورَةُ الحِجۡرِ",
   "ar": "۞ نَبِّئْ عِبَادِىٓ أَنِّىٓ أَنَا ٱلْغَفُورُ ٱلرَّحِيمُ",
-  "tr": "Kullarıma Benim bağışlayan, merhamet eden olduğumu, azabımın can yakıcı bir azap olduğunu haber ver.",
+  "tr": "49,50. Ey Muhammed! Kullarıma, benim elbette çok bağışlayıcı, çok merhametli olduğumu, azabımın da elem dolu azap olduğunu haber ver.",
   "en": "[O Muhammad], inform My servants that it is I who am the Forgiving, the Merciful.",
   "tr_not": "",
   "en_not": ""
@@ -319,23 +293,10 @@
   "sure_en": "An-Nahl",
   "sure_ar": "سُورَةُ النَّحۡلِ",
   "ar": "وَإِن تَعُدُّوا۟ نِعْمَةَ ٱللَّهِ لَا تُحْصُوهَآ ۗ إِنَّ ٱللَّهَ لَغَفُورٌۭ رَّحِيمٌۭ",
-  "tr": "Allah'ın verdiği nimetleri sayacak olsanız bitiremezsiniz; doğrusu Allah bağışlar, merhamet eder.",
+  "tr": "Hâlbuki Allah’ın nimetini saymaya kalksanız onu sayamazsınız. Şüphesiz Allah, çok bağışlayandır, çok merhamet edendir.",
   "en": "And if you should count the favors of Allah, you could not enumerate them. Indeed, Allah is Forgiving and Merciful.",
   "tr_not": "Allah'ın nimetlerini saymakla bitiremeyiz.",
   "en_not": "We cannot count the blessings of God."
- },
- {
-  "ref": "18:10",
-  "sure_no": 18,
-  "ayet_no": 10,
-  "sure_tr": "Kehf",
-  "sure_en": "Al-Kahf",
-  "sure_ar": "سُورَةُ الكَهۡفِ",
-  "ar": "إِذْ أَوَى ٱلْفِتْيَةُ إِلَى ٱلْكَهْفِ فَقَالُوا۟ رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةًۭ وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًۭا",
-  "tr": "Birkaç genç mağaraya sığınmış: \"Rabbimiz! Katından bize rahmet ver ve işimizde doğruyu göster, bizi başarılı kıl\" demişlerdi.",
-  "en": "[Mention] when the youths retreated to the cave and said, \"Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance.\"",
-  "tr_not": "",
-  "en_not": ""
  },
  {
   "ref": "18:46",
@@ -345,7 +306,7 @@
   "sure_en": "Al-Kahf",
   "sure_ar": "سُورَةُ الكَهۡفِ",
   "ar": "ٱلْمَالُ وَٱلْبَنُونَ زِينَةُ ٱلْحَيَوٰةِ ٱلدُّنْيَا ۖ وَٱلْبَٰقِيَٰتُ ٱلصَّٰلِحَٰتُ خَيْرٌ عِندَ رَبِّكَ ثَوَابًۭا وَخَيْرٌ أَمَلًۭا",
-  "tr": "Mal ve oğullar, dünya hayatının süsüdür. Ama baki kalacak yararlı işler, sevab olarak da, emel olarak da, Rabbinin katında daha hayırlıdır.",
+  "tr": "Mallar ve evlatlar, dünya hayatının süsüdür. Baki kalacak salih ameller ise, Rabbinin katında, sevap olarak da ümit olarak da daha hayırlıdır.",
   "en": "Wealth and children are [but] adornment of the worldly life. But the enduring good deeds are better to your Lord for reward and better for [one's] hope.",
   "tr_not": "Kalıcı olan, salih ameldir.",
   "en_not": "What endures is righteous deeds."
@@ -358,7 +319,7 @@
   "sure_en": "Al-Anbiyaa",
   "sure_ar": "سُورَةُ الأَنبِيَاءِ",
   "ar": "۞ وَأَيُّوبَ إِذْ نَادَىٰ رَبَّهُۥٓ أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ",
-  "tr": "Eyyub da: \"Başıma bir bela geldi, (Sana sığındım), Sen merhametlilerin merhametlisisin\" diye Rabbine nida etmişti.",
+  "tr": "Eyyûb’u da hatırla. Hani o Rabbine, “Şüphesiz ki ben derde uğradım, sen ise merhametlilerin en merhametlisisin” diye niyaz etmişti.",
   "en": "And [mention] Job, when he called to his Lord, \"Indeed, adversity has touched me, and you are the Most Merciful of the merciful.\"",
   "tr_not": "Hz. Eyyûb gibi: Rabbim, Sana sığındım.",
   "en_not": "Like Job: My Lord, I take refuge in You."
@@ -371,7 +332,7 @@
   "sure_en": "Al-Anbiyaa",
   "sure_ar": "سُورَةُ الأَنبِيَاءِ",
   "ar": "وَزَكَرِيَّآ إِذْ نَادَىٰ رَبَّهُۥ رَبِّ لَا تَذَرْنِى فَرْدًۭا وَأَنتَ خَيْرُ ٱلْوَٰرِثِينَ",
-  "tr": "Zekeriya da: \"Rabbim! Beni tek Başıma bırakma, Sen varislerin en hayırlısısın\" diye nida etmişti.",
+  "tr": "Zekeriya’yı da hatırla. Hani o, Rabbine, “Rabbim! Beni tek başıma bırakma. Sen varislerin en hayırlısısın” diye dua etmişti.",
   "en": "And [mention] Zechariah, when he called to his Lord, \"My Lord, do not leave me alone [with no heir], while you are the best of inheritors.\"",
   "tr_not": "Hz. Zekeriyya gibi: Rabbim, beni yalnız bırakma.",
   "en_not": "Like Zechariah: My Lord, do not leave me alone."
@@ -384,7 +345,7 @@
   "sure_en": "Al-Muminoon",
   "sure_ar": "سُورَةُ المُؤۡمِنُونَ",
   "ar": "وَقُل رَّبِّ أَعُوذُ بِكَ مِنْ هَمَزَٰتِ ٱلشَّيَٰطِينِ",
-  "tr": "De ki: \"Rabbim! Şeytanların kışkırtmalarından Sana sığınırım.\"",
+  "tr": "De ki: “Ey Rabbim! Şeytanların vesveselerinden sana sığınırım.”",
   "en": "And say, \"My Lord, I seek refuge in You from the incitements of the devils,",
   "tr_not": "Şeytanın kışkırtmasından Allah'a sığın.",
   "en_not": "Seek refuge in God from Satan's whispers."
@@ -397,7 +358,7 @@
   "sure_en": "Al-Muminoon",
   "sure_ar": "سُورَةُ المُؤۡمِنُونَ",
   "ar": "وَأَعُوذُ بِكَ رَبِّ أَن يَحْضُرُونِ",
-  "tr": "\"Rabbim! Yanımda bulunmalarından da Sana sığınırım.\"",
+  "tr": "“Ey Rabbim! Onların benim yanımda bulunmalarından da sana sığınırım.”",
   "en": "And I seek refuge in You, my Lord, lest they be present with me.\"",
   "tr_not": "",
   "en_not": ""
@@ -410,7 +371,7 @@
   "sure_en": "Al-Muminoon",
   "sure_ar": "سُورَةُ المُؤۡمِنُونَ",
   "ar": "أَفَحَسِبْتُمْ أَنَّمَا خَلَقْنَٰكُمْ عَبَثًۭا وَأَنَّكُمْ إِلَيْنَا لَا تُرْجَعُونَ",
-  "tr": "Allah' \"Pek az kaldınız, keşke bilseydiniz! Sizi boşuna yarattığımızı ve Bize döndürülmeyeceğinizi mi sandınız?\" der.",
+  "tr": "“Sizi boşuna yarattığımızı ve bize tekrar döndürülmeyeceğinizi mi sandınız?”",
   "en": "Then did you think that We created you uselessly and that to Us you would not be returned?\"",
   "tr_not": "",
   "en_not": ""
@@ -423,10 +384,49 @@
   "sure_en": "Al-Furqaan",
   "sure_ar": "سُورَةُ الفُرۡقَانِ",
   "ar": "وَعِبَادُ ٱلرَّحْمَٰنِ ٱلَّذِينَ يَمْشُونَ عَلَى ٱلْأَرْضِ هَوْنًۭا وَإِذَا خَاطَبَهُمُ ٱلْجَٰهِلُونَ قَالُوا۟ سَلَٰمًۭا",
-  "tr": "Rahman'ın kulları yeryüzünde mütevazı yürürler. Bilgisizler kendilerine takıldıkları zaman onlara güzel ve yumuşak söz söylerler.",
+  "tr": "Rahmân’ın kulları, yeryüzünde vakar ve tevazu ile yürüyen kimselerdir. Cahiller onlara laf attıkları zaman, “selâm!” der (geçer)ler.",
   "en": "And the servants of the Most Merciful are those who walk upon the earth easily, and when the ignorant address them [harshly], they say [words of] peace,",
   "tr_not": "Rahman'ın kulları alçakgönüllü yürür.",
   "en_not": "The servants of the Merciful walk humbly."
+ },
+ {
+  "ref": "25:74",
+  "sure_no": 25,
+  "ayet_no": 74,
+  "sure_tr": "Furkân",
+  "sure_en": "Al-Furqaan",
+  "sure_ar": "سُورَةُ الفُرۡقَانِ",
+  "ar": "وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّٰتِنَا قُرَّةَ أَعْيُنٍۢ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+  "tr": "Onlar, “Ey Rabbimiz! Eşlerimizi ve çocuklarımızı bize göz aydınlığı kıl ve bizi Allah’a karşı gelmekten sakınanlara önder eyle” diyenlerdir.",
+  "en": "And those who say, \"Our Lord, grant us from among our wives and offspring comfort to our eyes and make us an example for the righteous.\"",
+  "tr_not": "",
+  "en_not": ""
+ },
+ {
+  "ref": "26:83",
+  "sure_no": 26,
+  "ayet_no": 83,
+  "sure_tr": "Şuarâ",
+  "sure_en": "Ash-Shu'araa",
+  "sure_ar": "سُورَةُ الشُّعَرَاءِ",
+  "ar": "رَبِّ هَبْ لِى حُكْمًۭا وَأَلْحِقْنِى بِٱلصَّٰلِحِينَ",
+  "tr": "“Ey Rabbim! Bana bir hikmet bahşet ve beni salih kimseler arasına kat.”",
+  "en": "[And he said], \"My Lord, grant me authority and join me with the righteous.",
+  "tr_not": "",
+  "en_not": ""
+ },
+ {
+  "ref": "26:84",
+  "sure_no": 26,
+  "ayet_no": 84,
+  "sure_tr": "Şuarâ",
+  "sure_en": "Ash-Shu'araa",
+  "sure_ar": "سُورَةُ الشُّعَرَاءِ",
+  "ar": "وَٱجْعَل لِّى لِسَانَ صِدْقٍۢ فِى ٱلْءَاخِرِينَ",
+  "tr": "“Sonra gelecekler arasında beni doğrulukla anılanlardan kıl.”",
+  "en": "And grant me a reputation of honor among later generations.",
+  "tr_not": "",
+  "en_not": ""
  },
  {
   "ref": "28:24",
@@ -436,7 +436,7 @@
   "sure_en": "Al-Qasas",
   "sure_ar": "سُورَةُ القَصَصِ",
   "ar": "فَسَقَىٰ لَهُمَا ثُمَّ تَوَلَّىٰٓ إِلَى ٱلظِّلِّ فَقَالَ رَبِّ إِنِّى لِمَآ أَنزَلْتَ إِلَىَّ مِنْ خَيْرٍۢ فَقِيرٌۭ",
-  "tr": "Musa onların davarlarını suladı. Sonra gölgeye çekildi: \"Rabbim! Doğrusu bana indireceğin hayra muhtacım\" dedi.",
+  "tr": "Bunun üzerine Mûsâ onların koyunlarını suladı. Sonra gölgeye çekilip, “Rabbim! Bana göndereceğin her hayra muhtacım” dedi.",
   "en": "So he watered [their flocks] for them; then he went back to the shade and said, \"My Lord, indeed I am, for whatever good You would send down to me, in need.\"",
   "tr_not": "",
   "en_not": ""
@@ -449,7 +449,7 @@
   "sure_en": "Al-Ankaboot",
   "sure_ar": "سُورَةُ العَنكَبُوتِ",
   "ar": "وَٱلَّذِينَ جَٰهَدُوا۟ فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا ۚ وَإِنَّ ٱللَّهَ لَمَعَ ٱلْمُحْسِنِينَ",
-  "tr": "Ama Bizim uğrumuzda cihat edenleri elbette yollarımıza eriştireceğiz. Allah şüphesiz, iyi davrananlarla beraberdir.",
+  "tr": "Bizim uğrumuzda cihad edenler var ya, biz onları mutlaka yollarımıza ileteceğiz. Şüphesiz Allah, mutlaka iyilik yapanlarla beraberdir.",
   "en": "And those who strive for Us - We will surely guide them to Our ways. And indeed, Allah is with the doers of good.",
   "tr_not": "Allah yolunda çaba gösteren, yolu bulur.",
   "en_not": "Those who strive for God's sake are guided."
@@ -462,7 +462,7 @@
   "sure_en": "Al-Ahzaab",
   "sure_ar": "سُورَةُ الأَحۡزَابِ",
   "ar": "وَتَوَكَّلْ عَلَى ٱللَّهِ ۚ وَكَفَىٰ بِٱللَّهِ وَكِيلًۭا",
-  "tr": "Allah'a güven, Allah, vekil olarak yeter.",
+  "tr": "Allah’a tevekkül et, vekil olarak Allah yeter.",
   "en": "And rely upon Allah; and sufficient is Allah as Disposer of affairs.",
   "tr_not": "Allah'a güven; O vekil olarak yeter.",
   "en_not": "Trust in God; He is sufficient as a Guardian."
@@ -475,7 +475,7 @@
   "sure_en": "Al-Ahzaab",
   "sure_ar": "سُورَةُ الأَحۡزَابِ",
   "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱذْكُرُوا۟ ٱللَّهَ ذِكْرًۭا كَثِيرًۭا",
-  "tr": "Ey inananlar! Allah'ı çok anın.",
+  "tr": "Ey iman edenler! Allah’ı çokça zikredin.",
   "en": "O you who have believed, remember Allah with much remembrance",
   "tr_not": "Çok zikir, kalbin nurudur.",
   "en_not": "Abundant remembrance is the light of the heart."
@@ -488,7 +488,7 @@
   "sure_en": "Al-Ahzaab",
   "sure_ar": "سُورَةُ الأَحۡزَابِ",
   "ar": "وَسَبِّحُوهُ بُكْرَةًۭ وَأَصِيلًا",
-  "tr": "O'nu sabah akşam tesbih edin.",
+  "tr": "O’nu sabah akşam tespih edin.",
   "en": "And exalt Him morning and afternoon.",
   "tr_not": "",
   "en_not": ""
@@ -501,7 +501,7 @@
   "sure_en": "Faatir",
   "sure_ar": "سُورَةُ فَاطِرٍ",
   "ar": "يَٰٓأَيُّهَا ٱلنَّاسُ إِنَّ وَعْدَ ٱللَّهِ حَقٌّۭ ۖ فَلَا تَغُرَّنَّكُمُ ٱلْحَيَوٰةُ ٱلدُّنْيَا ۖ وَلَا يَغُرَّنَّكُم بِٱللَّهِ ٱلْغَرُورُ",
-  "tr": "Ey insanlar! Allah'ın verdiği söz şüphesiz gerçektir; dünya hayatı sizi aldatmasın. Allah'ın affına güvendirerek şeytan sizi ayartmasın.",
+  "tr": "Ey insanlar! Şüphesiz Allah’ın vaadi gerçektir. Sakın dünya hayatı sizi aldatmasın. Sakın çok aldatıcı (şeytan), Allah hakkında sizi aldatmasın.",
   "en": "O mankind, indeed the promise of Allah is truth, so let not the worldly life delude you and be not deceived about Allah by the Deceiver.",
   "tr_not": "",
   "en_not": ""
@@ -514,7 +514,7 @@
   "sure_en": "Faatir",
   "sure_ar": "سُورَةُ فَاطِرٍ",
   "ar": "۞ يَٰٓأَيُّهَا ٱلنَّاسُ أَنتُمُ ٱلْفُقَرَآءُ إِلَى ٱللَّهِ ۖ وَٱللَّهُ هُوَ ٱلْغَنِىُّ ٱلْحَمِيدُ",
-  "tr": "Ey insanlar! Siz Allah'a muhtaçsınız, Allah ise müstağnidir, övülmeğe layık olandır.",
+  "tr": "Ey insanlar! Siz Allah’a muhtaçsınız. Allah ise her bakımdan sınırsız zengin olandır, övülmeye hakkıyla lâyık olandır.",
   "en": "O mankind, you are those in need of Allah, while Allah is the Free of need, the Praiseworthy.",
   "tr_not": "Biz muhtacız, O müstağnidir.",
   "en_not": "We are in need; He is free of all need."
@@ -527,10 +527,23 @@
   "sure_en": "Yaseen",
   "sure_ar": "سُورَةُ يسٓ",
   "ar": "إِنَّمَآ أَمْرُهُۥٓ إِذَآ أَرَادَ شَيْـًٔا أَن يَقُولَ لَهُۥ كُن فَيَكُونُ",
-  "tr": "Bir şeyi dilediği zaman, O'nun buyruğu sadece, o şeye \"Ol\" demektir, hemen olur.",
+  "tr": "Bir şeyi dilediği zaman, O’nun emri o şeye ancak “Ol!” demektir. O da hemen oluverir.",
   "en": "His command is only when He intends a thing that He says to it, \"Be,\" and it is.",
   "tr_not": "Allah bir işi dileyince 'ol' der, olur.",
   "en_not": "When God wills a thing, He says 'Be' and it is."
+ },
+ {
+  "ref": "40:60",
+  "sure_no": 40,
+  "ayet_no": 60,
+  "sure_tr": "Mü'min",
+  "sure_en": "Ghafir",
+  "sure_ar": "سُورَةُ غَافِرٍ",
+  "ar": "وَقَالَ رَبُّكُمُ ٱدْعُونِىٓ أَسْتَجِبْ لَكُمْ ۚ إِنَّ ٱلَّذِينَ يَسْتَكْبِرُونَ عَنْ عِبَادَتِى سَيَدْخُلُونَ جَهَنَّمَ دَاخِرِينَ",
+  "tr": "Rabbiniz şöyle dedi: “Bana dua edin, duânıza cevap vereyim. Bana kulluk etmeyi kibirlerine yediremeyenler aşağılanmış bir hâlde cehenneme gireceklerdir.”",
+  "en": "And your Lord says, \"Call upon Me; I will respond to you.\" Indeed, those who disdain My worship will enter Hell [rendered] contemptible.",
+  "tr_not": "",
+  "en_not": ""
  },
  {
   "ref": "40:65",
@@ -540,7 +553,7 @@
   "sure_en": "Ghafir",
   "sure_ar": "سُورَةُ غَافِرٍ",
   "ar": "هُوَ ٱلْحَىُّ لَآ إِلَٰهَ إِلَّا هُوَ فَٱدْعُوهُ مُخْلِصِينَ لَهُ ٱلدِّينَ ۗ ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
-  "tr": "O diridir, O'ndan başka tanrı yoktur. Dini yalnız O'na has kılarak O'na yalvarın. Övgü, Alemlerin Rabbi Allah içindir.",
+  "tr": "O, diridir. O’ndan başka hiçbir ilâh yoktur. O hâlde sadece Allah’a itaat ederek (samimi olarak) O’na ibadet edin. Hamd, âlemlerin Rabbine mahsustur.",
   "en": "He is the Ever-Living; there is no deity except Him, so call upon Him, [being] sincere to Him in religion. [All] praise is [due] to Allah, Lord of the worlds.",
   "tr_not": "",
   "en_not": ""
@@ -553,7 +566,7 @@
   "sure_en": "Ash-Shura",
   "sure_ar": "سُورَةُ الشُّورَىٰ",
   "ar": "ٱللَّهُ لَطِيفٌۢ بِعِبَادِهِۦ يَرْزُقُ مَن يَشَآءُ ۖ وَهُوَ ٱلْقَوِىُّ ٱلْعَزِيزُ",
-  "tr": "Allah, kullarına lütufta bulunandır. Dilediğini rızıklandırır. Kuvvetli olan da güçlü olan da O'dur.",
+  "tr": "Allah, kullarına çok lütufkârdır, dilediğini rızıklandırır. O, kuvvetlidir, mutlak güç sahibidir.",
   "en": "Allah is Subtle with His servants; He gives provisions to whom He wills. And He is the Powerful, the Exalted in Might.",
   "tr_not": "Rabbin kullarına lütufta bulunandır.",
   "en_not": "Your Lord is kind to His servants."
@@ -566,7 +579,7 @@
   "sure_en": "Muhammad",
   "sure_ar": "سُورَةُ مُحَمَّدٍ",
   "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِن تَنصُرُوا۟ ٱللَّهَ يَنصُرْكُمْ وَيُثَبِّتْ أَقْدَامَكُمْ",
-  "tr": "Ey inananlar! Siz Allah'ın dinine yardım ederseniz, O da size yardım eder, ayaklarınızı savaşta sabit kılar.",
+  "tr": "Ey iman edenler! Eğer siz Allah’a yardım ederseniz (emrini tutar, dinini uygularsanız), O da size yardım eder ve ayaklarınızı sağlam bastırır.",
   "en": "O you who have believed, if you support Allah, He will support you and plant firmly your feet.",
   "tr_not": "Allah'ın dinine yardım et, O da sana yardım etsin.",
   "en_not": "Help God's cause; He will help you."
@@ -579,7 +592,7 @@
   "sure_en": "Muhammad",
   "sure_ar": "سُورَةُ مُحَمَّدٍ",
   "ar": "وَٱلَّذِينَ ٱهْتَدَوْا۟ زَادَهُمْ هُدًۭى وَءَاتَىٰهُمْ تَقْوَىٰهُمْ",
-  "tr": "Doğru yolu bulanların ise Allah doğruluklarını artırır, onların karşı gelmekten sakınmalarını sağlar.",
+  "tr": "Hidayete erenlere gelince, Allah onların hidayetini artırır. Onların Allah’a karşı gelmekten sakınmalarını sağlar.",
   "en": "And those who are guided - He increases them in guidance and gives them their righteousness.",
   "tr_not": "",
   "en_not": ""
@@ -592,7 +605,7 @@
   "sure_en": "Al-Hujuraat",
   "sure_ar": "سُورَةُ الحُجُرَاتِ",
   "ar": "إِنَّمَا ٱلْمُؤْمِنُونَ إِخْوَةٌۭ فَأَصْلِحُوا۟ بَيْنَ أَخَوَيْكُمْ ۚ وَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تُرْحَمُونَ",
-  "tr": "Şüphesiz müminler birbiri ile kardeştirler; öyle ise dargın olan kardeşlerinizin arasını düzeltin; Allah'tan sakının ki size acısın.",
+  "tr": "Mü’minler ancak kardeştirler. Öyleyse kardeşlerinizin arasını düzeltin. Allah’a karşı gelmekten sakının ki size merhamet edilsin.",
   "en": "The believers are but brothers, so make settlement between your brothers. And fear Allah that you may receive mercy.",
   "tr_not": "Müminler kardeştir; aranızı düzeltin.",
   "en_not": "Believers are brothers; reconcile between them."
@@ -605,7 +618,7 @@
   "sure_en": "Adh-Dhaariyat",
   "sure_ar": "سُورَةُ الذَّارِيَاتِ",
   "ar": "وَمَا خَلَقْتُ ٱلْجِنَّ وَٱلْإِنسَ إِلَّا لِيَعْبُدُونِ",
-  "tr": "Cinleri ve insanları ancak Bana kulluk etmeleri için yaratmışımdır.",
+  "tr": "Ben cinleri ve insanları, ancak bana kulluk etsinler diye yarattım.",
   "en": "And I did not create the jinn and mankind except to worship Me.",
   "tr_not": "Yaratılışın gayesi kulluktur.",
   "en_not": "The purpose of creation is worship."
@@ -618,7 +631,7 @@
   "sure_en": "As-Saff",
   "sure_ar": "سُورَةُ الصَّفِّ",
   "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ هَلْ أَدُلُّكُمْ عَلَىٰ تِجَٰرَةٍۢ تُنجِيكُم مِّنْ عَذَابٍ أَلِيمٍۢ",
-  "tr": "Ey inananlar! Sizi can yakıcı bir azabdan kurtaracak, kazançlı bir yolu size göstereyim mi?",
+  "tr": "Ey iman edenler! Sizi elem dolu bir azaptan kurtaracak bir ticaret göstereyim mi size?",
   "en": "O you who have believed, shall I guide you to a transaction that will save you from a painful punishment?",
   "tr_not": "Kurtuluşun yolu, iman ve gayrettir.",
   "en_not": "The path to salvation is faith and striving."
@@ -631,7 +644,7 @@
   "sure_en": "At-Taghaabun",
   "sure_ar": "سُورَةُ التَّغَابُنِ",
   "ar": "مَآ أَصَابَ مِن مُّصِيبَةٍ إِلَّا بِإِذْنِ ٱللَّهِ ۗ وَمَن يُؤْمِنۢ بِٱللَّهِ يَهْدِ قَلْبَهُۥ ۚ وَٱللَّهُ بِكُلِّ شَىْءٍ عَلِيمٌۭ",
-  "tr": "Başa gelen hiçbir musibet Allah'ın izni olmaksızın olamaz; Allah'a kim inanırsa onun gönlünü doğruya yöneltir. Allah herşeyi bilendir.",
+  "tr": "Allah’ın izni olmaksızın hiçbir musibet başa gelmez. Kim Allah’a inanırsa, Allah onun kalbini doğruya iletir. Allah, her şeyi hakkıyla bilendir.",
   "en": "No disaster strikes except by permission of Allah. And whoever believes in Allah - He will guide his heart. And Allah is Knowing of all things.",
   "tr_not": "Musibetler Allah'ın izniyledir; iman kalbe huzur verir.",
   "en_not": "Trials come by God's leave; faith brings peace."
@@ -644,7 +657,7 @@
   "sure_en": "Al-Mulk",
   "sure_ar": "سُورَةُ المُلۡكِ",
   "ar": "ٱلَّذِى خَلَقَ ٱلْمَوْتَ وَٱلْحَيَوٰةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًۭا ۚ وَهُوَ ٱلْعَزِيزُ ٱلْغَفُورُ",
-  "tr": "Hanginizin daha iyi iş işlediğini belirtmek için, ölümü ve dirimi (hayatı) yaratan O'dur. O, güçlüdür, bağışlayandır.",
+  "tr": "O, hanginizin daha güzel amel yapacağını sınamak için ölümü ve hayatı yaratandır. O, mutlak güç sahibidir, çok bağışlayandır.",
   "en": "[He] who created death and life to test you [as to] which of you is best in deed - and He is the Exalted in Might, the Forgiving -",
   "tr_not": "Hayat, kimin daha güzel amel işleyeceğinin imtihanıdır.",
   "en_not": "Life is a test of who does the best deeds."
@@ -657,7 +670,7 @@
   "sure_en": "Al-Muzzammil",
   "sure_ar": "سُورَةُ المُزَّمِّلِ",
   "ar": "وَٱذْكُرِ ٱسْمَ رَبِّكَ وَتَبَتَّلْ إِلَيْهِ تَبْتِيلًۭا",
-  "tr": "Rabbinin adını an; herşeyi bırakıp yalnız O'na yönel,",
+  "tr": "Rabbinin adını an ve bütün benliğinle O’na yönel.",
   "en": "And remember the name of your Lord and devote yourself to Him with [complete] devotion.",
   "tr_not": "Rabbinin adını an, yalnız O'na yönel.",
   "en_not": "Remember the name of your Lord and turn to Him."
@@ -670,7 +683,7 @@
   "sure_en": "Al-A'laa",
   "sure_ar": "سُورَةُ الأَعۡلَىٰ",
   "ar": "قَدْ أَفْلَحَ مَن تَزَكَّىٰ",
-  "tr": "Arınmış olan, Rabbinin adını anıp namaz kılan, saadete erişecektir.",
+  "tr": "14,15. Arınan ve Rabbinin adını anıp, namaz kılan kimse mutlaka kurtuluşa erer.",
   "en": "He has certainly succeeded who purifies himself",
   "tr_not": "Arınan ve Rabbini anan kurtuluşa erer.",
   "en_not": "The purified who remember their Lord succeed."
@@ -683,7 +696,7 @@
   "sure_en": "Al-Fajr",
   "sure_ar": "سُورَةُ الفَجۡرِ",
   "ar": "يَٰٓأَيَّتُهَا ٱلنَّفْسُ ٱلْمُطْمَئِنَّةُ",
-  "tr": "Ey huzur içinde olan can!",
+  "tr": "(Allah, şöyle der:) “Ey huzur içinde olan nefis!”",
   "en": "[To the righteous it will be said], \"O reassured soul,",
   "tr_not": "",
   "en_not": ""
@@ -696,7 +709,7 @@
   "sure_en": "Al-Fajr",
   "sure_ar": "سُورَةُ الفَجۡرِ",
   "ar": "ٱرْجِعِىٓ إِلَىٰ رَبِّكِ رَاضِيَةًۭ مَّرْضِيَّةًۭ",
-  "tr": "O, senden, sen de O'ndan hoşnut olarak Rabbine dön!",
+  "tr": "“Sen O’ndan razı, O da senden razı olarak Rabbine dön!”",
   "en": "Return to your Lord, well-pleased and pleasing [to Him],",
   "tr_not": "",
   "en_not": ""
@@ -709,7 +722,7 @@
   "sure_en": "Ad-Dhuhaa",
   "sure_ar": "سُورَةُ الضُّحَىٰ",
   "ar": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ",
-  "tr": "Rabbin şüphesiz sana verecek ve sen de hoşnut olacaksın.",
+  "tr": "Şüphesiz, Rabbin sana verecek ve sen de hoşnut olacaksın.",
   "en": "And your Lord is going to give you, and you will be satisfied.",
   "tr_not": "Rabbin sana verecek, sen de hoşnut olacaksın.",
   "en_not": "Your Lord will give you, and you will be pleased."
@@ -722,7 +735,7 @@
   "sure_en": "Ad-Dhuhaa",
   "sure_ar": "سُورَةُ الضُّحَىٰ",
   "ar": "فَأَمَّا ٱلْيَتِيمَ فَلَا تَقْهَرْ",
-  "tr": "Öyleyse sakın öksüze kötü muamele etme;",
+  "tr": "Öyleyse sakın yetimi ezme!",
   "en": "So as for the orphan, do not oppress [him].",
   "tr_not": "",
   "en_not": ""
@@ -735,7 +748,7 @@
   "sure_en": "Ad-Dhuhaa",
   "sure_ar": "سُورَةُ الضُّحَىٰ",
   "ar": "وَأَمَّا ٱلسَّآئِلَ فَلَا تَنْهَرْ",
-  "tr": "Ve sakın bir şey isteyeni azarlama;",
+  "tr": "Sakın isteyeni azarlama!",
   "en": "And as for the petitioner, do not repel [him].",
   "tr_not": "",
   "en_not": ""
@@ -748,7 +761,7 @@
   "sure_en": "Ash-Sharh",
   "sure_ar": "سُورَةُ الشَّرۡحِ",
   "ar": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
-  "tr": "Elbette güçlükle beraber şüphesiz bir kolaylık vardır.",
+  "tr": "Şüphesiz güçlükle beraber bir kolaylık vardır.",
   "en": "For indeed, with hardship [will be] ease.",
   "tr_not": "Zorlukla beraber kolaylık vardır.",
   "en_not": "Indeed, with hardship comes ease."
@@ -774,7 +787,7 @@
   "sure_en": "At-Tin",
   "sure_ar": "سُورَةُ التِّينِ",
   "ar": "لَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍۢ",
-  "tr": "Biz insanı en güzel şekilde yarattık,",
+  "tr": "Biz, gerçekten insanı en güzel bir biçimde yarattık.",
   "en": "We have certainly created man in the best of stature;",
   "tr_not": "",
   "en_not": ""
@@ -787,7 +800,7 @@
   "sure_en": "Al-Qadr",
   "sure_ar": "سُورَةُ القَدۡرِ",
   "ar": "بِّسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ إِنَّآ أَنزَلْنَٰهُ فِى لَيْلَةِ ٱلْقَدْرِ",
-  "tr": "Doğrusu, Biz, Kuran'ı kadir gecesinde indirmişizdir.",
+  "tr": "Şüphesiz, biz onu (Kur’an’ı) Kadir gecesinde indirdik.",
   "en": "Indeed, We sent the Qur'an down during the Night of Decree.",
   "tr_not": "",
   "en_not": ""
@@ -800,7 +813,7 @@
   "sure_en": "Al-Qadr",
   "sure_ar": "سُورَةُ القَدۡرِ",
   "ar": "وَمَآ أَدْرَىٰكَ مَا لَيْلَةُ ٱلْقَدْرِ",
-  "tr": "Kadir gecesinin ne olduğunu sen bilir misin?",
+  "tr": "Kadir gecesinin ne olduğunu sen ne bileceksin!",
   "en": "And what can make you know what is the Night of Decree?",
   "tr_not": "",
   "en_not": ""
@@ -813,7 +826,7 @@
   "sure_en": "Al-Qadr",
   "sure_ar": "سُورَةُ القَدۡرِ",
   "ar": "لَيْلَةُ ٱلْقَدْرِ خَيْرٌۭ مِّنْ أَلْفِ شَهْرٍۢ",
-  "tr": "Kadir gecesi bin aydan hayırlıdır.",
+  "tr": "Kadir gecesi bin aydan daha hayırlıdır.",
   "en": "The Night of Decree is better than a thousand months.",
   "tr_not": "Kadir Gecesi bin aydan hayırlıdır.",
   "en_not": "The Night of Decree is better than a thousand months."
@@ -826,7 +839,7 @@
   "sure_en": "Az-Zalzala",
   "sure_ar": "سُورَةُ الزَّلۡزَلَةِ",
   "ar": "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًۭا يَرَهُۥ",
-  "tr": "Kim zerre kadar iyilik yapmışsa onu görür.",
+  "tr": "Artık kim zerre ağırlığınca bir hayır işlerse, onun mükâfatını görecektir.",
   "en": "So whoever does an atom's weight of good will see it,",
   "tr_not": "Zerre kadar iyilik bile karşılıksız kalmaz.",
   "en_not": "Even an atom's weight of good will be seen."
@@ -839,7 +852,7 @@
   "sure_en": "Az-Zalzala",
   "sure_ar": "سُورَةُ الزَّلۡزَلَةِ",
   "ar": "وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍۢ شَرًّۭا يَرَهُۥ",
-  "tr": "Kim de zerre kadar kötülük yapmışsa onu görür.",
+  "tr": "Kim de zerre ağırlığınca bir kötülük işlerse, onun cezasını görecektir.",
   "en": "And whoever does an atom's weight of evil will see it.",
   "tr_not": "",
   "en_not": ""
@@ -852,7 +865,7 @@
   "sure_en": "Al-Asr",
   "sure_ar": "سُورَةُ العَصۡرِ",
   "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَٱلْعَصْرِ",
-  "tr": "İkindi vaktine (Asra; çağa) and olsun ki,",
+  "tr": "1,2. Andolsun zamana ki, insan gerçekten ziyan içindedir.",
   "en": "By time,",
   "tr_not": "",
   "en_not": ""
@@ -865,7 +878,7 @@
   "sure_en": "Al-Asr",
   "sure_ar": "سُورَةُ العَصۡرِ",
   "ar": "إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ",
-  "tr": "İnsan hiç şüphesiz hüsran içindedir.",
+  "tr": "1,2. Andolsun zamana ki, insan gerçekten ziyan içindedir.",
   "en": "Indeed, mankind is in loss,",
   "tr_not": "",
   "en_not": ""
@@ -878,7 +891,7 @@
   "sure_en": "Al-Asr",
   "sure_ar": "سُورَةُ العَصۡرِ",
   "ar": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ",
-  "tr": "Ancak inanıp yararlı iş işleyenler, birbirlerine gerçeği tavsiye edenler ve sabırlı olmayı tavsiye edenler bunun dışındadır.",
+  "tr": "Ancak, iman edip de sâlih ameller işleyenler, birbirlerine hakkı tavsiye edenler, birbirlerine sabrı tavsiye edenler başka (Onlar ziyanda değillerdir).",
   "en": "Except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience.",
   "tr_not": "Kurtuluş: iman, salih amel, hak ve sabır.",
   "en_not": "Salvation: faith, good deeds, truth and patience."
@@ -891,7 +904,7 @@
   "sure_en": "Al-Maa'un",
   "sure_ar": "سُورَةُ المَاعُونِ",
   "ar": "فَوَيْلٌۭ لِّلْمُصَلِّينَ",
-  "tr": "Vay o namaz kılanların haline ki:",
+  "tr": "Yazıklar olsun o namaz kılanlara ki,",
   "en": "So woe to those who pray",
   "tr_not": "Namazı gösterişe dönüştürmekten sakın.",
   "en_not": "Beware of turning prayer into show."
@@ -904,7 +917,7 @@
   "sure_en": "Al-Maa'un",
   "sure_ar": "سُورَةُ المَاعُونِ",
   "ar": "ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ",
-  "tr": "Onlar kıldıkları namazdan gafildirler.",
+  "tr": "Onlar namazlarını ciddiye almazlar.",
   "en": "[But] who are heedless of their prayer -",
   "tr_not": "",
   "en_not": ""
@@ -917,7 +930,7 @@
   "sure_en": "Al-Maa'un",
   "sure_ar": "سُورَةُ المَاعُونِ",
   "ar": "ٱلَّذِينَ هُمْ يُرَآءُونَ",
-  "tr": "Onlar gösteriş yaparlar.",
+  "tr": "Onlar (namazlarıyla) gösteriş yaparlar.",
   "en": "Those who make show [of their deeds]",
   "tr_not": "",
   "en_not": ""
@@ -930,7 +943,7 @@
   "sure_en": "Al-Kawthar",
   "sure_ar": "سُورَةُ الكَوۡثَرِ",
   "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ",
-  "tr": "Doğrusu sana pek çok nimet vermişizdir.",
+  "tr": "Şüphesiz biz sana Kevser’i verdik.",
   "en": "Indeed, We have granted you, [O Muhammad], al-Kawthar.",
   "tr_not": "Kevser, Rabbinden gelen sonsuz hayırdır.",
   "en_not": "Al-Kawthar is abundant good from your Lord."
@@ -943,7 +956,7 @@
   "sure_en": "Al-Kawthar",
   "sure_ar": "سُورَةُ الكَوۡثَرِ",
   "ar": "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ",
-  "tr": "Öyleyse Rabbin için namaz kıl, kurban kes.",
+  "tr": "O hâlde, Rabbin için namaz kıl, kurban kes.",
   "en": "So pray to your Lord and sacrifice [to Him alone].",
   "tr_not": "",
   "en_not": ""
@@ -956,7 +969,7 @@
   "sure_en": "Al-Kawthar",
   "sure_ar": "سُورَةُ الكَوۡثَرِ",
   "ar": "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ",
-  "tr": "Doğrusu adı sanı ortadan kalkacak olan, sana kin tutan kimsedir.",
+  "tr": "Doğrusu sana buğzeden, soyu kesik olanın ta kendisidir.",
   "en": "Indeed, your enemy is the one cut off.",
   "tr_not": "",
   "en_not": ""
@@ -969,7 +982,7 @@
   "sure_en": "Al-Kaafiroon",
   "sure_ar": "سُورَةُ الكَافِرُونَ",
   "ar": "لَكُمْ دِينُكُمْ وَلِىَ دِينِ",
-  "tr": "\"Sizin dininiz size, benim dinim banadır.\"",
+  "tr": "“Sizin dininiz size, benim dinim de banadır.”",
   "en": "For you is your religion, and for me is my religion.\"",
   "tr_not": "Herkesin inancı kendisine; zorlama yoktur.",
   "en_not": "To you your way, to me mine; no compulsion."
@@ -982,7 +995,7 @@
   "sure_en": "Al-Ikhlaas",
   "sure_ar": "سُورَةُ الإِخۡلَاصِ",
   "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ هُوَ ٱللَّهُ أَحَدٌ",
-  "tr": "De ki: O Allah bir tektir.",
+  "tr": "De ki: “O, Allah’tır, bir tektir.”",
   "en": "Say, \"He is Allah, [who is] One,",
   "tr_not": "O, bir olan Allah'tır.",
   "en_not": "He is Allah, the One."
@@ -995,7 +1008,7 @@
   "sure_en": "Al-Ikhlaas",
   "sure_ar": "سُورَةُ الإِخۡلَاصِ",
   "ar": "ٱللَّهُ ٱلصَّمَدُ",
-  "tr": "Allah her şeyden müstağni ve her şey O'na muhtaçtır.",
+  "tr": "“Allah Samed’dir. (Her şey O’na muhtaçtır; O, hiçbir şeye muhtaç değildir.)”",
   "en": "Allah, the Eternal Refuge.",
   "tr_not": "",
   "en_not": ""
@@ -1008,7 +1021,7 @@
   "sure_en": "Al-Ikhlaas",
   "sure_ar": "سُورَةُ الإِخۡلَاصِ",
   "ar": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
-  "tr": "O doğurmamış ve doğmamıştır.",
+  "tr": "O’ndan çocuk olmamıştır (Kimsenin babası değildir). Kendisi de doğmamıştır (kimsenin çocuğu değildir).”",
   "en": "He neither begets nor is born,",
   "tr_not": "",
   "en_not": ""
@@ -1021,7 +1034,7 @@
   "sure_en": "Al-Ikhlaas",
   "sure_ar": "سُورَةُ الإِخۡلَاصِ",
   "ar": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
-  "tr": "Hiçbir şey O'na denk değildir.",
+  "tr": "“Hiçbir şey O’na denk ve benzer değildir.”",
   "en": "Nor is there to Him any equivalent.\"",
   "tr_not": "Hiçbir şey O'na denk değildir.",
   "en_not": "Nothing is comparable to Him."

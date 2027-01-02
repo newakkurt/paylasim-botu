@@ -24,7 +24,7 @@ Thread sırası: önce Türkçe tweet, yanıt olarak İngilizce, en sonda Arapç
 ### Dosyalar
 - `islami_x.py` — yayıncı: günün gönderilerini oluşturur, Buffer'a `customScheduled` ile planlar, durumu `islami_x_state.json` dosyasında tutar.
 - `islami_icerik/` — yayına hazır içerik veri seti (`ayetler.json`, `hadisler.json`, `dualar.json`, `sureler.json`, `siyer.json`, `dini_bilgiler.json`).
-- `islami_icerik_uret.py` — veri setini kaynaklardan yeniden üretir (alquran.cloud, hadeethenc.com; siyer ve dinî bilgiler dosyada elle yazılıdır).
+- `islami_icerik_uret.py` — veri setini kaynaklardan yeniden üretir (alquran.cloud, kuranmeali.com, hadeethenc.com; siyer ve dinî bilgiler dosyada elle yazılıdır).
 - `.github/workflows/islami-x.yml` — günde bir kez (15:00 UTC / 18:00 TR) çalışır; testleri koşar ve sıradaki günü Buffer'a planlar.
 - `tests/test_islami_x.py` — 120 günün tüm tweetlerini 280 karakter sınırına, döngü kapsamına ve zamanlama mantığına karşı doğrular.
 
@@ -41,7 +41,7 @@ python -m unittest discover -s tests -v   # testler
 Gerekli GitHub Secrets: `BUFFER_API_KEY` (zorunlu), `BUFFER_CHANNEL_ID` (Buffer hesabında birden fazla X kanalı varsa).
 Manuel workflow çalıştırması varsayılan olarak kuru çalışmadır; gerçek planlama için `canli=true` seçilir.
 
-> İçerik notu: Ayet mealleri Diyanet İşleri Başkanlığı mealidir (api.alquran.cloud `tr.diyanet`), İngilizce meal Saheeh International'dır (`en.sahih`). Hadis ve dualar Hadeeth Encyclopedia'dan (hadeethenc.com) kaynak ve derece bilgisiyle alınmıştır. Siyer ve dinî bilgi metinleri Diyanet İslam İlmihali ve standart siyer kaynaklarına dayanılarak hazırlanmıştır; yayına almadan önce bir ilahiyat ehline kontrol ettirmeniz tavsiye edilir.
+> İçerik notu: Ayetlerin Türkçe meali Diyanet İşleri Başkanlığı'nın güncel mealidir (Diyanet İşleri Meali - Yeni; kuranmeali.com üzerinden alınır, erişilemezse api.alquran.cloud `tr.diyanet` yedeği kullanılır). Arapça metin (`quran-uthmani`) ve İngilizce meal (`en.sahih`, Saheeh International) api.alquran.cloud'dandır. Hadis ve dualar Hadeeth Encyclopedia'dan (hadeethenc.com) kaynak ve derece bilgisiyle alınmıştır. Siyer ve dinî bilgi metinleri Diyanet İslam İlmihali ve standart siyer kaynaklarına dayanılarak hazırlanmıştır; yayına almadan önce bir ilahiyat ehline kontrol ettirmeniz tavsiye edilir.
 
 ## Güncel mimari
 - **GitHub Actions:** Günlük otomatik yayınların tek zamanlama kaynağıdır.
