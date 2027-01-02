@@ -647,6 +647,16 @@ def incele(deger: str) -> int:
                 print(tip, "=>", ", ".join(a["name"] for a in alanlar))
         except Exception as hata:  # noqa: BLE001
             print(tip, "introspection hatası:", hata)
+    if deger in ("abonelik", "kanal"):
+        try:
+            ch_id = os.getenv("BUFFER_CHANNEL_ID", "").strip() or "6ab8b322ea19ca0bde002e01"
+            sonuc = buffer_gql(
+                'query { channel(input: {id: %s}) { id name service metadata { ... on TwitterMetadata { subscriptionType } } } }'
+                % json.dumps(ch_id))
+            print("KANAL_META:", json.dumps(sonuc, ensure_ascii=False)[:800])
+        except Exception as hata:  # noqa: BLE001
+            print("kanal meta hatası:", hata)
+        return 0
     if deger == "yukle-test":
         import base64
         import tempfile
