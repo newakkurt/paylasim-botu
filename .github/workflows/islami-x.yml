@@ -31,7 +31,12 @@ on:
         options: [ayet, hadis, dua, sure, siyer, bilgi]
         default: ayet
       incele:
-        description: "Tanılama: 'kanal' ya da incelenecek Buffer post ID'si (boş = kapalı)"
+        description: "Tanılama: 'kanal', 'kuyruk' ya da incelenecek Buffer post ID'si (boş = kapalı)"
+        type: string
+        required: false
+        default: ""
+      yenile:
+        description: "Gün (YYYY-MM-DD): o günün bekleyen Buffer gönderilerini silip yeni şablonla yeniden planla"
         type: string
         required: false
         default: ""
@@ -69,6 +74,8 @@ jobs:
           ARGS=()
           if [ -n "${{ inputs.incele }}" ]; then
             ARGS+=(--incele "${{ inputs.incele }}")
+          elif [ -n "${{ inputs.yenile }}" ]; then
+            ARGS+=(--yenile "${{ inputs.yenile }}")
           elif [ "${{ inputs.simdi }}" = "true" ]; then
             ARGS+=(--simdi --slot "${{ inputs.slot }}")
           elif [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.canli }}" = "true" ]; then

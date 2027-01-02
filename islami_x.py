@@ -3,12 +3,12 @@
 """İslami Bilgi X yayıncısı — Buffer API üzerinden günde 6 gönderi.
 
 Her gün (Europe/Istanbul):
-  07:00  Günün Ayeti      (Arapça + Türkçe + İngilizce thread)
-  10:00  Günün Hadisi     (Arapça + Türkçe + İngilizce thread)
-  13:00  Günün Duası      (Arapça + Türkçe + İngilizce thread)
-  16:00  Günün Suresi     (Arapça + Türkçe + İngilizce thread)
-  19:00  Siyerden Yaprak  (Türkçe + İngilizce thread)
-  22:00  Günün Dini Bilgisi (Türkçe + İngilizce thread)
+  07:00  Günün Ayeti      (Türkçe → İngilizce → Arapça thread)
+  10:00  Günün Hadisi     (Türkçe → İngilizce → Arapça thread)
+  13:00  Günün Duası      (Türkçe → İngilizce → Arapça thread)
+  16:00  Günün Suresi     (Türkçe → İngilizce → Arapça thread)
+  19:00  Siyerden Yaprak  (Türkçe → İngilizce thread)
+  22:00  Günün Dini Bilgisi (Türkçe → İngilizce thread)
 
 Çalışma biçimi:
   - Varsayılan (argümansız) = KURU ÇALIŞMA: hiçbir şey göndermez, sıradaki günün
@@ -136,7 +136,7 @@ def ayet_tweetleri(a: dict) -> list[str]:
     else:
         en += "\n\n#VerseOfTheDay"
 
-    return [ar, tr, en]
+    return [tr, en, ar]
 
 
 def _tirnak_kapat(metin: str) -> str:
@@ -181,7 +181,7 @@ def _hadis_benzeri_tweetler(ust_baslik_tr: str, ust_baslik_en: str, ust_baslik_a
     if x_sigiyor(en + "\n\n" + hashtag_en):
         en += "\n\n" + hashtag_en
 
-    return [ar, tr, en]
+    return [tr, en, ar]
 
 
 def hadis_tweetleri(h: dict) -> list[str]:
@@ -208,7 +208,7 @@ def dua_tweetleri(d: dict) -> list[str]:
             f"— {d['sure_en']} {d['sure_no']}:{d['ayet_no']}",
         ])
         en = en_temel + "\n\n#DuaOfTheDay #Dua" if x_sigiyor(en_temel + "\n\n#DuaOfTheDay #Dua") else en_temel
-        return [ar, tr, en]
+        return [tr, en, ar]
 
     return _hadis_benzeri_tweetler(
         "🤲 GÜNÜN DUASI", "🤲 DUA OF THE DAY", "🤲 دُعَاءُ الْيَوْمِ",
@@ -246,7 +246,7 @@ def sure_tweetleri(s: dict) -> list[str]:
     else:
         en = en_temel + "\n\n#SurahOfTheDay"
 
-    return [ar, tr, en]
+    return [tr, en, ar]
 
 
 def siyer_tweetleri(s: dict) -> list[str]:
@@ -591,6 +591,30 @@ def incele(deger: str) -> int:
     return 0
 
 
+def post_sil(post_id: str) -> bool:
+    sonuc = buffer_gql(
+        'mutation { deletePost(input: {id: %s}) { ... on DeletePostSuccess { id } ... on MutationError { message } } }'
+        % json.dumps(post_id))["deletePost"]
+    if sonuc.get("id"):
+        return True
+    print("  silinemedi:", post_id, "→", sonuc.get("message", sonuc))
+    return False
+
+
+def yeniden_planla(durum: dict, gun: date) -> int:
+    """Belirtilen günün Buffer'daki bekleyen gönderilerini siler ve güncel şablonla yeniden planlar."""
+    kayit = durum["planlar"].get(gun.isoformat(), {})
+    for slot, deger in list(kayit.items()):
+        pid = deger.get("post_id") if isinstance(deger, dict) else None
+        if not pid:
+            continue
+        if post_sil(pid):
+            kayit.pop(slot, None)
+            print(f"  silindi: {slot} {pid}")
+    durum_kaydet(durum)
+    return canli_calistir(durum, datetime.now(TZ), gun)
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="İslami Bilgi X yayıncısı (Buffer)")
     p.add_argument("--canli", action="store_true", help="Buffer'a gerçekten planla (yoksa kuru çalışma)")
@@ -598,6 +622,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--simdi", action="store_true", help="Seçilen gönderiyi hemen paylaş (shareNow)")
     p.add_argument("--slot", choices=SLOT_ADLARI, help="--simdi ile kullanılacak slot")
     p.add_argument("--incele", metavar="POST_ID|kanal", help="Tanılama: kanalları ve istenen Buffer gönderisini yazdır")
+    p.add_argument("--yenile", metavar="YYYY-MM-DD", help="Günün bekleyen Buffer gönderilerini silip yeni şablonla yeniden planla")
     args = p.parse_args(argv)
 
     if args.incele:
@@ -605,6 +630,9 @@ def main(argv: list[str] | None = None) -> int:
 
     simdi = datetime.now(TZ)
     durum = durum_yukle()
+
+    if args.yenile:
+        return yeniden_planla(durum, _tarih_coz(args.yenile))
 
     if args.simdi:
         slot = args.slot or "ayet"

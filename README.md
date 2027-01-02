@@ -12,12 +12,14 @@ X hesabı İslami bilgi sayfasına dönüştürüldü. X'e yalnızca bu sayfa g�
 ### Günlük yayın akışı (Europe/Istanbul)
 | Saat | Slot | Dil | İçerik |
 |---|---|---|---|
-| 07:00 | `ayet` | AR + TR + EN | Günün Ayeti (Arapça metin, Diyanet meali, Sahih International) |
-| 10:00 | `hadis` | AR + TR + EN | Günün Hadisi (kaynak ve derece bilgisiyle) |
-| 13:00 | `dua` | AR + TR + EN | Günün Duası (Kur'an'dan veya sünnetten, kaynağıyla) |
-| 16:00 | `sure` | AR + TR + EN | Günün Suresi (adı, anlamı, iniş yeri, ayet sayısı, teması) |
+| 07:00 | `ayet` | TR → EN → AR | Günün Ayeti (Diyanet meali, Sahih International, Arapça metin) |
+| 10:00 | `hadis` | TR → EN → AR | Günün Hadisi (kaynak ve derece bilgisiyle) |
+| 13:00 | `dua` | TR → EN → AR | Günün Duası (Kur'an'dan veya sünnetten, kaynağıyla) |
+| 16:00 | `sure` | TR → EN → AR | Günün Suresi (adı, anlamı, iniş yeri, ayet sayısı, teması) |
 | 19:00 | `siyer` | TR + EN | Siyerden Bir Yaprak (kronolojik, 40 yaprak) |
 | 22:00 | `bilgi` | TR + EN | Günün Dini Bilgisi (Diyanet İslam İlmihali'ne dayalı) |
+
+Thread sırası: önce Türkçe tweet, yanıt olarak İngilizce, en sonda Arapça orijinal. Böylece profil akışında Türkçe + İngilizce birlikte görünür; Arapça metin hemen altındadır. Siyer ve dinî bilgi gönderileri Türkçe → İngilizce 2 tweet'tir.
 
 ### Dosyalar
 - `islami_x.py` — yayıncı: günün gönderilerini oluşturur, Buffer'a `customScheduled` ile planlar, durumu `islami_x_state.json` dosyasında tutar.

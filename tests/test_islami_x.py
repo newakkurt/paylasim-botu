@@ -63,11 +63,20 @@ class TweetTestleri(unittest.TestCase):
         gun = ix.BASLANGIC
         gonderiler = {g["slot"]: g["tweets"] for g in ix.o_gunun_gonderileri(gun)}
         for slot in ("ayet", "hadis", "dua", "sure"):
-            self.assertEqual(len(gonderiler[slot]), 3, f"{slot} 3 tweet olmalı (AR+TR+EN)")
-        self.assertIn("#GününAyeti", gonderiler["ayet"][1])
-        self.assertIn("#VerseOfTheDay", gonderiler["ayet"][2])
-        # Arapça tweet'lerde Kur'an ayeti ﴿﴾ içinde ya da tırnak içinde olmalı
-        self.assertTrue(gonderiler["ayet"][0].startswith("﴿"))
+            self.assertEqual(len(gonderiler[slot]), 3, f"{slot} 3 tweet olmalı (TR+EN+AR)")
+        # Sıra: Türkçe → İngilizce → Arapça
+        self.assertIn("#GününAyeti", gonderiler["ayet"][0])
+        self.assertIn("#VerseOfTheDay", gonderiler["ayet"][1])
+        self.assertTrue(gonderiler["ayet"][2].startswith("﴿"))
+        self.assertIn("GÜNÜN HADİSİ", gonderiler["hadis"][0])
+        self.assertIn("HADITH OF THE DAY", gonderiler["hadis"][1])
+        self.assertIn("حَدِيثُ الْيَوْمِ", gonderiler["hadis"][2])
+        self.assertIn("GÜNÜN DUASI", gonderiler["dua"][0])
+        self.assertIn("DUA OF THE DAY", gonderiler["dua"][1])
+        self.assertIn("دُعَاءُ الْيَوْمِ", gonderiler["dua"][2])
+        self.assertIn("GÜNÜN SURESİ", gonderiler["sure"][0])
+        self.assertIn("SURAH OF THE DAY", gonderiler["sure"][1])
+        self.assertIn("سُورَةُ الْيَوْمِ", gonderiler["sure"][2])
         # Siyer ve bilgi 2 tweet (TR+EN)
         self.assertEqual(len(gonderiler["siyer"]), 2)
         self.assertEqual(len(gonderiler["bilgi"]), 2)
