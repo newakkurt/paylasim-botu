@@ -568,6 +568,14 @@ def incele(deger: str) -> int:
                 print(tip, "=>", ", ".join(a["name"] for a in alanlar))
         except Exception as hata:  # noqa: BLE001
             print(tip, "introspection hatası:", hata)
+    if deger == "limit" and org_id:
+        try:
+            sonuc = buffer_gql(
+                'query { account { organizations { id name limits { channels scheduledPosts scheduledStoriesPerChannel scheduledThreadsPerChannel members } } } }')
+            print("LIMIT:", json.dumps(sonuc, ensure_ascii=False))
+        except Exception as hata:  # noqa: BLE001
+            print("limit sorgusu hatası:", hata)
+        return 0
     if deger == "kuyruk" and org_id:
         try:
             sonuc = buffer_gql(
