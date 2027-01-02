@@ -361,6 +361,55 @@ def buffer_gql(query: str) -> dict:
     return veri_json.get("data", {})
 
 
+def get_org_id() -> str:
+    orgs = buffer_gql("query { account { organizations { id name } } }")["account"]["organizations"]
+    if not orgs:
+        raise RuntimeError("Buffer organizasyonu bulunamadı.")
+    return orgs[0]["id"]
+
+
+def buffer_asset_yukle(dosya_yolu: str, filename: str | None = None) -> str:
+    """Görseli Buffer'a yükler (tus tek istek) ve asset id döndürür (assets:write kapsamı gerekir)."""
+    import base64
+
+    api_key = os.getenv("BUFFER_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("BUFFER_API_KEY eksik.")
+    with open(dosya_yolu, "rb") as f:
+        veri_baytlari = f.read()
+    ad = filename or os.path.basename(dosya_yolu)
+    meta = "filename %s,organizationId %s" % (
+        base64.b64encode(ad.encode("utf-8")).decode("ascii"),
+        base64.b64encode(get_org_id().encode("ascii")).decode("ascii"),
+    )
+    istek = urllib.request.Request(
+        "https://uploads.buffer.com/uploads",
+        data=veri_baytlari,
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Tus-Resumable": "1.0.0",
+            "Content-Type": "application/offset+octet-stream",
+            "Upload-Length": str(len(veri_baytlari)),
+            "Upload-Metadata": meta,
+            "User-Agent": "IslamiBilgiBot/1.0 (+https://github.com/newakkurt/paylasim-botu)",
+        },
+    )
+    try:
+        with urllib.request.urlopen(istek, timeout=90) as yanit:
+            govde = json.loads(yanit.read().decode("utf-8"))
+    except urllib.error.HTTPError as hata:
+        detay = hata.read().decode("utf-8", errors="replace")[:500]
+        raise RuntimeError(f"Buffer yükleme HTTP {hata.code}: {detay}") from hata
+    except urllib.error.URLError as hata:
+        raise RuntimeError(f"Buffer yükleme bağlantı hatası: {hata}") from hata
+    asset_id = govde.get("id")
+    if not asset_id:
+        raise RuntimeError(f"Buffer yükleme yanıtı beklenmedik: {str(govde)[:300]}")
+    print(f"  Buffer asset: {asset_id} | durum: {govde.get('status')} | {govde.get('mimeType', '')}", flush=True)
+    return asset_id
+
+
 def get_x_channel_id() -> str:
     channel = os.getenv("BUFFER_CHANNEL_ID", "").strip()
     if channel:
@@ -568,6 +617,20 @@ def incele(deger: str) -> int:
                 print(tip, "=>", ", ".join(a["name"] for a in alanlar))
         except Exception as hata:  # noqa: BLE001
             print(tip, "introspection hatası:", hata)
+    if deger == "yukle-test":
+        import base64
+        import tempfile
+        ornek = base64.b64decode(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==")
+        with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as f:
+            f.write(ornek)
+            yol = f.name
+        try:
+            asset = buffer_asset_yukle(yol, "deneme.png")
+            print("YUKLE_TEST_OK:", asset)
+        except Exception as hata:  # noqa: BLE001
+            print("YUKLE_TEST_HATA:", type(hata).__name__, str(hata)[:500])
+        return 0
     if deger == "limit" and org_id:
         try:
             sonuc = buffer_gql(
